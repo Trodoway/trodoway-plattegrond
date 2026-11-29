@@ -1,0 +1,1047 @@
+{
+ "versie": 1,
+ "bijgewerkt": "2026-11-29T10:09:17.532Z",
+ "kaart": {
+  "bestand": "plattegrond-2027.svg",
+  "breedte": 314.25,
+  "hoogte": 447
+ },
+ "instellingen": {
+  "boeken": "/boeken",
+  "toeslag": "€ 15",
+  "toeslagProduct": 213755,
+  "admin": 4437
+ },
+ "accommodaties": {
+  "193177": {
+   "soort": "kampeerplek"
+  },
+  "200558": {
+   "soort": "tentplek"
+  },
+  "213041": {
+   "soort": "hut"
+  }
+ },
+ "plekken": [
+  {
+   "nr": "1",
+   "x": 0.1661,
+   "y": 0.7795,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143062,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2954,
+    2959,
+    2
+   ],
+   "maat": "10x7.5",
+   "oms": {
+    "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras."
+   },
+   "fotos": {
+    "thumb": "fotos/p01-3-400.jpg",
+    "site": [
+     "fotos/p01-1.jpg",
+     "fotos/p01-2.jpg",
+     "fotos/p01-3.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "2",
+   "x": 0.2552,
+   "y": 0.7711,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168233,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2953,
+    2
+   ],
+   "maat": "10x8",
+   "oms": {
+    "nl": "Grote grasplek aan het begin van de camping. Niet bereikbaar met auto, kruiwagens bij parkeerplaats voor de spullen. makkelijke toegang tot de beek"
+   },
+   "fotos": {
+    "thumb": "fotos/p02-6-400.jpg",
+    "site": [
+     "fotos/p02-3.jpg",
+     "fotos/p02-6.jpg",
+     "fotos/p02-4.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "3",
+   "x": 0.2015,
+   "y": 0.7399,
+   "soort": "jaarplaats",
+   "boekbaar": false,
+   "maat": ""
+  },
+  {
+   "nr": "4",
+   "x": 0.2861,
+   "y": 0.7298,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168235,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "",
+   "oms": {
+    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek"
+   },
+   "fotos": {
+    "thumb": "fotos/p04-2-400.jpg",
+    "site": [
+     "fotos/p04-1.jpg",
+     "fotos/p04-2.jpg",
+     "fotos/p04-3.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "5",
+   "x": 0.2379,
+   "y": 0.6849,
+   "soort": "jaarplaats",
+   "boekbaar": false,
+   "maat": ""
+  },
+  {
+   "nr": "6",
+   "x": 0.3081,
+   "y": 0.6848,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168236,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "",
+   "oms": {
+    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats."
+   },
+   "fotos": {
+    "thumb": "fotos/p06-4-400.jpg",
+    "site": [
+     "fotos/p06-4.jpg",
+     "fotos/p06-2.jpg",
+     "fotos/p06-5.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "7",
+   "x": 0.2463,
+   "y": 0.6466,
+   "soort": "jaarplaats",
+   "boekbaar": false,
+   "maat": ""
+  },
+  {
+   "nr": "8",
+   "x": 0.3162,
+   "y": 0.6365,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143069,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "13x5",
+   "oms": {
+    "nl": "Grote grindplek aan de beek, beek is makkelijk toegangkelijk."
+   },
+   "fotos": {
+    "thumb": "fotos/p08-2-400.jpg",
+    "site": [
+     "fotos/p08-2.jpg",
+     "fotos/p08-3.jpg",
+     "fotos/p08-4.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "9",
+   "x": 0.2588,
+   "y": 0.6075,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143064,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2953,
+    2954,
+    2959,
+    2
+   ],
+   "maat": "10x6.5",
+   "oms": {
+    "nl": "Grote grindplek direct aan de bosrand."
+   },
+   "fotos": {
+    "thumb": "fotos/p09-4-400.jpg",
+    "site": [
+     "fotos/p09-4.jpg",
+     "fotos/p09-2.jpg",
+     "fotos/p09-1.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "10",
+   "x": 0.3155,
+   "y": 0.4717,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143071,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2947,
+    2949,
+    2953,
+    2956,
+    2959,
+    2
+   ],
+   "maat": "9x4.5",
+   "oms": {
+    "nl": "Plek met redelijk stijle toegang, niet geschikt voor grotere/zware campers. Omringd door veel bomen"
+   },
+   "fotos": {
+    "thumb": "fotos/p10-2-400.jpg",
+    "site": [
+     "fotos/p10-2.jpg",
+     "fotos/p10-1.jpg",
+     "fotos/p10-3.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "11",
+   "x": 0.2627,
+   "y": 0.5716,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143066,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2949,
+    2953,
+    2960,
+    2
+   ],
+   "maat": "6x4+5x4.5",
+   "oms": {
+    "nl": "Plek die bestaat uit 2 delen. veel schaduw"
+   },
+   "fotos": {
+    "thumb": "fotos/p11-1-400.jpg",
+    "site": [
+     "fotos/p11-1.jpg",
+     "fotos/p11-5.jpg",
+     "fotos/p11-4.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "13",
+   "x": 0.2551,
+   "y": 0.5305,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143068,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2950,
+    2954,
+    2959,
+    2
+   ],
+   "maat": "10x6",
+   "oms": {
+    "nl": "Zonnige plek bovenop een plateau. Vlakke toegang, achteruit inrijden."
+   },
+   "fotos": {
+    "thumb": "fotos/p13-2-400.jpg",
+    "site": [
+     "fotos/p13-2.jpg",
+     "fotos/p13-1.jpg",
+     "fotos/p13-4.jpg"
+    ]
+   }
+  },
+  {
+   "nr": "15",
+   "x": 0.2544,
+   "y": 0.4801,
+   "soort": "hut",
+   "boekbaar": false,
+   "binnenkort": true,
+   "naam": "Berthe",
+   "ccId": 200525,
+   "acc": 213041,
+   "tags": [],
+   "maat": "32 m² · 4 pers."
+  },
+  {
+   "nr": "16",
+   "x": 0.2978,
+   "y": 0.3825,
+   "soort": "jaarplaats",
+   "boekbaar": false,
+   "maat": ""
+  },
+  {
+   "nr": "17",
+   "x": 0.3338,
+   "y": 0.3587,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143072,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2953,
+    2954,
+    2960,
+    2
+   ],
+   "maat": "10x7"
+  },
+  {
+   "nr": "18",
+   "x": 0.3509,
+   "y": 0.3241,
+   "soort": "hut",
+   "boekbaar": false,
+   "binnenkort": true,
+   "naam": "Le Nuton",
+   "ccId": 200526,
+   "acc": 213041,
+   "tags": [],
+   "maat": "32 m² · 4 pers."
+  },
+  {
+   "nr": "19",
+   "x": 0.4071,
+   "y": 0.3644,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143073,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2950,
+    2952,
+    2954,
+    2958,
+    2
+   ],
+   "maat": "10x7"
+  },
+  {
+   "nr": "20",
+   "x": 0.4399,
+   "y": 0.3441,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143075,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2954,
+    2958,
+    2
+   ],
+   "maat": "10x10"
+  },
+  {
+   "nr": "21",
+   "x": 0.4524,
+   "y": 0.3186,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 200524,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2947,
+    2949,
+    2952,
+    2954,
+    2960,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "22",
+   "x": 0.4868,
+   "y": 0.3075,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143077,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2954,
+    2959,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "23",
+   "x": 0.5254,
+   "y": 0.3004,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143079,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2954,
+    2959,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "24",
+   "x": 0.4965,
+   "y": 0.2753,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143076,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "7.5x5"
+  },
+  {
+   "nr": "25",
+   "x": 0.5664,
+   "y": 0.2747,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143078,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2953,
+    2960,
+    2
+   ],
+   "maat": "8x8"
+  },
+  {
+   "nr": "26",
+   "x": 0.626,
+   "y": 0.2926,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168238,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2953,
+    2
+   ],
+   "maat": "7x11"
+  },
+  {
+   "nr": "27",
+   "x": 0.6656,
+   "y": 0.2929,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168239,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "9x11"
+  },
+  {
+   "nr": "28",
+   "x": 0.7061,
+   "y": 0.2934,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168240,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "8x11"
+  },
+  {
+   "nr": "29",
+   "x": 0.7473,
+   "y": 0.2935,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168241,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "7x10"
+  },
+  {
+   "nr": "30",
+   "x": 0.7871,
+   "y": 0.2936,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168242,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "6.5x14"
+  },
+  {
+   "nr": "31",
+   "x": 0.8277,
+   "y": 0.2927,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168243,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "7x15"
+  },
+  {
+   "nr": "32",
+   "x": 0.8695,
+   "y": 0.2933,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168244,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2954,
+    2
+   ],
+   "maat": "7x9"
+  },
+  {
+   "nr": "33",
+   "x": 0.9252,
+   "y": 0.2927,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 168245,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2953,
+    2
+   ],
+   "maat": "6x10"
+  },
+  {
+   "nr": "34",
+   "x": 0.9663,
+   "y": 0.2914,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "ccId": 183765,
+   "acc": 200558,
+   "tags": [
+    2958,
+    2957,
+    2952,
+    2943,
+    2953,
+    2
+   ],
+   "maat": "5.5x9"
+  },
+  {
+   "nr": "35",
+   "x": 0.4495,
+   "y": 0.4502,
+   "soort": "hut",
+   "boekbaar": false,
+   "binnenkort": true,
+   "naam": "La Macralle",
+   "ccId": 200527,
+   "acc": 213041,
+   "tags": [],
+   "maat": "32 m² · 4 pers."
+  },
+  {
+   "nr": "36",
+   "x": 0.4481,
+   "y": 0.4053,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143083,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2950,
+    2952,
+    2953,
+    2960,
+    2
+   ],
+   "maat": "14x5"
+  },
+  {
+   "nr": "37",
+   "x": 0.5456,
+   "y": 0.3463,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143085,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2958,
+    2959,
+    2
+   ],
+   "maat": "6.5x6.5+5x5"
+  },
+  {
+   "nr": "38",
+   "x": 0.6016,
+   "y": 0.3363,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143087,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2950,
+    2952,
+    2953,
+    2958,
+    2959,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "39",
+   "x": 0.6424,
+   "y": 0.3364,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143089,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2950,
+    2952,
+    2953,
+    2958,
+    2959,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "40",
+   "x": 0.6865,
+   "y": 0.3364,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 148519,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "12x6"
+  },
+  {
+   "nr": "41",
+   "x": 0.7318,
+   "y": 0.3363,
+   "soort": "jaarplaats",
+   "boekbaar": false,
+   "maat": ""
+  },
+  {
+   "nr": "42",
+   "x": 0.7766,
+   "y": 0.3363,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143091,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2960,
+    2
+   ],
+   "maat": "10x7"
+  },
+  {
+   "nr": "43",
+   "x": 0.8213,
+   "y": 0.3363,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143093,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "10x7.5"
+  },
+  {
+   "nr": "44",
+   "x": 0.866,
+   "y": 0.3363,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143095,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "10x9"
+  },
+  {
+   "nr": "45",
+   "x": 0.9107,
+   "y": 0.3364,
+   "soort": "kampeerplek",
+   "boekbaar": true,
+   "ccId": 143640,
+   "acc": 193177,
+   "tags": [
+    2943,
+    2944,
+    2945,
+    2947,
+    2948,
+    2951,
+    2952,
+    2953,
+    2959,
+    2
+   ],
+   "maat": "10x8"
+  },
+  {
+   "nr": "46",
+   "x": 0.9549,
+   "y": 0.3326,
+   "soort": "hut",
+   "boekbaar": false,
+   "binnenkort": true,
+   "naam": "Le Loup-Garou",
+   "ccId": 200528,
+   "acc": 213041,
+   "tags": [],
+   "maat": "32 m² · 4 pers."
+  },
+  {
+   "nr": "51",
+   "x": 0.3424,
+   "y": 0.6044,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200529,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "52",
+   "x": 0.3515,
+   "y": 0.5797,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200530,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "53",
+   "x": 0.3515,
+   "y": 0.555,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200531,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "54",
+   "x": 0.3536,
+   "y": 0.5305,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200532,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "55",
+   "x": 0.3578,
+   "y": 0.5058,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200533,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  },
+  {
+   "nr": "56",
+   "x": 0.358,
+   "y": 0.4813,
+   "soort": "tentplek",
+   "boekbaar": true,
+   "vanaf": "2027-06-01",
+   "ccId": 200534,
+   "acc": 200558,
+   "tags": [
+    2943,
+    2958,
+    2952,
+    2953,
+    2957,
+    2
+   ],
+   "maat": ""
+  }
+ ]
+}
