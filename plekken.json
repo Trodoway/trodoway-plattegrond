@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-11-29T13:02:21.288Z",
+ "bijgewerkt": "2026-11-29T19:02:40.145Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -41,7 +41,8 @@
     2951,
     2954,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x7.5",
    "oms": {
