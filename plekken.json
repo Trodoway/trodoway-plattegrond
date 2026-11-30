@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-11-30T17:02:31.418Z",
+ "bijgewerkt": "2026-11-30T19:02:38.440Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -793,7 +793,18 @@
     2953,
     2
    ],
-   "maat": "5.5x9"
+   "maat": "5.5x9",
+   "oms": {
+    "nl": "op het autovrije gedeelte. laatste plek op de camping. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje."
+   },
+   "fotos": {
+    "thumb": "fotos/p34-6-400.jpg",
+    "site": [
+     "fotos/p34-6.jpg",
+     "fotos/p34-3.jpg",
+     "fotos/p34-2.jpg"
+    ]
+   }
   },
   {
    "nr": "35",
@@ -850,7 +861,17 @@
     2959,
     2
    ],
-   "maat": "6.5x6.5+5x5"
+   "maat": "6.5x6.5+5x5",
+   "oms": {
+    "nl": "De plek heeft een gedeelte met bosgrond/steentjes als ondergrond (6,5 x 6,5) en een kleiner gedeelte met bosgrond/gras. 5x5. Je kan niet met je camper/caravan op het gras gedeelte komen. schaduwrijk"
+   },
+   "fotos": {
+    "thumb": "fotos/p37-1-400.jpg",
+    "site": [
+     "fotos/p37-1.jpg",
+     "fotos/p37-2.jpg"
+    ]
+   }
   },
   {
    "nr": "38",
@@ -872,7 +893,17 @@
     2959,
     2
    ],
-   "maat": ""
+   "maat": "",
+   "oms": {
+    "nl": "Deze plek heeft een gedeelte met als ondergrond steentjes voor je auto/ camper en een gedeelte gras. schaduwrijk."
+   },
+   "fotos": {
+    "thumb": "fotos/p38-3-400.jpg",
+    "site": [
+     "fotos/p38-3.jpg",
+     "fotos/p38-1.jpg"
+    ]
+   }
   },
   {
    "nr": "39",
@@ -894,7 +925,18 @@
     2959,
     2
    ],
-   "maat": ""
+   "maat": "",
+   "oms": {
+    "nl": "Deze plek heeft een gedeelte met als ondergrond steentjes voor je auto/ camper en een gedeelte gras. schaduwrijk."
+   },
+   "fotos": {
+    "thumb": "fotos/p39-1-400.jpg",
+    "site": [
+     "fotos/p39-1.jpg",
+     "fotos/p39-2.jpg",
+     "fotos/p38-1.jpg"
+    ]
+   }
   },
   {
    "nr": "40",
@@ -916,7 +958,18 @@
     2959,
     2
    ],
-   "maat": "12x6"
+   "maat": "12x6",
+   "oms": {
+    "nl": "Aan beide kanten een heg. Veel schaduw. Bosgrond met steentjes."
+   },
+   "fotos": {
+    "thumb": "fotos/p40-5-400.jpg",
+    "site": [
+     "fotos/p40-5.jpg",
+     "fotos/p40-4.jpg",
+     "fotos/p40-1.jpg"
+    ]
+   }
   },
   {
    "nr": "41",
