@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-11-30T15:02:40.588Z",
+ "bijgewerkt": "2026-11-30T17:02:31.418Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -469,7 +469,17 @@
     2959,
     2
    ],
-   "maat": ""
+   "maat": "",
+   "oms": {
+    "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Naast een sanitair gebouw."
+   },
+   "fotos": {
+    "thumb": "fotos/p22-7-400.jpg",
+    "site": [
+     "fotos/p22-7.jpg",
+     "fotos/p22-1.jpg"
+    ]
+   }
   },
   {
    "nr": "23",
@@ -491,7 +501,17 @@
     2959,
     2
    ],
-   "maat": ""
+   "maat": "",
+   "oms": {
+    "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Vlakbij een sanitair gebouw."
+   },
+   "fotos": {
+    "thumb": "fotos/p23-1-400.jpg",
+    "site": [
+     "fotos/p23-1.jpg",
+     "fotos/p23-2.jpg"
+    ]
+   }
   },
   {
    "nr": "24",
@@ -512,7 +532,18 @@
     2959,
     2
    ],
-   "maat": "7.5x5"
+   "maat": "7.5x5",
+   "oms": {
+    "nl": "Veel schaduw, ligt beschut, veel groen eromheen. Naast deze plek loopt er een smal wandelpad direct de heuvel op het bos in. Verharde grond met steentjes. vlakbij sanitair gebouw."
+   },
+   "fotos": {
+    "thumb": "fotos/p24-1-400.jpg",
+    "site": [
+     "fotos/p24-2.jpg",
+     "fotos/p24-1.jpg",
+     "fotos/p24-3.jpg"
+    ]
+   }
   },
   {
    "nr": "25",
@@ -533,7 +564,18 @@
     2960,
     2
    ],
-   "maat": "8x8"
+   "maat": "8x8",
+   "oms": {
+    "nl": "Veel schaduw, ligt beschut, veel groen eromheen. Naast deze plek loopt er een smal wandelpad direct de heuvel op het bos in. vlakbij sanitair gebouw"
+   },
+   "fotos": {
+    "thumb": "fotos/p25-2-400.jpg",
+    "site": [
+     "fotos/p25-2.jpg",
+     "fotos/p25-4.jpg",
+     "fotos/p25-5.jpg"
+    ]
+   }
   },
   {
    "nr": "26",
@@ -552,7 +594,18 @@
     2953,
     2
    ],
-   "maat": "7x11"
+   "maat": "7x11",
+   "oms": {
+    "nl": "Dit is de eerste plek op het autovrije gedeelte. Naast de plek is een laden en lossen plek voor de tentplekken deze is afgezet met een laag schapenhekje. De plek bestaat uit 2 hoogteniveau's. De plek voor je tent is .... x .... m."
+   },
+   "fotos": {
+    "thumb": "fotos/p26-8-400.jpg",
+    "site": [
+     "fotos/p26-11.jpg",
+     "fotos/p26-3.jpg",
+     "fotos/p26-8.jpg"
+    ]
+   }
   },
   {
    "nr": "27",
@@ -588,7 +641,18 @@
     2954,
     2
    ],
-   "maat": "8x11"
+   "maat": "8x11",
+   "oms": {
+    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. Veel zon."
+   },
+   "fotos": {
+    "thumb": "fotos/p28-2-400.jpg",
+    "site": [
+     "fotos/p28-2.jpg",
+     "fotos/p28-3.jpg",
+     "fotos/p28-1.jpg"
+    ]
+   }
   },
   {
    "nr": "29",
@@ -606,7 +670,18 @@
     2954,
     2
    ],
-   "maat": "7x10"
+   "maat": "7x10",
+   "oms": {
+    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. Veel zon."
+   },
+   "fotos": {
+    "thumb": "fotos/p29-5-400.jpg",
+    "site": [
+     "fotos/p29-2.jpg",
+     "fotos/p29-5.jpg",
+     "fotos/p29-6.jpg"
+    ]
+   }
   },
   {
    "nr": "30",
@@ -660,7 +735,18 @@
     2954,
     2
    ],
-   "maat": "7x9"
+   "maat": "7x9",
+   "oms": {
+    "nl": "op het autovrije gedeelte. Direct aan het beekje."
+   },
+   "fotos": {
+    "thumb": "fotos/p32-6-400.jpg",
+    "site": [
+     "fotos/p32-4.jpg",
+     "fotos/p32-6.jpg",
+     "fotos/p32-5.jpg"
+    ]
+   }
   },
   {
    "nr": "33",
@@ -678,7 +764,18 @@
     2953,
     2
    ],
-   "maat": "6x10"
+   "maat": "6x10",
+   "oms": {
+    "nl": "op het autovrije gedeelte ena laatste plekje. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje."
+   },
+   "fotos": {
+    "thumb": "fotos/p33-9-400.jpg",
+    "site": [
+     "fotos/p33-3.jpg",
+     "fotos/p33-9.jpg",
+     "fotos/p33-2.jpg"
+    ]
+   }
   },
   {
    "nr": "34",
