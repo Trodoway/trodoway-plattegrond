@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T19:44:14.510Z",
+ "bijgewerkt": "2026-12-01T20:03:05.380Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -854,7 +854,17 @@
     2954,
     2
    ],
-   "maat": "6.5x14"
+   "maat": "6.5x14",
+   "oms": {
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+   },
+   "fotos": {
+    "thumb": "fotos/p30-1-400.jpg",
+    "site": [
+     "fotos/p30-1.jpg",
+     "fotos/p29-7.jpg"
+    ]
+   }
   },
   {
    "nr": "31",
