@@ -1,6 +1,7 @@
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): versie "vuur" + plekschets in het plekvenster. Basis: klaar-voor-live/widget-plattegrond-boeken-2026-11-29-vuur.html =====
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): label "Bewerkte foto" + uitleg op foto's die in Plekkenbeheer als AI-bewerkt gemarkeerd zijn (plekken.json fotos.bewerkt). =====
 <!-- Basis: concept/widget-plattegrond-boeken-schets.html (vuur + plekschets). -->
+<!-- ===== v9 1-12-2026 (live, akkoord Daniël): v8 + schets.js v7 (tweede vlak, ondergrond steentjes/gras/bosgrond, boom, haag, pad). ===== -->
 <!-- ===== v8 1-12-2026: v7 + schaalbalk op lichte achtergrond + schets vult de galerijkaart (weg en beek tot de rand van de kaart). ===== -->
 <!-- ===== CONCEPT v7 1-12-2026: v6 + plekschets: weg en beek lopen door tot de rand van de tekening (alleen weergave). Niet live. ===== -->
 <!-- ===== CONCEPT v6 1-12-2026: v5 + kaart groter (desktop tot 1180 px breed, max. 86vh hoog; mobiel volle breedte) en bovenkant van de kaart weggesneden tot net boven de bovenste plekken (KAART_TOP 0.235). =====
@@ -127,17 +128,24 @@ return{heeft:heeft,m2:m2,knop:knop,kaart:kaart,groot:groot,t:t}})();
    v3 1-12-2026: weg en beek lopen in de tekening door tot de rand (alleen weergave, opgeslagen punten blijven gelijk).
    v4 1-12-2026: schaalbalk op een lichte, half doorzichtige achtergrond; opties hoogte (vaste tekenhoogte, tekening
    gecentreerd, voor de galerijkaart in de widget) en hoek (afronding, standaard 10).
-   Data: {omtrek:[[x,y],..] m (y naar beneden), zijdes:[m], objecten:[{s,p:[[x,y],..],r?}], rotatie:graden, noord:graden|null, test:bool} */
+   v7 1-12-2026 (Daniël): object 'pad' (voetpad, ± 1 m, zand met stapstenen) naast 'weg'; loopt door tot de rand, stopt aan een weg of ander pad.
+   v6 1-12-2026 (Daniël): ondergrond ook 'bosgrond' (bruin-groen met blaadjes en naaldjes).
+   v5 1-12-2026 (Daniël): tweede vlak (vlak2) en ondergrond grind/gras per vlak; boom (kruin, straal r in m) en haag (stift, zoals de beek).
+   Zonder vlak2/ondergrond/boom/haag is de tekening dezelfde als in v4.
+   Data: {omtrek:"x,y x,y" m (y naar beneden; vlak 1), zijdes:[m], oppervlakte:m² (totaal), ondergrond?:'grind'|'gras'|'bosgrond',
+     vlak2?:{omtrek,zijdes,oppervlakte,ondergrond}, objecten:[{s,p,r?}], beek:[{b,p}], haag:[{b,p}], rotatie:graden, noord:graden|null, test:bool}
+   Oude v1-data: objecten {s:'haag',p} (lijn, dikte 1 m) en {s:'boom',p,r} worden ook getekend. */
 var TDWSchets=(function(){
 "use strict";
-var C={bg:'#f4f7f2',plek:'#e2efe4',rand:'#22693b',tekst:'#1f2a22',mu:'#5f6d64',weg:'#d3cdc1',wegr:'#a9a092',water:'#4f97bf',haag:'#2f6b45',boom:'#3f8a55',stroom:'#f0b429',vuur:'#e2672a',vuurr:'#8a3b12',test:'#a63a2e'};
+var C={bg:'#f4f7f2',plek:'#e2efe4',rand:'#22693b',tekst:'#1f2a22',mu:'#5f6d64',pad:'#efe2c2',padr:'#b49d73',pads:'#c9b386',weg:'#d3cdc1',wegr:'#a9a092',water:'#4f97bf',haag:'#2f6b45',haagl:'#77b083',boom:'#3f8a55',bosgrond:'#cdc6a3',bosgrondk:'#7a5a32',bosgrondn:'#3f6a3c',grind:'#e9e1d1',grindk:'#a99c80',gras:'#dcedd5',grask:'#79b182',stroom:'#f0b429',vuur:'#e2672a',vuurr:'#8a3b12',test:'#a63a2e'};
 var L={
- nl:{stroom:'Stroompaal',vuur:'Vuurplaats',weg:'Weg',water:'Beek',test:'TEST · geen echte maten',info:'Maten bij benadering (dronefoto)',plek:'Plek',opp:'oppervlakte',zijdes:'zijdes'},
- fr:{stroom:'Borne électrique',vuur:'Emplacement feu',weg:'Chemin',water:'Ruisseau',test:'TEST · mesures fictives',info:'Dimensions approximatives (photo drone)',plek:'Emplacement',opp:'surface',zijdes:'côtés'},
- en:{stroom:'Power point',vuur:'Fire pit',weg:'Road',water:'Stream',test:'TEST · not real measurements',info:'Approximate dimensions (drone photo)',plek:'Pitch',opp:'area',zijdes:'sides'},
- de:{stroom:'Stromanschluss',vuur:'Feuerstelle',weg:'Weg',water:'Bach',test:'TEST · keine echten Maße',info:'Maße ungefähr (Drohnenfoto)',plek:'Stellplatz',opp:'Fläche',zijdes:'Seiten'}};
-var SOORTEN=['stroom','vuur','weg','water'];
-var PUNT={stroom:1,vuur:1};
+ nl:{boom:'Boom',haag:'Haag',grind:'Steentjes',gras:'Gras',bosgrond:'Bosgrond',totaal:'totaal',stroom:'Stroompaal',vuur:'Vuurplaats',weg:'Weg',pad:'Pad',water:'Beek',test:'TEST · geen echte maten',info:'Maten bij benadering (dronefoto)',plek:'Plek',opp:'oppervlakte',zijdes:'zijdes'},
+ fr:{boom:'Arbre',haag:'Haie',grind:'Gravier',gras:'Herbe',bosgrond:'Sol forestier',totaal:'total',stroom:'Borne électrique',vuur:'Emplacement feu',weg:'Chemin',pad:'Sentier',water:'Ruisseau',test:'TEST · mesures fictives',info:'Dimensions approximatives (photo drone)',plek:'Emplacement',opp:'surface',zijdes:'côtés'},
+ en:{boom:'Tree',haag:'Hedge',grind:'Gravel',gras:'Grass',bosgrond:'Forest floor',totaal:'total',stroom:'Power point',vuur:'Fire pit',weg:'Road',pad:'Footpath',water:'Stream',test:'TEST · not real measurements',info:'Approximate dimensions (drone photo)',plek:'Pitch',opp:'area',zijdes:'sides'},
+ de:{boom:'Baum',haag:'Hecke',grind:'Kies',gras:'Rasen',bosgrond:'Waldboden',totaal:'gesamt',stroom:'Stromanschluss',vuur:'Feuerstelle',weg:'Weg',pad:'Fußweg',water:'Bach',test:'TEST · keine echten Maße',info:'Maße ungefähr (Drohnenfoto)',plek:'Stellplatz',opp:'Fläche',zijdes:'Seiten'}};
+var SOORTEN=['stroom','vuur','boom','weg','pad','water','haag'];
+var PUNT={stroom:1,vuur:1,boom:1};
+var ONDERGROND=['grind','gras','bosgrond'];
 /* punten: lijst [[x,y],..] of tekst "x,y x,y" (tekst = veilig in de database: geen geneste lijsten) */
 function pts(v){if(typeof v==='string'){v=v.trim();return v?v.split(/\s+/).map(function(t){var a=t.split(',');return[+a[0],+a[1]]}).filter(function(p){return isFinite(p[0])&&isFinite(p[1])}):[]}return Array.isArray(v)?v:[]}
 function ptsTekst(a,d){d=d==null?2:d;return a.map(function(p){return(+p[0].toFixed(d))+','+(+p[1].toFixed(d))}).join(' ')}
@@ -155,31 +163,47 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function symbool(s,x,y,k){var t='translate('+x.toFixed(1)+' '+y.toFixed(1)+')';
   if(s==='stroom')return'<g transform="'+t+'"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="'+C.stroom+'" stroke="'+C.tekst+'" stroke-width="1.5"/><path d="M1.5-6 -4 1h3.5l-1.5 5.5L5.5-1H2z" fill="'+C.tekst+'"/></g>';
   if(s==='vuur')return'<g transform="'+t+'"><circle r="8.5" fill="'+C.vuur+'" stroke="'+C.vuurr+'" stroke-width="1.5"/><path d="M0-5.5c1.8 2.4 3.6 4 3.6 6.4A3.6 3.6 0 0 1-3.6.9C-3.6-.6-2.5-1.7-1.6-2.6c0 1.4.6 2.2 1.4 2.4C.4-1.6-.4-3.3 0-5.5z" fill="#fff"/></g>';
+  if(s==='boom'){var R=Math.max(5,k||7),n=Math.max(7,Math.min(14,Math.round(R/3.2))),ra=(R*Math.sin(Math.PI/n)*1.25).toFixed(1),d='';
+    for(var i=0;i<=n;i++){var a=i*2*Math.PI/n-Math.PI/2,px=(R*Math.cos(a)).toFixed(1),py=(R*Math.sin(a)).toFixed(1);d+=i?'A'+ra+' '+ra+' 0 0 1 '+px+' '+py:'M'+px+' '+py}
+    return'<g transform="'+t+'"><path d="'+d+'Z" fill="'+C.boom+'" fill-opacity=".42" stroke="'+C.haag+'" stroke-width="1.4" stroke-linejoin="round"/>'+(R>9?'<circle cx="'+(-R*.25).toFixed(1)+'" cy="'+(-R*.25).toFixed(1)+'" r="'+(R*.38).toFixed(1)+'" fill="#fff" fill-opacity=".14"/>':'')+'<circle r="'+Math.min(3,Math.max(1.8,R*.14)).toFixed(1)+'" fill="'+C.haag+'"/></g>'}
   return''}
+function haagStijl(w){return[{stroke:C.haag,w:w,op:.9},{stroke:C.haagl,w:w*.55,dash:'0 '+Math.max(4,w*.8).toFixed(1)}]}
 function lijnStijl(s,k){
   if(s==='weg')return[{stroke:C.wegr,w:Math.max(10,3*k)+2},{stroke:C.weg,w:Math.max(10,3*k)}];
+  if(s==='pad'){var pw=Math.max(5,1*k);return[{stroke:C.padr,w:pw+2},{stroke:C.pad,w:pw},{stroke:C.pads,w:pw*.42,dash:'0.1 '+Math.max(5,pw*1.15).toFixed(1)}]}
   if(s==='water')return[{stroke:C.water,w:Math.max(4,1*k),op:.9},{stroke:'#cfe6f2',w:Math.max(1.5,.3*k),dash:'6 6'}];
+  if(s==='haag')return haagStijl(Math.max(6,k));
   return[{stroke:C.mu,w:2}]}
-function legendaIcoon(s){
+function legendaIcoon(s,cid){
+  if(ONDERGROND.indexOf(s)>=0)return'<rect x="0" y="-6" width="18" height="12" rx="2" fill="url(#'+cid+s+')" stroke="'+C.rand+'" stroke-width="1.3"/>';
   if(PUNT[s])return symbool(s,9,0,7);
   return lijnStijl(s,4).map(function(st){return'<path d="M0 0H18" fill="none" stroke="'+st.stroke+'" stroke-width="'+Math.min(st.w,8)+'" stroke-linecap="round"'+(st.dash?' stroke-dasharray="'+st.dash.replace(/[\d.]+$/,'5')+'"':'')+(st.op?' stroke-opacity="'+st.op+'"':'')+'/>'}).join('')}
 
-/* svg(schets, {lang, breedte, legenda, titel}) -> svg-tekst */
+/* svg(schets, {lang, breedte, legenda, titel, hoogte, hoek}) -> svg-tekst */
+function segAfst(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function randAfst(p,P){var m=Infinity;for(var i=0;i<P.length;i++)m=Math.min(m,segAfst(p,P[i],P[(i+1)%P.length]));return m}
 function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
   var P0=pts(s&&s.omtrek);if(P0.length<3)return'';
   var rot=+s.rotatie||0,c=zwaartepunt(P0);
-  var P=P0.map(function(p){return draai(p,c,rot)});
-  // boom/haag (v1) worden genegeerd; beek = penseelstreken {b: breedte m, p} in s.beek
-  var OB=(s.objecten||[]).filter(function(x){return SOORTEN.indexOf(x.s)>=0}).map(function(x){return{s:x.s,b:x.s==='water'?1:null,p:pts(x.p)}})
-    .concat((s.beek||[]).map(function(x){return{s:'water',b:+x.b||1,p:pts(x.p)}})).filter(function(x){return x.p.length})
-    .map(function(x){x.p=x.p.map(function(p){return draai(p,c,rot)});return x});
-  // kader = plek + marge (min. 2,5 m); objecten daarbuiten vallen weg, lijnen worden afgeknipt
-  var px0=Math.min.apply(0,P.map(function(p){return p[0]})),px1=Math.max.apply(0,P.map(function(p){return p[0]})),py0=Math.min.apply(0,P.map(function(p){return p[1]})),py1=Math.max.apply(0,P.map(function(p){return p[1]}));
+  function dr(p){return draai(p,c,rot)}
+  var P=P0.map(dr);
+  // v5: vlakken. Vlak 1 = omtrek (draaipunt blijft het zwaartepunt van vlak 1), vlak 2 optioneel; elk vlak met eigen ondergrond
+  function og(v){return ONDERGROND.indexOf(v)>=0?v:''}
+  var V=[{P0:P0,P:P,og:og(s.ondergrond),Z:s.zijdes}],q2=s.vlak2?pts(s.vlak2.omtrek):[];
+  if(q2.length>2)V.push({P0:q2,P:q2.map(dr),og:og(s.vlak2.ondergrond),Z:s.vlak2.zijdes,A:+s.vlak2.oppervlakte||0});
+  var ALLE=[].concat.apply([],V.map(function(v){return v.P}));
+  // beek en haag = stiftstreken {b: breedte m, p}; boom = punt met kruinstraal r (m); v1-haag (lijn in objecten) = streek van 1 m
+  var OB=(s.objecten||[]).filter(function(x){return SOORTEN.indexOf(x.s)>=0}).map(function(x){return{s:x.s,b:x.s==='water'||x.s==='haag'?1:null,r:x.s==='boom'?Math.max(.5,+x.r||2):null,p:pts(x.p)}})
+    .concat((s.beek||[]).map(function(x){return{s:'water',b:+x.b||1,p:pts(x.p)}}))
+    .concat((s.haag||[]).map(function(x){return{s:'haag',b:+x.b||1,p:pts(x.p)}})).filter(function(x){return x.p.length})
+    .map(function(x){x.p=x.p.map(dr);return x});
+  // kader = plek (alle vlakken) + marge (min. 2,5 m); objecten daarbuiten vallen weg, lijnen worden afgeknipt
+  var px0=Math.min.apply(0,ALLE.map(function(p){return p[0]})),px1=Math.max.apply(0,ALLE.map(function(p){return p[0]})),py0=Math.min.apply(0,ALLE.map(function(p){return p[1]})),py1=Math.max.apply(0,ALLE.map(function(p){return p[1]}));
   var mg=Math.max(2.5,0.18*Math.max(px1-px0,py1-py0)),bx0=px0-mg,bx1=px1+mg,by0=py0-mg,by1=py1+mg;
   function binnen(p,r){return p[0]+r>=bx0&&p[0]-r<=bx1&&p[1]+r>=by0&&p[1]-r<=by1}
-  OB=OB.filter(function(x){return PUNT[x.s]?binnen(x.p[0],0):x.p.some(function(p,i){var q=x.p[i+1];return binnen(p,0)||(q&&binnen([(p[0]+q[0])/2,(p[1]+q[1])/2],0))})});
+  OB=OB.filter(function(x){return PUNT[x.s]?binnen(x.p[0],x.r||0):x.p.some(function(p,i){var q=x.p[i+1];return binnen(p,0)||(q&&binnen([(p[0]+q[0])/2,(p[1]+q[1])/2],0))})});
   var xs=[px0,px1],ys=[py0,py1];
-  OB.forEach(function(x){if(!PUNT[x.s])return;var r=1;xs.push(Math.max(bx0,x.p[0][0]-r),Math.min(bx1,x.p[0][0]+r));ys.push(Math.max(by0,x.p[0][1]-r),Math.min(by1,x.p[0][1]+r))});
+  OB.forEach(function(x){if(!PUNT[x.s])return;var r=x.r||1;xs.push(Math.max(bx0,x.p[0][0]-r),Math.min(bx1,x.p[0][0]+r));ys.push(Math.max(by0,x.p[0][1]-r),Math.min(by1,x.p[0][1]+r))});
   if(OB.some(function(x){return!PUNT[x.s]})){xs.push(px0-Math.min(mg,2),px1+Math.min(mg,2));ys.push(py0-Math.min(mg,2),py1+Math.min(mg,2))}
   var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
   var W=o.breedte||420,pad=30,top=s.test?26:6,vastH=o.hoogte>0?+o.hoogte:0,maxH=vastH?Math.max(2*pad+20,vastH-top):(o.maxHoogte||380);
@@ -189,53 +213,85 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
   var H=vastH||top+bh+2*pad,out=[],rr=o.hoek!=null?Math.max(0,+o.hoek||0):10;
   /* v3 (1-12-2026, Daniël): weg en beek lopen verder dan de plek, dus in de tekening door tot de rand.
      Alleen weergave: eerste en laatste stuk van elke lijn worden in dezelfde richting verlengd en op de rand afgeknipt.
-     Richting = vanaf een punt ±2 m terug (stiftstreken bestaan uit veel kleine stapjes). Een verlenging stopt aan de plekrand.
+     Richting = vanaf een punt ±2 m terug (stiftstreken bestaan uit veel kleine stapjes). Een verlenging stopt aan de plekrand (elk vlak).
      Weg: stopt ook waar ze een andere weg raakt. Beek: een uiteinde waar de beek verderop al doorloopt (andere streek,
-     stuk weggegumd) wordt niet verlengd. Kader, schaal, m² en zijdes veranderen niet. */
+     stuk weggegumd) wordt niet verlengd. Haag wordt nooit verlengd. Kader, schaal, m² en zijdes veranderen niet. */
   var VER=Math.hypot(W,H)/k+1,wegB=Math.max(10,3*k)/k;
-  function br_(x){return x.s==='weg'?wegB:Math.max(3/k,x.b||1)}
+  var padB=Math.max(5,1*k)/k;
+  function br_(x){return x.s==='weg'?wegB:x.s==='pad'?padB:Math.max(3/k,x.b||1)}
+  // pad: stopt aan een weg of een ander pad; een uiteinde dat al op een weg ligt, wordt niet verlengd
+  function botst(x,y){return y.s===x.s||(x.s==='pad'&&y.s==='weg')}
+  function opWeg(a){return OB.some(function(y){if(y.s!=='weg'||y.p.length<2)return false;for(var i=0;i+1<y.p.length;i++)if(segAfst(a,y.p[i],y.p[i+1])<wegB/2+padB)return true;return false})}
   function richting(p,eind){var n=p.length,a=eind?p[n-1]:p[0],tot=0,j,q=null;for(j=1;j<n;j++)tot+=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]);
     var min=Math.min(2,0.3*tot);for(j=eind?n-2:1;j>=0&&j<n;j+=eind?-1:1){q=p[j];if(Math.hypot(a[0]-q[0],a[1]-q[1])>=min)break}
     var d=q?Math.hypot(a[0]-q[0],a[1]-q[1]):0;return d>1e-6?[(a[0]-q[0])/d,(a[1]-q[1])/d]:null}
-  function raakt(x,a,u){var best=Infinity,bx=br_(x);OB.forEach(function(y){if(y===x||y.s!==x.s||PUNT[y.s])return;var tol=(bx+br_(y))/2,lo=Math.max(.3,bx/2);
+  function raakt(x,a,u){var best=Infinity,bx=br_(x);OB.forEach(function(y){if(y===x||!botst(x,y)||PUNT[y.s])return;var tol=(bx+br_(y))/2,lo=Math.max(.3,bx/2);
     for(var i=0;i<y.p.length;i++){var p=y.p[i],q=y.p[i+1]||p,n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/.25));
       for(var j=0;j<=n;j++){var dx=p[0]+(q[0]-p[0])*j/n-a[0],dy=p[1]+(q[1]-p[1])*j/n-a[1],f=dx*u[0]+dy*u[1];if(f>lo&&f<best&&Math.abs(dx*u[1]-dy*u[0])<tol)best=f}}});return best}
-  function totPlek(a,u){var best=Infinity;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],ex=q[0]-p[0],ey=q[1]-p[1],den=u[0]*ey-u[1]*ex;if(Math.abs(den)<1e-9)continue;
-      var t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,s2=((p[0]-a[0])*u[1]-(p[1]-a[1])*u[0])/den;if(t>.05&&s2>=0&&s2<=1&&t<best)best=t}return best}
-  function verleng(x,eind){var p=x.p,a=eind?p[p.length-1]:p[0],u=richting(p,eind);if(!u)return null;
+  function totPlek(a,u){var best=Infinity;V.forEach(function(v){var Q=v.P;for(var i=0;i<Q.length;i++){var p=Q[i],q=Q[(i+1)%Q.length],ex=q[0]-p[0],ey=q[1]-p[1],den=u[0]*ey-u[1]*ex;if(Math.abs(den)<1e-9)continue;
+      var t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,s2=((p[0]-a[0])*u[1]-(p[1]-a[1])*u[0])/den;if(t>.05&&s2>=0&&s2<=1&&t<best)best=t}});return best}
+  function verleng(x,eind){var p=x.p,a=eind?p[p.length-1]:p[0],u=richting(p,eind);if(!u)return null;if(x.s==='pad'&&opWeg(a))return null;
     var r=raakt(x,a,u);if(x.s==='water'&&r<Infinity)return null;var L=Math.min(VER,r,totPlek(a,u));return L>.05?[a[0]+u[0]*L,a[1]+u[1]*L]:null}
-  OB.forEach(function(x){if(PUNT[x.s]||x.p.length<2)return;var b=verleng(x,false),e=verleng(x,true);x.d=(b?[b]:[]).concat(x.p,e?[e]:[])});
+  OB.forEach(function(x){if(PUNT[x.s]||x.s==='haag'||x.p.length<2)return;var b=verleng(x,false),e=verleng(x,true);x.d=(b?[b]:[]).concat(x.p,e?[e]:[])});
+  var cid='tdws'+Math.random().toString(36).slice(2,8),leg=o.legenda!==false;
+  // ondergrond-patronen (alleen als een vlak een ondergrond heeft)
+  var OGS=ONDERGROND.filter(function(g){return V.some(function(v){return v.og===g})}),VUL={grind:C.grind,gras:C.gras,bosgrond:C.bosgrond};
+  if(OGS.length){out.push('<defs>');
+    if(OGS.indexOf('grind')>=0)out.push('<pattern id="'+cid+'grind" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="'+C.grind+'"/><circle cx="2" cy="2.2" r=".95" fill="'+C.grindk+'"/><circle cx="6.6" cy="4.8" r=".75" fill="#968a70"/><circle cx="3.6" cy="7.4" r=".65" fill="#bfb398"/><circle cx="7.8" cy="8.2" r=".5" fill="'+C.grindk+'"/></pattern>');
+    if(OGS.indexOf('gras')>=0)out.push('<pattern id="'+cid+'gras" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="'+C.gras+'"/><path d="M2 8.5l.9-3.2M3.2 8.6l1.3-2.7M7.4 3.6l.7-2.6M8.5 3.8l1.1-2.2" fill="none" stroke="'+C.grask+'" stroke-width=".95" stroke-linecap="round"/></pattern>');
+    // v6 bosgrond: donkerder bruin-groen, kleine blaadjes (bruin) en naaldjes (groen), duidelijk anders dan grind (korrels) en gras (sprietjes)
+    if(OGS.indexOf('bosgrond')>=0)out.push('<pattern id="'+cid+'bosgrond" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="'+C.bosgrond+'"/><path d="M1.8 4.8c1.6-2.2 4.2-2.2 5 0-1.6 1.8-3.6 1.8-5 0zM7.8 11.4c1.5-2 3.9-1.9 4.6.1-1.5 1.7-3.3 1.7-4.6-.1z" fill="'+C.bosgrondk+'" fill-opacity=".9"/><path d="M9 2l3 1.8M10.8 1.2l-.5 3.2M1.4 10.2l3.2.7M3.2 8.8l-.7 3.2" fill="none" stroke="'+C.bosgrondn+'" stroke-width="1.1" stroke-linecap="round"/></pattern>');
+    out.push('</defs>')}
   // achtergrond
   out.push('<rect x="0" y="0" width="'+W+'" height="__H__" rx="'+rr+'" fill="'+C.bg+'"/>');
   // clip: wegen/beken lopen tot de rand van de tekening (bovenhoeken rond; onderaan recht als de legenda eronder komt)
-  var cid='tdws'+Math.random().toString(36).slice(2,8),leg=o.legenda!==false;
   out.push('<clipPath id="'+cid+'"><path d="M0 '+rr+'A'+rr+' '+rr+' 0 0 1 '+rr+' 0H'+(W-rr)+'A'+rr+' '+rr+' 0 0 1 '+W+' '+rr+(leg?'V'+H.toFixed(1)+'H0Z':'V'+(H-rr).toFixed(1)+'A'+rr+' '+rr+' 0 0 1 '+(W-rr)+' '+H.toFixed(1)+'H'+rr+'A'+rr+' '+rr+' 0 0 1 0 '+(H-rr).toFixed(1)+'Z')+'"/></clipPath><g clip-path="url(#'+cid+')">');
   function pad_(x){var q=x.d||x.p;return q.length===1?'M'+X(q[0]).toFixed(1)+' '+Y(q[0]).toFixed(1)+'h0.1':'M'+q.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')}
-  OB.filter(function(x){return x.s==='weg'&&x.p.length>1}).forEach(function(x){var d=pad_(x);
-    lijnStijl('weg',k).forEach(function(st){out.push('<path d="'+d+'" fill="none" stroke="'+st.stroke+'" stroke-width="'+st.w.toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')})});
+  ['weg','pad'].forEach(function(sn){OB.filter(function(x){return x.s===sn&&x.p.length>1}).forEach(function(x){var d=pad_(x);
+    lijnStijl(sn,k).forEach(function(st){out.push('<path d="'+d+'" fill="none" stroke="'+st.stroke+'" stroke-width="'+st.w.toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"'+(st.dash?' stroke-dasharray="'+st.dash+'"':'')+'/>')})})});
   // beek als stift: alle streken in één groep, zodat overlappen één egaal vlak geeft
   var W_=OB.filter(function(x){return x.s==='water'});if(W_.length){out.push('<g opacity=".85">');
     W_.forEach(function(x){out.push('<path d="'+pad_(x)+'" fill="none" stroke="'+C.water+'" stroke-width="'+Math.max(3,x.b*k).toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')});
     out.push('</g><g opacity=".5">');W_.forEach(function(x){if(x.b*k>9)out.push('<path d="'+pad_(x)+'" fill="none" stroke="#cfe6f2" stroke-width="1.3" stroke-dasharray="5 7" stroke-linecap="round"/>')});out.push('</g>')}
   out.push('</g>');
   if(leg&&OB.some(function(x){return x.d}))out.push('<path d="M0 '+H.toFixed(1)+'H'+W+'" stroke="#dbe3d8" stroke-width="1"/>');
-  // plek
-  out.push('<path d="M'+P.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')+'Z" fill="'+C.plek+'" stroke="'+C.rand+'" stroke-width="2.5" stroke-linejoin="round"/>');
+  // plek: elk vlak met de vulling van zijn ondergrond (zonder ondergrond: zoals voorheen)
+  V.forEach(function(v){out.push('<path d="M'+v.P.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')+'Z" fill="'+(v.og?'url(#'+cid+v.og+')':C.plek)+'" stroke="'+C.rand+'" stroke-width="2.5" stroke-linejoin="round"/>')});
+  // haag (stift) en bomen bovenop de plek, ook afgeknipt op de rand van de tekening
+  var H_=OB.filter(function(x){return x.s==='haag'}),B_=OB.filter(function(x){return x.s==='boom'});
+  if(H_.length||B_.length){out.push('<g clip-path="url(#'+cid+')">');
+    if(H_.length){out.push('<g opacity=".92">');H_.forEach(function(x){var w=Math.max(4,x.b*k);out.push('<path d="'+pad_(x)+'" fill="none" stroke="'+C.haag+'" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')});
+      out.push('</g><g opacity=".9">');H_.forEach(function(x){var w=Math.max(4,x.b*k),st=haagStijl(w)[1];out.push('<path d="'+pad_(x)+'" fill="none" stroke="'+st.stroke+'" stroke-width="'+st.w.toFixed(1)+'" stroke-dasharray="'+st.dash+'" stroke-linecap="round" stroke-linejoin="round"/>')});out.push('</g>')}
+    B_.forEach(function(x){out.push(symbool('boom',X(x.p[0]),Y(x.p[0]),Math.max(6,x.r*k)))});
+    out.push('</g>')}
   OB.filter(function(x){return x.s==='stroom'||x.s==='vuur'}).forEach(function(x){out.push(symbool(x.s,X(x.p[0]),Y(x.p[0])))});
-  // obstakels (weg/beek en symbolen): staat een maat daarop, dan komt hij binnen de plek
-  var obst=[];OB.forEach(function(x){if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var q_=x.d||x.p,i=0;i+1<q_.length;i++){var a=[X(q_[i]),Y(q_[i])],b=[X(q_[i+1]),Y(q_[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
-    for(var j=0;j<=n;j++)obst.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,(x.s==='weg'?Math.max(10,3*k)/2:Math.max(3,(x.b||1)*k)/2)+8])}});
+  // obstakels (weg/beek/haag en symbolen): staat een maat daarop, dan komt hij binnen de plek
+  var obst=[];OB.forEach(function(x){if(x.s==='boom')return;if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var q_=x.d||x.p,i=0;i+1<q_.length;i++){var a=[X(q_[i]),Y(q_[i])],b=[X(q_[i+1]),Y(q_[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
+    for(var j=0;j<=n;j++)obst.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,(x.s==='weg'?Math.max(10,3*k)/2:x.s==='pad'?Math.max(5,k)/2+1:Math.max(x.s==='haag'?4:3,(x.b||1)*k)/2)+8])}});
   function bots(x,y){return obst.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<o[2]})}
-  // maten langs de zijdes
-  var Z=s.zijdes&&s.zijdes.length===P.length?s.zijdes.map(Number):zijdes(P0),cw=opp(P)>0?1:-1,txt='font-family="system-ui,-apple-system,Segoe UI,sans-serif"';
-  P.forEach(function(p,i){var q=P[(i+1)%P.length],ax=X(p),ay=Y(p),bx=X(q),by=Y(q),len=Math.hypot(bx-ax,by-ay);if(len<22)return;
-    var nx=(by-ay)/len*cw,ny=-(bx-ax)/len*cw,mx=(ax+bx)/2+nx*11,my=(ay+by)/2+ny*11;if(bots(mx,my)){mx=(ax+bx)/2-nx*12;my=(ay+by)/2-ny*12}var ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
-    if(ang>90)ang-=180;else if(ang<-90)ang+=180;
-    out.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="'+C.tekst+'" stroke="'+C.bg+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+getal(Z[i],lang)+' m</text>')});
-  P.forEach(function(p){out.push('<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="2.6" fill="'+C.rand+'"/>')});
-  // oppervlakte in het midden
-  var cc=zwaartepunt(P),A=s.oppervlakte||oppervlakte(P0);
-  out.push('<text x="'+X(cc).toFixed(1)+'" y="'+Y(cc).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="'+C.rand+'" stroke="'+C.plek+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
+  // maten langs de zijdes; bij vlak 2 niet langs een zijde die op de rand van vlak 1 ligt (gedeelde rand)
+  var txt='font-family="system-ui,-apple-system,Segoe UI,sans-serif"';
+  V.forEach(function(v,vi){var Q=v.P,Z=v.Z&&v.Z.length===Q.length?v.Z.map(Number):zijdes(v.P0),cw=opp(Q)>0?1:-1;
+    Q.forEach(function(p,i){var q=Q[(i+1)%Q.length],ax=X(p),ay=Y(p),bx=X(q),by=Y(q),len=Math.hypot(bx-ax,by-ay);if(len<22)return;
+      var ander=V.length>1?V[1-vi].P:null,gedeeld=ander&&randAfst(p,ander)<.35&&randAfst(q,ander)<.35&&randAfst([(p[0]+q[0])/2,(p[1]+q[1])/2],ander)<.35;
+      if(vi>0&&gedeeld)return;
+      // gedeelde rand (grind/gras): de maat staat op de lijn zelf, niet in het andere vlak
+      var nx=(by-ay)/len*cw,ny=-(bx-ax)/len*cw,mx=(ax+bx)/2+nx*11,my=(ay+by)/2+ny*11;if(gedeeld){mx=(ax+bx)/2;my=(ay+by)/2}else if(bots(mx,my)){mx=(ax+bx)/2-nx*12;my=(ay+by)/2-ny*12}var ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+      if(ang>90)ang-=180;else if(ang<-90)ang+=180;if(V.length>1)obst.push([mx,my,16]);
+      out.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="'+C.tekst+'" stroke="'+C.bg+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+getal(Z[i],lang)+' m</text>')})});
+  V.forEach(function(v){v.P.forEach(function(p){out.push('<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="2.6" fill="'+C.rand+'"/>')})});
+  // oppervlakte in het midden van elk vlak (één vlak: zoals voorheen het opgeslagen totaal); ondergrond klein eronder
+  var twee=V.length>1;
+  V.forEach(function(v,vi){v.opp=twee?(vi&&v.A?v.A:oppervlakte(v.P0)):(s.oppervlakte||oppervlakte(P0))});
+  // twee vlakken in een kleine tekening (galerijkaart): past een label niet in zijn vlak, dan één totaal in het midden van de plek
+  var klein=twee&&V.some(function(v){var xs_=v.P.map(X),ys_=v.P.map(Y);return Math.max.apply(0,xs_)-Math.min.apply(0,xs_)<('± '+Math.round(v.opp)+' m²').length*15*.62+10||Math.max.apply(0,ys_)-Math.min.apply(0,ys_)<(v.og?44:28)});
+  var LB=klein?[{P:[[px0,py0],[px1,py0],[px1,py1],[px0,py1]],opp:V.reduce(function(t,v){return t+v.opp},0),og:''}]:V;
+  if(klein&&+s.oppervlakte)LB[0].opp=+s.oppervlakte;
+  LB.forEach(function(v,vi){var cc=zwaartepunt(v.P),A=v.opp;
+    var fs=twee&&!klein?15:17,halo=v.og?VUL[v.og]:klein?C.bg:C.plek,cy=Y(cc)-(v.og?6:0);
+    out.push('<text x="'+X(cc).toFixed(1)+'" y="'+cy.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="'+C.rand+'" stroke="'+halo+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
+    if(v.og)out.push('<text x="'+X(cc).toFixed(1)+'" y="'+(cy+fs*.95).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="'+C.tekst+'" stroke="'+halo+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+esc(T[v.og].toLowerCase())+'</text>')});
+  var Atot=twee?(+s.oppervlakte||V.reduce(function(t,v){return t+v.opp},0)):V[0].opp;
   // schaalbalk
   var stap=[1,2,5,10,20,50].filter(function(v){return v*k<=110}).pop()||1,sx=12,sy=top+18;
   var sbw=stap*k+5+(String(stap).length+2)*6.2;
@@ -245,15 +301,16 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
     out.push('<g transform="translate('+nx0+' '+ny0+') rotate('+na.toFixed(1)+')"><circle r="13" fill="#fff" fill-opacity=".85" stroke="'+C.mu+'" stroke-width="1"/><path d="M0-10 5 4 0 1-5 4z" fill="'+C.tekst+'"/></g><text x="'+nx0+'" y="'+(ny0+27)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+C.mu+'" '+txt+'>N</text>')}
   // test-band
   if(s.test)out.push('<rect x="0" y="0" width="'+W+'" height="22" rx="10" fill="'+C.test+'"/><rect x="0" y="12" width="'+W+'" height="10" fill="'+C.test+'"/><text x="'+(W/2)+'" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" '+txt+'>'+esc(T.test)+'</text>');
-  // legenda: alleen gebruikte symbolen
-  var y=H;if(o.legenda!==false){var used=SOORTEN.filter(function(sn){return OB.some(function(x){return x.s===sn})}),lx=12,ly=H+16;
+  // legenda: alleen gebruikte ondergronden en symbolen; bij twee vlakken het totaal in de onderste regel
+  var y=H;if(leg){var used=OGS.concat(SOORTEN.filter(function(sn){return OB.some(function(x){return x.s===sn})})),lx=12,ly=H+16;
     used.forEach(function(sn){var w=26+T[sn].length*6.4+14;if(lx+w>W-8){lx=12;ly+=20}
-      out.push('<g transform="translate('+lx+' '+ly+')">'+legendaIcoon(sn)+'<text x="24" y="0" dominant-baseline="central" font-size="11.5" fill="'+C.tekst+'" '+txt+'>'+esc(T[sn])+'</text></g>');lx+=w});
-    var ny=used.length?ly+20:H+14;out.push('<text x="12" y="'+ny+'" font-size="10.5" fill="'+C.mu+'" '+txt+'>'+esc(T.info)+'</text>');y=ny+8}
-  var aria=(o.titel?o.titel+': ':'')+'± '+Math.round(A)+' m², '+Z.length+' '+T.zijdes+' ('+Z.map(function(z){return getal(z,lang)}).join(' / ')+' m)';
+      out.push('<g transform="translate('+lx+' '+ly+')">'+legendaIcoon(sn,cid)+'<text x="24" y="0" dominant-baseline="central" font-size="11.5" fill="'+C.tekst+'" '+txt+'>'+esc(T[sn])+'</text></g>');lx+=w});
+    var ny=used.length?ly+20:H+14;out.push('<text x="12" y="'+ny+'" font-size="10.5" fill="'+C.mu+'" '+txt+'>'+(twee?'<tspan font-weight="700" fill="'+C.rand+'">± '+Math.round(Atot)+' m² '+esc(T.totaal)+'</tspan> · ':'')+esc(T.info)+'</text>');y=ny+8}
+  var Z1=V[0].Z&&V[0].Z.length===P.length?V[0].Z.map(Number):zijdes(P0);
+  var aria=(o.titel?o.titel+': ':'')+'± '+Math.round(Atot)+' m²'+(twee?' ('+V.map(function(v){return(v.og?T[v.og].toLowerCase()+' ':'')+'± '+Math.round(v.opp)+' m²'}).join(' + ')+')':V[0].og?' ('+T[V[0].og].toLowerCase()+')':'')+', '+Z1.length+' '+T.zijdes+' ('+Z1.map(function(z){return getal(z,lang)}).join(' / ')+' m)';
   return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+Math.ceil(y)+'" role="img" aria-label="'+esc(aria)+'" style="width:100%;height:auto;display:block"><title>'+esc(aria)+'</title>'+out.join('').replace('__H__',(y).toFixed(0))+'</svg>'}
 
-return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,zwaartepunt:zwaartepunt,draai:draai,SOORTEN:SOORTEN,PUNT:PUNT,L:L,C:C}})();
+return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,zwaartepunt:zwaartepunt,draai:draai,SOORTEN:SOORTEN,PUNT:PUNT,ONDERGROND:ONDERGROND,L:L,C:C}})();
 
 </script>
 <script type="module" src="https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js"></script>
