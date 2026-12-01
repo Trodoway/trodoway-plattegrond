@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-11-30T19:02:38.440Z",
+ "bijgewerkt": "2026-12-01T07:02:46.202Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -44,9 +44,9 @@
     2,
     "vuurschaal"
    ],
-   "maat": "10x7.5",
+   "maat": "10.5x6.5",
    "oms": {
-    "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras."
+    "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras. dichtbij sanitair"
    },
    "fotos": {
     "thumb": "fotos/p01-3-400.jpg",
@@ -72,11 +72,12 @@
     2943,
     2954,
     2953,
-    2
+    2,
+    "vuurplaats"
    ],
    "maat": "10x8",
    "oms": {
-    "nl": "Grote grasplek aan het begin van de camping. Niet bereikbaar met auto, kruiwagens bij parkeerplaats voor de spullen. makkelijke toegang tot de beek"
+    "nl": "Grote grasplek aan het begin van de camping. Niet bereikbaar met auto, kruiwagens bij parkeerplaats voor de spullen. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant. dichtbij sanitair."
    },
    "fotos": {
     "thumb": "fotos/p02-6-400.jpg",
@@ -109,11 +110,12 @@
     2952,
     2943,
     2954,
-    2
+    2,
+    "vuurplaats"
    ],
    "maat": "",
    "oms": {
-    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek"
+    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant"
    },
    "fotos": {
     "thumb": "fotos/p04-2-400.jpg",
@@ -146,11 +148,12 @@
     2952,
     2943,
     2954,
-    2
+    2,
+    "vuurplaats"
    ],
    "maat": "",
    "oms": {
-    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats."
+    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek. de plek is hoger gelegen aan de beek.  geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. onze 2 schapen grazen overdag aan de overkant"
    },
    "fotos": {
     "thumb": "fotos/p06-4-400.jpg",
@@ -187,11 +190,12 @@
     2952,
     2953,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "13x5",
    "oms": {
-    "nl": "Grote grindplek aan de beek, beek is makkelijk toegangkelijk."
+    "nl": "Grote plek met steentjes als ondergrond, direct aan de beek, beek is makkelijk toegangkelijk. onze 2 schapen grazen overdag aan de overkant"
    },
    "fotos": {
     "thumb": "fotos/p08-2-400.jpg",
@@ -220,7 +224,8 @@
     2953,
     2954,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x6.5",
    "oms": {
@@ -251,11 +256,12 @@
     2953,
     2956,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "9x4.5",
    "oms": {
-    "nl": "Plek met redelijk stijle toegang, niet geschikt voor grotere/zware campers. Omringd door veel bomen"
+    "nl": "Plek met redelijk stijle toegang, niet geschikt voor grotere/zware campers."
    },
    "fotos": {
     "thumb": "fotos/p10-2-400.jpg",
@@ -283,7 +289,8 @@
     2949,
     2953,
     2960,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "6x4+5x4.5",
    "oms": {
@@ -314,7 +321,8 @@
     2950,
     2954,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x6",
    "oms": {
@@ -368,7 +376,8 @@
     2953,
     2954,
     2960,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x7"
   },
@@ -403,7 +412,8 @@
     2952,
     2954,
     2958,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x7"
   },
@@ -425,7 +435,8 @@
     2952,
     2954,
     2958,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "10x10"
   },
@@ -445,7 +456,8 @@
     2952,
     2954,
     2960,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": ""
   },
@@ -467,7 +479,8 @@
     2952,
     2954,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "",
    "oms": {
@@ -477,7 +490,8 @@
     "thumb": "fotos/p22-7-400.jpg",
     "site": [
      "fotos/p22-7.jpg",
-     "fotos/p22-1.jpg"
+     "fotos/p22-1.jpg",
+     "fotos/p22-2.jpg"
     ]
    }
   },
@@ -499,7 +513,8 @@
     2952,
     2954,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "",
    "oms": {
@@ -509,7 +524,8 @@
     "thumb": "fotos/p23-1-400.jpg",
     "site": [
      "fotos/p23-1.jpg",
-     "fotos/p23-2.jpg"
+     "fotos/p23-2.jpg",
+     "fotos/p23-5.jpg"
     ]
    }
   },
@@ -530,7 +546,8 @@
     2951,
     2953,
     2959,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "7.5x5",
    "oms": {
@@ -540,8 +557,7 @@
     "thumb": "fotos/p24-1-400.jpg",
     "site": [
      "fotos/p24-2.jpg",
-     "fotos/p24-1.jpg",
-     "fotos/p24-3.jpg"
+     "fotos/p24-1.jpg"
     ]
    }
   },
@@ -562,7 +578,8 @@
     2951,
     2953,
     2960,
-    2
+    2,
+    "vuurschaal"
    ],
    "maat": "8x8",
    "oms": {
@@ -999,7 +1016,17 @@
     2960,
     2
    ],
-   "maat": "10x7"
+   "maat": "10x7",
+   "oms": {
+    "nl": "bosgrond/ gras als ondergrond aan beide kanten heg."
+   },
+   "fotos": {
+    "thumb": "fotos/p42-1-400.jpg",
+    "site": [
+     "fotos/p42-1.jpg",
+     "fotos/p42-2.jpg"
+    ]
+   }
   },
   {
    "nr": "43",
@@ -1021,7 +1048,18 @@
     2959,
     2
    ],
-   "maat": "10x7.5"
+   "maat": "10x7.5",
+   "oms": {
+    "nl": "verhard met steentjes. aan beide kanten heg."
+   },
+   "fotos": {
+    "thumb": "fotos/p43-2-400.jpg",
+    "site": [
+     "fotos/p43-1.jpg",
+     "fotos/p43-2.jpg",
+     "fotos/p43-3.jpg"
+    ]
+   }
   },
   {
    "nr": "44",
@@ -1043,7 +1081,18 @@
     2959,
     2
    ],
-   "maat": "10x9"
+   "maat": "10x9",
+   "oms": {
+    "nl": "steentjes als ondergrond. aan beide kanten groen tussen de plekken."
+   },
+   "fotos": {
+    "thumb": "fotos/p44-4-400.jpg",
+    "site": [
+     "fotos/p44-9.jpg",
+     "fotos/p44-5.jpg",
+     "fotos/p44-4.jpg"
+    ]
+   }
   },
   {
    "nr": "45",
@@ -1065,7 +1114,17 @@
     2959,
     2
    ],
-   "maat": "10x8"
+   "maat": "10x8",
+   "oms": {
+    "nl": "laatste plek die bereikbaar is met de auto. steentjes als ondergrond."
+   },
+   "fotos": {
+    "thumb": "fotos/p45-1-400.jpg",
+    "site": [
+     "fotos/p45-1.jpg",
+     "fotos/p45-4.jpg"
+    ]
+   }
   },
   {
    "nr": "46",
