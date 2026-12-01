@@ -1,6 +1,7 @@
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): versie "vuur" + plekschets in het plekvenster. Basis: klaar-voor-live/widget-plattegrond-boeken-2026-11-29-vuur.html =====
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): label "Bewerkte foto" + uitleg op foto's die in Plekkenbeheer als AI-bewerkt gemarkeerd zijn (plekken.json fotos.bewerkt). =====
 <!-- Basis: concept/widget-plattegrond-boeken-schets.html (vuur + plekschets). -->
+<!-- ===== v10 1-12-2026 (live, akkoord Daniël): v9 + schets.js v8 (labels raken elkaar niet, galerijkaart alleen totaal) + NL-tag/filter "steentjes". ===== -->
 <!-- ===== v9 1-12-2026 (live, akkoord Daniël): v8 + schets.js v7 (tweede vlak, ondergrond steentjes/gras/bosgrond, boom, haag, pad). ===== -->
 <!-- ===== v8 1-12-2026: v7 + schaalbalk op lichte achtergrond + schets vult de galerijkaart (weg en beek tot de rand van de kaart). ===== -->
 <!-- ===== CONCEPT v7 1-12-2026: v6 + plekschets: weg en beek lopen door tot de rand van de tekening (alleen weergave). Niet live. ===== -->
@@ -33,12 +34,12 @@ function knop(p,l,attr){var m=m2(p);return'<button type="button" class="tdw-vorm
 var REG={},nr=0,RO=null;
 function teken(el){var r=REG[el.getAttribute('data-tdwsk')];if(!r)return;var w=Math.round(el.clientWidth),h=Math.round(el.clientHeight);if(w<8||h<8)return;
   var bw=Math.max(w,200),bh=Math.max(h,150),sl=bw+'x'+bh;if(el.getAttribute('data-tdwmaat')===sl)return;el.setAttribute('data-tdwmaat',sl);
-  el.innerHTML=TDWSchets.svg(r.s,{lang:r.l,legenda:false,breedte:bw,hoogte:bh,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}
+  el.innerHTML=TDWSchets.svg(r.s,{lang:r.l,legenda:false,zijmaten:false,breedte:bw,hoogte:bh,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}
 function volg(){if(RO||!window.ResizeObserver)return;var wacht=[],raf=0;RO=new ResizeObserver(function(es){es.forEach(function(e){if(wacht.indexOf(e.target)<0)wacht.push(e.target)});
   if(!raf)raf=requestAnimationFrame(function(){raf=0;var l=wacht;wacht=[];l.forEach(function(el){if(document.contains(el))teken(el);else RO.unobserve(el)})})});
   new MutationObserver(function(){document.querySelectorAll('.tdw-gsv[data-tdwsk]:not([data-tdwob])').forEach(function(el){el.setAttribute('data-tdwob','1');RO.observe(el)})}).observe(document.body,{childList:true,subtree:true})}
 function kaart(p,l,attr,cls){var m=m2(p),id='k'+(++nr);REG[id]={s:p.schets,l:l};if(nr>400){var oud='k'+(nr-400);delete REG[oud]}try{volg()}catch(e){}
-  return'<div class="'+cls+' tdw-gs"><button type="button" '+attr+' aria-label="'+esc(t(l,'kaart')+(m?' ('+m+')':''))+'"><span class="tdw-gsv" data-tdwsk="'+id+'">'+TDWSchets.svg(p.schets,{lang:l,legenda:false,breedte:400,hoogte:300,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')+'</span><span class="tdw-gcap">'+esc(t(l,'kaart'))+'</span></button></div>'}
+  return'<div class="'+cls+' tdw-gs"><button type="button" '+attr+' aria-label="'+esc(t(l,'kaart')+(m?' ('+m+')':''))+'"><span class="tdw-gsv" data-tdwsk="'+id+'">'+TDWSchets.svg(p.schets,{lang:l,legenda:false,zijmaten:false,breedte:400,hoogte:300,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')+'</span><span class="tdw-gcap">'+esc(t(l,'kaart'))+'</span></button></div>'}
 function groot(p,l,titel){return'<div class="tdw-lbs" role="img" aria-label="'+esc(t(l,'kaart'))+'">'+TDWSchets.svg(p.schets,{lang:l,titel:titel})+'</div>'}
 var css='.tdw-vorm{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 13px 6px 9px;border:1.5px solid #22693b;border-radius:999px;background:#e2efe4;color:#1d4d2c;font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;width:auto;height:auto;position:static}'+
  '.tdw-vorm:hover{background:#d2e7d6}.tdw-vorm:focus-visible{outline:2px solid #22693b;outline-offset:2px}.tdw-vorm svg{flex:none;display:block}'+
@@ -128,6 +129,7 @@ return{heeft:heeft,m2:m2,knop:knop,kaart:kaart,groot:groot,t:t}})();
    v3 1-12-2026: weg en beek lopen in de tekening door tot de rand (alleen weergave, opgeslagen punten blijven gelijk).
    v4 1-12-2026: schaalbalk op een lichte, half doorzichtige achtergrond; opties hoogte (vaste tekenhoogte, tekening
    gecentreerd, voor de galerijkaart in de widget) en hoek (afronding, standaard 10).
+   v8 1-12-2026 (Daniël): labels raken elkaar niet meer (zijmaat valt weg of schuift naar buiten); optie zijmaten:false = alleen totaal (galerijkaart).
    v7 1-12-2026 (Daniël): object 'pad' (voetpad, ± 1 m, zand met stapstenen) naast 'weg'; loopt door tot de rand, stopt aan een weg of ander pad.
    v6 1-12-2026 (Daniël): ondergrond ook 'bosgrond' (bruin-groen met blaadjes en naaldjes).
    v5 1-12-2026 (Daniël): tweede vlak (vlak2) en ondergrond grind/gras per vlak; boom (kruin, straal r in m) en haag (stift, zoals de beek).
@@ -179,7 +181,7 @@ function legendaIcoon(s,cid){
   if(PUNT[s])return symbool(s,9,0,7);
   return lijnStijl(s,4).map(function(st){return'<path d="M0 0H18" fill="none" stroke="'+st.stroke+'" stroke-width="'+Math.min(st.w,8)+'" stroke-linecap="round"'+(st.dash?' stroke-dasharray="'+st.dash.replace(/[\d.]+$/,'5')+'"':'')+(st.op?' stroke-opacity="'+st.op+'"':'')+'/>'}).join('')}
 
-/* svg(schets, {lang, breedte, legenda, titel, hoogte, hoek}) -> svg-tekst */
+/* svg(schets, {lang, breedte, legenda, titel, hoogte, hoek, zijmaten}) -> svg-tekst */
 function segAfst(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
 function randAfst(p,P){var m=Infinity;for(var i=0;i<P.length;i++)m=Math.min(m,segAfst(p,P[i],P[(i+1)%P.length]));return m}
 function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
@@ -269,28 +271,42 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
   var obst=[];OB.forEach(function(x){if(x.s==='boom')return;if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var q_=x.d||x.p,i=0;i+1<q_.length;i++){var a=[X(q_[i]),Y(q_[i])],b=[X(q_[i+1]),Y(q_[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
     for(var j=0;j<=n;j++)obst.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,(x.s==='weg'?Math.max(10,3*k)/2:x.s==='pad'?Math.max(5,k)/2+1:Math.max(x.s==='haag'?4:3,(x.b||1)*k)/2)+8])}});
   function bots(x,y){return obst.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<o[2]})}
-  // maten langs de zijdes; bij vlak 2 niet langs een zijde die op de rand van vlak 1 ligt (gedeelde rand)
-  var txt='font-family="system-ui,-apple-system,Segoe UI,sans-serif"';
-  V.forEach(function(v,vi){var Q=v.P,Z=v.Z&&v.Z.length===Q.length?v.Z.map(Number):zijdes(v.P0),cw=opp(Q)>0?1:-1;
-    Q.forEach(function(p,i){var q=Q[(i+1)%Q.length],ax=X(p),ay=Y(p),bx=X(q),by=Y(q),len=Math.hypot(bx-ax,by-ay);if(len<22)return;
-      var ander=V.length>1?V[1-vi].P:null,gedeeld=ander&&randAfst(p,ander)<.35&&randAfst(q,ander)<.35&&randAfst([(p[0]+q[0])/2,(p[1]+q[1])/2],ander)<.35;
-      if(vi>0&&gedeeld)return;
-      // gedeelde rand (grind/gras): de maat staat op de lijn zelf, niet in het andere vlak
-      var nx=(by-ay)/len*cw,ny=-(bx-ax)/len*cw,mx=(ax+bx)/2+nx*11,my=(ay+by)/2+ny*11;if(gedeeld){mx=(ax+bx)/2;my=(ay+by)/2}else if(bots(mx,my)){mx=(ax+bx)/2-nx*12;my=(ay+by)/2-ny*12}var ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
-      if(ang>90)ang-=180;else if(ang<-90)ang+=180;if(V.length>1)obst.push([mx,my,16]);
-      out.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="'+C.tekst+'" stroke="'+C.bg+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+getal(Z[i],lang)+' m</text>')})});
-  V.forEach(function(v){v.P.forEach(function(p){out.push('<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="2.6" fill="'+C.rand+'"/>')})});
-  // oppervlakte in het midden van elk vlak (één vlak: zoals voorheen het opgeslagen totaal); ondergrond klein eronder
+  // v8 (1-12-2026, Daniël): labels mogen elkaar niet raken. Eerst de m²-labels (vaste plek), dan de zijmaten:
+  // elke zijmaat probeert buiten, binnen en verder buiten; raakt hij dan nog een m²-label, een andere maat, een obstakel of de boom, dan valt hij weg.
+  // Optie zijmaten:false (galerijkaart) = geen zijmaten en één totaal in m² (zonder ondergrond).
+  var txt='font-family="system-ui,-apple-system,Segoe UI,sans-serif"',zm=o.zijmaten!==false;
   var twee=V.length>1;
   V.forEach(function(v,vi){v.opp=twee?(vi&&v.A?v.A:oppervlakte(v.P0)):(s.oppervlakte||oppervlakte(P0))});
-  // twee vlakken in een kleine tekening (galerijkaart): past een label niet in zijn vlak, dan één totaal in het midden van de plek
-  var klein=twee&&V.some(function(v){var xs_=v.P.map(X),ys_=v.P.map(Y);return Math.max.apply(0,xs_)-Math.min.apply(0,xs_)<('± '+Math.round(v.opp)+' m²').length*15*.62+10||Math.max.apply(0,ys_)-Math.min.apply(0,ys_)<(v.og?44:28)});
-  var LB=klein?[{P:[[px0,py0],[px1,py0],[px1,py1],[px0,py1]],opp:V.reduce(function(t,v){return t+v.opp},0),og:''}]:V;
-  if(klein&&+s.oppervlakte)LB[0].opp=+s.oppervlakte;
-  LB.forEach(function(v,vi){var cc=zwaartepunt(v.P),A=v.opp;
-    var fs=twee&&!klein?15:17,halo=v.og?VUL[v.og]:klein?C.bg:C.plek,cy=Y(cc)-(v.og?6:0);
-    out.push('<text x="'+X(cc).toFixed(1)+'" y="'+cy.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="'+C.rand+'" stroke="'+halo+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
-    if(v.og)out.push('<text x="'+X(cc).toFixed(1)+'" y="'+(cy+fs*.95).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="'+C.tekst+'" stroke="'+halo+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+esc(T[v.og].toLowerCase())+'</text>')});
+  // twee vlakken in een kleine tekening: past een label niet in zijn vlak, dan één totaal in het midden van de plek
+  var klein=!zm||twee&&V.some(function(v){var xs_=v.P.map(X),ys_=v.P.map(Y);return Math.max.apply(0,xs_)-Math.min.apply(0,xs_)<('± '+Math.round(v.opp)+' m²').length*15*.62+10||Math.max.apply(0,ys_)-Math.min.apply(0,ys_)<(v.og?44:28)});
+  var LB=klein?[{P:twee?[[px0,py0],[px1,py0],[px1,py1],[px0,py1]]:P,opp:twee?V.reduce(function(t,v){return t+v.opp},0):V[0].opp,og:zm&&!twee?V[0].og:''}]:V;
+  if(klein&&twee&&+s.oppervlakte)LB[0].opp=+s.oppervlakte;
+  var DOOS=[];// m²- en ondergrondlabels als rechthoeken [x0,y0,x1,y1]
+  LB.forEach(function(v){var cc=zwaartepunt(v.P),fs=twee&&!klein?15:17,cy=Y(cc)-(v.og?6:0),tw=('± '+Math.round(v.opp)+' m²').length*fs*.6;
+    v.L={x:X(cc),y:cy,fs:fs};DOOS.push([X(cc)-tw/2-3,cy-fs*.62,X(cc)+tw/2+3,cy+fs*.62]);
+    if(v.og){var ow=T[v.og].length*11*.6;DOOS.push([X(cc)-ow/2-3,cy+fs*.95-8,X(cc)+ow/2+3,cy+fs*.95+8])}});
+  var GEZET=[];// geplaatste zijmaten als cirkels [x,y,r]
+  B_.forEach(function(x){obst.push([X(x.p[0]),Y(x.p[0]),Math.max(6,x.r*k)+7])});
+  function cirkels(mx,my,ang,w){var a=ang*Math.PI/180,n=Math.max(2,Math.ceil(w/12)),r=[];for(var i=0;i<n;i++){var t=(i+.5)/n-.5;r.push([mx+Math.cos(a)*t*w,my+Math.sin(a)*t*w,7.5])}return r}
+  function labelRaakt(cs){return cs.some(function(c){return DOOS.some(function(d){var cx=Math.max(d[0],Math.min(c[0],d[2])),cy=Math.max(d[1],Math.min(c[1],d[3]));return Math.hypot(c[0]-cx,c[1]-cy)<c[2]})||GEZET.some(function(g){return Math.hypot(c[0]-g[0],c[1]-g[1])<c[2]+g[2]-2})||bots(c[0],c[1])})}
+  if(zm)V.forEach(function(v,vi){var Q=v.P,Z=v.Z&&v.Z.length===Q.length?v.Z.map(Number):zijdes(v.P0),cw=opp(Q)>0?1:-1;
+    Q.forEach(function(p,i){var q=Q[(i+1)%Q.length],ax=X(p),ay=Y(p),bx=X(q),by=Y(q),len=Math.hypot(bx-ax,by-ay),lab=getal(Z[i],lang)+' m',w=lab.length*12*.58;
+      if(len<Math.max(22,w*.8))return;// korte zijde: geen maat
+      var ander=V.length>1?V[1-vi].P:null,gedeeld=ander&&randAfst(p,ander)<.35&&randAfst(q,ander)<.35&&randAfst([(p[0]+q[0])/2,(p[1]+q[1])/2],ander)<.35;
+      if(vi>0&&gedeeld)return;
+      var nx=(by-ay)/len*cw,ny=-(bx-ax)/len*cw,cx_=(ax+bx)/2,cy_=(ay+by)/2,ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+      if(ang>90)ang-=180;else if(ang<-90)ang+=180;
+      // gedeelde rand: de maat staat op de lijn zelf
+      var kand=gedeeld?[[cx_,cy_]]:[[cx_+nx*11,cy_+ny*11],[cx_-nx*12,cy_-ny*12],[cx_+nx*22,cy_+ny*22]];
+      var keuze=null;for(var j=0;j<kand.length&&!keuze;j++){var cs=cirkels(kand[j][0],kand[j][1],ang,w);if(!labelRaakt(cs))keuze=kand[j]}
+      if(!keuze)return;var mx=keuze[0],my=keuze[1];
+      cirkels(mx,my,ang,w).forEach(function(c){GEZET.push(c)});if(V.length>1)obst.push([mx,my,16]);
+      out.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="'+C.tekst+'" stroke="'+C.bg+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+lab+'</text>')})});
+  V.forEach(function(v){v.P.forEach(function(p){out.push('<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="2.6" fill="'+C.rand+'"/>')})});
+  // oppervlakte in het midden van elk vlak (één vlak: het opgeslagen totaal); ondergrond klein eronder
+  LB.forEach(function(v){var A=v.opp,fs=v.L.fs,halo=v.og?VUL[v.og]:klein?C.bg:C.plek,cy=v.L.y,cx=v.L.x;
+    out.push('<text x="'+cx.toFixed(1)+'" y="'+cy.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="'+C.rand+'" stroke="'+halo+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
+    if(v.og)out.push('<text x="'+cx.toFixed(1)+'" y="'+(cy+fs*.95).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="'+C.tekst+'" stroke="'+halo+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+esc(T[v.og].toLowerCase())+'</text>')});
   var Atot=twee?(+s.oppervlakte||V.reduce(function(t,v){return t+v.opp},0)):V[0].opp;
   // schaalbalk
   var stap=[1,2,5,10,20,50].filter(function(v){return v*k<=110}).pop()||1,sx=12,sy=top+18;
@@ -506,7 +522,7 @@ var OPT_INFO={
 var T={
 nl:{title:'Boek je plek',arr:'Aankomst',dep:'Vertrek',equip:'Kampeermiddel',len:'Lengte (m)',lenHint:'caravan incl. dissel',search:'Zoek',choose:'Kies',none:'Er is geen plek vrij die past bij je kampeermiddel op deze data.',na:'Niet beschikbaar',nofit:'Geen passende plek vrij',fit1:'1 passende plek vrij',fit:'{n} passende plekken vrij',nights:'{n} nachten',night:'1 nacht',from:'vanaf',back:'← Andere data of accommodatie',place:'Kies je plek',nopref:'Geen voorkeur',noprefsub:'wij kiezen een mooie plek voor je',mustPick:'Met een {e} kies je zelf je plek. Zo weten we zeker dat hij past.',pickPlace:'Kies eerst je plek.',pitch:'Plek',maxLen:'max. {n} m',photos:'{n} foto’s',opts:'Extra’s',details:'Jouw gegevens',sum:'Overzicht',total:'Totaal',book:'Plaats je aanvraag',bookNote:'Je betaalt nu nog niets. Hierna zie je het overzicht van je aanvraag bij camping.care. Wij kijken na of je kampeermiddel op de plek past en bevestigen je verblijf zo snel mogelijk per e-mail. In die mail staat de link om te betalen.',req:'Vul alle verplichte velden in.',dates:'Kies eerst een aankomst- en vertrekdatum.',order:'De vertrekdatum moet na de aankomstdatum liggen.',chooseEquip:'Kies je kampeermiddel.',enterLen:'Vul de lengte van je {e} in.',tooLong:'Op onze camping passen campers en caravans tot {n}m.',err:'Er ging iets mis. Probeer het opnieuw.',host:'De boekingsmodule werkt alleen op www.trodoway.be. Open deze pagina via dat adres.',load:'Even geduld…',yes:'Ja',no:'Nee',sel:'Kies…',incl:'Inbegrepen',pn:'per nacht',close:'Sluiten',more:'Lees meer',less:'Minder tonen',calLoad:'Beschikbaarheid laden…',allOrigins:'(alle herkomsten)',info:{power:{"title":"Stroom op je plek","text":"Elke plek heeft een stroomaansluiting van 6 A met CEE-stekker, goed voor ongeveer 1300 watt. Verloopstekkers en verlengkabels kun je huren voor € 2 per dag.","after":"Per plek is 3 kWh per nacht inbegrepen. Dat tellen we op over je hele verblijf: bij 4 nachten heb je dus 12 kWh. Verbruik je meer, dan rekenen we € 0,60 per extra kWh. Omdat we off-grid zijn, kun je bij ons geen elektrische auto opladen.","line":"Onze plekken zijn inclusief 3 kWh per nacht.","link":"Meer over stroom"},tent:{short:'Maximaal 1 klein tentje per plek, zonder stahoogte.',link:'Bekijk foto',title:'Bijzettentje',text:'Op je plek mag je één klein extra tentje zetten. Het moet een lage tent zijn, zonder stahoogte.'},dog:{short:'Maximaal 2 per plek. Let op: sommige rassen alleen na overleg.',link:'Welke rassen?',title:'Honden',text:'Er zijn een aantal hondenrassen die alleen na overleg op onze camping worden toegestaan:',after:'Heb je een hond van een van deze rassen? Neem dan vóór het boeken contact met ons op.'}},
   e:{tent:'Tent',camper:'Camper',caravan:'Caravan',rooftop:'Daktent',folding:'Vouwwagen',hammock:'Hangmat',none:'Geen, ik huur een tent'},
-  tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'grind',2960:'bosgrond',2:'stroom'}},
+  tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'steentjes',2960:'bosgrond',2:'stroom'}},
 fr:{title:'Réserve ton emplacement',arr:'Arrivée',dep:'Départ',equip:'Équipement',len:'Longueur (m)',lenHint:'caravane timon compris',search:'Chercher',choose:'Choisir',none:'Aucun emplacement libre ne convient à ton équipement à ces dates.',na:'Indisponible',nofit:'Aucun emplacement adapté libre',fit1:'1 emplacement adapté libre',fit:'{n} emplacements adaptés libres',nights:'{n} nuits',night:'1 nuit',from:'à partir de',back:'← Autres dates ou hébergement',place:'Choisis ton emplacement',nopref:'Pas de préférence',noprefsub:'nous choisissons un bel emplacement pour toi',mustPick:'Avec un(e) {e}, tu choisis toi-même ton emplacement. Ainsi, nous sommes sûrs qu’il convient.',pickPlace:'Choisis d’abord ton emplacement.',pitch:'Emplacement',maxLen:'max. {n} m',photos:'{n} photos',opts:'Suppléments',details:'Tes coordonnées',sum:'Récapitulatif',total:'Total',book:'Envoyer ta demande',bookNote:'Tu ne paies rien maintenant. Tu verras ensuite le récapitulatif de ta demande chez camping.care. Nous vérifions que ton équipement convient à l’emplacement et confirmons ton séjour au plus vite par e-mail. Ce mail contient le lien de paiement.',req:'Remplis tous les champs obligatoires.',dates:'Choisis d’abord une date d’arrivée et de départ.',order:'La date de départ doit être après la date d’arrivée.',chooseEquip:'Choisis ton équipement.',enterLen:'Indique la longueur de ton/ta {e}.',tooLong:'Notre camping accueille les camping-cars et caravanes jusqu’à {n} m.',err:'Une erreur s’est produite. Réessaie.',host:'Le module de réservation fonctionne uniquement sur www.trodoway.be.',load:'Un instant…',yes:'Oui',no:'Non',sel:'Choisir…',incl:'Inclus',pn:'par nuit',close:'Fermer',more:'Lire la suite',less:'Afficher moins',calLoad:'Chargement des disponibilités…',allOrigins:'(toutes origines)',info:{power:{"title":"Électricité sur ton emplacement","text":"Chaque emplacement dispose d’un raccordement électrique de 6 A avec prise CEE, soit environ 1300 watts. Tu peux louer un adaptateur ou une rallonge pour 2 € par jour.","after":"3 kWh par nuit sont inclus par emplacement. Nous les additionnons sur toute la durée de ton séjour : pour 4 nuits, tu as donc 12 kWh. Si tu consommes plus, nous facturons 0,60 € par kWh supplémentaire. Comme nous sommes hors réseau, il n’est pas possible de recharger une voiture électrique chez nous.","line":"Nos emplacements incluent 3 kWh par nuit.","link":"En savoir plus sur l’électricité"},tent:{short:'Maximum 1 petite tente par emplacement, sans hauteur debout.',link:'Voir la photo',title:'Petite tente supplémentaire',text:'Tu peux installer une petite tente supplémentaire sur ton emplacement. Il doit s\u2019agir d\u2019une tente basse, sans hauteur debout.'},dog:{short:'Maximum 2 par emplacement. Attention : certaines races uniquement après concertation.',link:'Quelles races ?',title:'Chiens',text:'Certaines races de chiens ne sont acceptées sur notre camping qu\u2019après concertation :',after:'Ton chien est de l\u2019une de ces races ? Contacte-nous avant de réserver.'}},
   e:{tent:'Tente',camper:'Camping-car',caravan:'Caravane',rooftop:'Tente de toit',folding:'Tente-remorque',hammock:'Hamac',none:'Aucun, je loue une tente'},
   tag:{2952:'au bord du ruisseau',2953:'ombragé',2954:'ensoleillé',2955:'abrité',2956:'accès en pente raide',2957:'pas accessible en voiture',2958:'herbe',2959:'gravier',2960:'sol forestier',2:'électricité'}},
@@ -1233,7 +1249,7 @@ nl:{title:'Plattegrond',intro:'Tik op een plek op de kaart voor foto’s en kenm
  pickDates:'Kies je data om te zien wat vrij is.',loading:'Beschikbaarheid laden…',nFree:'{n} plekken vrij',nFit:'{n} plekken vrij die passen',oneFit:'1 plek vrij die past',noneFit:'Geen passende plek vrij op deze data.',
  order:'De vertrekdatum moet na de aankomstdatum liggen.',past:'Kies een aankomstdatum vanaf vandaag.',onlySite:'De beschikbaarheid is alleen te zien op www.trodoway.be.',availErr:'De beschikbaarheid kon niet geladen worden. Probeer het later opnieuw.',enterLen:'Vul de lengte van je {e} in om te zien welke plekken passen.',tooLong:'Op onze camping passen campers en caravans tot {n}m.',
  map:'Kaart',list:'Lijst',zin:'Inzoomen',zout:'Uitzoomen',zreset:'Hele kaart',pinch:'Knijp of tik op + om in te zoomen',
- f:{beek:'Aan de beek',gras:'Gras',grind:'Grind',bos:'Bosgrond',vuurplaats:'Vaste vuurplaats',vuurschaal:'Vuurschaal te leen',car:'Bereikbaar met auto',nocar:'Niet bereikbaar met auto'},
+ f:{beek:'Aan de beek',gras:'Gras',grind:'Steentjes',bos:'Bosgrond',vuurplaats:'Vaste vuurplaats',vuurschaal:'Vuurschaal te leen',car:'Bereikbaar met auto',nocar:'Niet bereikbaar met auto'},
  st:{neutraal:'',vrij:'vrij',bezet:'bezet',nofit:'past niet',later:'te boeken vanaf {d}',jaar:'jaarplaats, niet te boeken',onbekend:'beschikbaarheid onbekend',binnenkort:'binnenkort'},
  lgTitle:'Wat betekenen de kleuren?',
  lg:{neutraal:['Nog geen data gekozen','Zo zien alle plekken eruit tot je je aankomst en vertrek kiest.'],vrij:['Vrij','Vrij op je data en past bij je kampeermiddel. Tik erop om te boeken.'],bezet:['Bezet','Al geboekt op je data. Je kunt de plek wel bekijken.'],
@@ -1245,7 +1261,7 @@ nl:{title:'Plattegrond',intro:'Tik op een plek op de kaart voor foto’s en kenm
  suits:'Geschikt voor:',maxLen:'campers en caravans tot {n} m',fee:'+ {p} per verblijf',equipFirst:'Kies eerst je kampeermiddel',book:'Boek deze plek',pickFirst:'Kies eerst je data',lenFirst:'Vul eerst de lengte van je {e} in',other:'Kies andere data',
  why:{equip:'Deze plek is niet geschikt voor een {e}.',car:'Deze plek is niet bereikbaar met de auto.',len:'Hier passen campers en caravans tot {n} m.',hut:'Dit is een ingerichte tent om te huren. Kies bij kampeermiddel “Geen, ik huur een tent”.',rent:'Je huurt een tent: kies dan een van de Tentes Légendaires (tent-icoon).',rentSoon:'Je wilt een tent huren, maar de Tentes Légendaires zijn nog niet te boeken. Ze komen binnenkort.',soon:'Deze Tente Légendaire komt binnenkort. Nog niet te boeken.',soonPlek:'Deze nieuwe plek komt binnenkort. Nog niet te boeken.',later:'Deze plek is te boeken vanaf {d}.',bezet:'Deze plek is niet vrij op je data.'},
  e:{tent:'Tent',camper:'Camper',caravan:'Caravan',rooftop:'Daktent',folding:'Vouwwagen',hammock:'Hangmat',none:'Geen, ik huur een tent'},
- tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'grind',2960:'bosgrond',2:'stroom',vuurplaats:'vaste vuurplaats',vuurschaal:'vuurschaal te leen'},dataErr:'De plattegrond kon niet geladen worden.'},
+ tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'steentjes',2960:'bosgrond',2:'stroom',vuurplaats:'vaste vuurplaats',vuurschaal:'vuurschaal te leen'},dataErr:'De plattegrond kon niet geladen worden.'},
 fr:{title:'Plan du camping',intro:'Touche un emplacement sur le plan pour voir les photos et les caractéristiques.',arr:'Arrivée',dep:'Départ',equip:'Équipement',sel:'Choisir…',len:'Longueur (m)',lenHint:'caravane timon compris',search:'Chercher',adults:'Adultes',children:'Enfants',
  pickDates:'Choisis tes dates pour voir ce qui est libre.',loading:'Chargement des disponibilités…',nFree:'{n} emplacements libres',nFit:'{n} emplacements libres adaptés',oneFit:'1 emplacement libre adapté',noneFit:'Aucun emplacement adapté libre à ces dates.',
  order:'La date de départ doit être après la date d’arrivée.',past:'Choisis une date d’arrivée à partir d’aujourd’hui.',onlySite:'Les disponibilités sont visibles uniquement sur www.trodoway.be.',availErr:'Impossible de charger les disponibilités. Réessaie plus tard.',enterLen:'Indique la longueur de ton/ta {e} pour voir les emplacements adaptés.',tooLong:'Notre camping accueille les camping-cars et caravanes jusqu’à {n} m.',
