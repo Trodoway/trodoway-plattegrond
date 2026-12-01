@@ -1,0 +1,1476 @@
+<!-- ===== CONCEPT 30-11-2026 (NIET LIVE): versie "vuur" + plekschets in het plekvenster. Basis: klaar-voor-live/widget-plattegrond-boeken-2026-11-29-vuur.html =====
+<!-- ===== CONCEPT 30-11-2026 (NIET LIVE): label "Bewerkte foto" + uitleg op foto's die in Plekkenbeheer als AI-bewerkt gemarkeerd zijn (plekken.json fotos.bewerkt). =====
+<!-- Basis: concept/widget-plattegrond-boeken-schets.html (vuur + plekschets). -->
+<!-- ===== CONCEPT v4 1-12-2026 (NIET LIVE): v3 + keuzekaders over het hele kader klikbaar. =====
+<!-- ===== CONCEPT v3 1-12-2026 (NIET LIVE): schets als knop "Vorm en maten" onder de titel en als laatste kaart in de fotogalerij (groot in de lightbox); geen fotootje in de kop; zonder de zin over stoken; binnenkort-tekst per soort. Basis: widget-plattegrond-boeken-2026-11-30-schets-aifoto.html =====
+<!-- (v2-stap: binnenkort-tekst per soort) -->
+<!-- ===== Tro Do Way - boekingswidget met plattegrond (één widget, 29-11-2026, versie "vuur": filters en labels vaste vuurplaats / vuurschaal te leen) =====
+     Plakken in Odoo: op de pagina /boeken één blok "Embed code" met deze HELE code (en de oude blokken weghalen).
+     Bovenaan de zoekbalk, dan de keuze geen voorkeur / zelf kiezen, de plattegrond, en daarna extra's, gegevens en overzicht.
+     data-src van #tdw-map = map met plekken.json, kaart en fotos/ (GitHub Pages, met / op het eind).
+     Alleen de OPENBARE camping.care-sleutel staat hierin; die werkt alleen vanaf www.trodoway.be. -->
+<div id="tdw-booking"></div>
+<script>
+/* TDWVorm - plekschets als knop "Vorm en maten" + laatste galerijkaart + groot in de lightbox (concept v3 1-12-2026).
+   Gedeeld door boekingsdeel en plattegrond. bouw-zonderthumb.mjs plakt dit in de widget. */
+var TDWVorm=(function(){
+var T={nl:{knop:'Vorm en maten',kaart:'Plattegrond van de plek'},fr:{knop:'Forme et dimensions',kaart:'Plan de l’emplacement'},en:{knop:'Shape and size',kaart:'Pitch layout'}};
+function t(l,k){return(T[l]||T.en)[k]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function heeft(p){return!!(p&&p.schets&&p.schets.omtrek&&window.TDWSchets&&TDWSchets.pts(p.schets.omtrek).length>2)}
+function m2(p){var a=p.oppervlakte||p.schets.oppervlakte||TDWSchets.oppervlakte(TDWSchets.pts(p.schets.omtrek));return a?'± '+Math.round(a)+' m²':''}
+function omtrek(s,px){var P=TDWSchets.pts(s.omtrek),c=TDWSchets.zwaartepunt(P),r=+s.rotatie||0;P=P.map(function(q){return TDWSchets.draai(q,c,r)});
+  var xs=P.map(function(q){return q[0]}),ys=P.map(function(q){return q[1]}),x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys),w=Math.max.apply(0,xs)-x0,h=Math.max.apply(0,ys)-y0,k=(px-4)/Math.max(w,h,.1),ox=(px-w*k)/2,oy=(px-h*k)/2;
+  return'<svg viewBox="0 0 '+px+' '+px+'" width="'+px+'" height="'+px+'" aria-hidden="true" focusable="false"><path d="M'+P.map(function(q){return((q[0]-x0)*k+ox).toFixed(1)+' '+((q[1]-y0)*k+oy).toFixed(1)}).join('L')+'Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'}
+function knop(p,l,attr){var m=m2(p);return'<button type="button" class="tdw-vorm" '+attr+'>'+omtrek(p.schets,20)+'<span>'+esc(t(l,'knop'))+(m?' · '+esc(m):'')+'</span></button>'}
+function kaart(p,l,attr,cls){var m=m2(p);return'<div class="'+cls+' tdw-gs"><button type="button" '+attr+' aria-label="'+esc(t(l,'kaart')+(m?' ('+m+')':''))+'"><span class="tdw-gsv">'+TDWSchets.svg(p.schets,{lang:l,legenda:false})+'</span><span class="tdw-gcap">'+esc(t(l,'kaart'))+'</span></button></div>'}
+function groot(p,l,titel){return'<div class="tdw-lbs" role="img" aria-label="'+esc(t(l,'kaart'))+'">'+TDWSchets.svg(p.schets,{lang:l,titel:titel})+'</div>'}
+var css='.tdw-vorm{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 13px 6px 9px;border:1.5px solid #22693b;border-radius:999px;background:#e2efe4;color:#1d4d2c;font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;width:auto;height:auto;position:static}'+
+ '.tdw-vorm:hover{background:#d2e7d6}.tdw-vorm:focus-visible{outline:2px solid #22693b;outline-offset:2px}.tdw-vorm svg{flex:none;display:block}'+
+ '.tdw-gs{background:#f4f7f2!important;position:relative;cursor:zoom-in}'+
+ '.tdw-gs>button{display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit;font:inherit;color:inherit}'+
+ '.tdw-gsv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}.tdw-gsv svg{width:100%!important;height:100%!important;display:block}'+
+ '.tdw-gcap{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:#1d4d2c;border:1px solid #cfe0d3;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;white-space:nowrap;pointer-events:none}'+
+ '@media(min-width:900px){#tdw-map .tm-slits .tm-gi:not(.tm-on) .tdw-gcap{display:none}#tdw-map .tm-slits .tm-gi.tdw-gs:not(.tm-on) .tdw-gsv{padding:0}}'+
+ '@media(min-width:761px){#tdw-booking .tdw-slits .tdw-gi:not(.tdw-on) .tdw-gcap{display:none}#tdw-booking .tdw-slits .tdw-gi.tdw-gs:not(.tdw-on) .tdw-gsv{padding:0}}'+
+ '.tdw-lbs{background:#f4f7f2;border-radius:10px;width:min(92vw,640px);max-height:84vh;overflow:auto}.tdw-lbs svg{display:block;width:100%;height:auto}';
+try{var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}catch(e){}
+return{heeft:heeft,m2:m2,knop:knop,kaart:kaart,groot:groot,t:t}})();
+</script>
+<script>
+/* Tro Do Way - label "Bewerkte foto" op plekfoto's die met AI bewerkt zijn (concept 30-11-2026).
+   Plekkenbeheer: vinkje "AI-bewerkt (ter indicatie)" per foto -> export zet het pad in plekken.json fotos.bewerkt.
+   Widget: TDWAi.badge(lang) in de galerij en de lightbox; klik/tik op het label opent een korte uitleg.
+   Niet-gemarkeerde foto's krijgen niets. */
+(function(){
+  if(window.TDWAi)return;
+  var TXT={
+    nl:{lab:'Bewerkte foto',aria:'Bewerkte foto: wat betekent dit?',close:'Sluiten',
+      uitleg:'Deze foto is met AI bewerkt: we hebben bomen weggehaald die inmiddels gekapt zijn. Hij geeft een indruk van de plek; in het echt kan het er iets anders uitzien.',
+      photo:'met AI bewerkt'},
+    fr:{lab:'Photo retouchée',aria:'Photo retouchée : qu’est-ce que cela veut dire ?',close:'Fermer',
+      uitleg:'Cette photo a été retouchée avec l’IA : nous avons retiré des arbres qui ont été abattus depuis. Elle donne une idée de l’emplacement ; en vrai, il peut être un peu différent.',
+      photo:'retouchée avec l’IA'},
+    en:{lab:'Edited photo',aria:'Edited photo: what does this mean?',close:'Close',
+      uitleg:'This photo was edited with AI: we removed trees that have since been cut down. It gives you an idea of the pitch; in real life it may look a little different.',
+      photo:'edited with AI'},
+    de:{lab:'Bearbeitetes Foto',aria:'Bearbeitetes Foto: was heißt das?',close:'Schließen',
+      uitleg:'Dieses Foto wurde mit KI bearbeitet: Wir haben Bäume entfernt, die inzwischen gefällt wurden. Es vermittelt einen Eindruck vom Stellplatz; in Wirklichkeit kann es etwas anders aussehen.',
+      photo:'mit KI bearbeitet'}};
+  function L(lang){return TXT[lang]||TXT[(document.documentElement.lang||'').slice(0,2).toLowerCase()]||TXT.en}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var n=0;
+  // knop linksonder op een foto; extra klasse voor de lightbox (iets groter, boven de teller)
+  function badge(lang,extra){var t=L(lang),id='tdw-aipop-'+(++n);
+    return'<button type="button" class="tdw-ai'+(extra?' '+extra:'')+'" data-aiinfo="'+id+'" data-ailang="'+esc(lang||'')+'" aria-expanded="false" aria-controls="'+id+'" aria-label="'+esc(t.aria)+'">'+
+      '<i aria-hidden="true">✦</i> '+esc(t.lab)+' <i class="tdw-ai-i" aria-hidden="true">i</i></button>'}
+  // tekst voor aria-label van de fotoknop: "Foto 1 van 3, met AI bewerkt"
+  function suffix(lang){return', '+L(lang).photo}
+  function closeAll(except){document.querySelectorAll('.tdw-aipop').forEach(function(p){if(p!==except){var b=document.querySelector('[data-aiinfo="'+p.id+'"]');if(b){b.setAttribute('aria-expanded','false')}p.remove()}})}
+  function toggle(btn){var id=btn.getAttribute('data-aiinfo'),open=document.getElementById(id);
+    if(open){closeAll();btn.focus();return}
+    closeAll();var t=L(btn.getAttribute('data-ailang'));
+    var p=document.createElement('div');p.className='tdw-aipop'+(btn.classList.contains('tdw-ai-lb')?' tdw-aipop-lb':'');p.id=id;p.setAttribute('role','note');
+    p.innerHTML='<p>'+esc(t.uitleg)+'</p><button type="button" class="tdw-aipop-x" data-aiclose="1" aria-label="'+esc(t.close)+'">×</button>';
+    btn.insertAdjacentElement('afterend',p);btn.setAttribute('aria-expanded','true')}
+  // capture: vóór de klik-handlers van de widgets, zodat een tik op het label geen lightbox opent of sluit
+  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+    var b=t.closest('[data-aiinfo]');if(b){e.preventDefault();e.stopPropagation();toggle(b);return}
+    var x=t.closest('[data-aiclose]');if(x){e.preventDefault();e.stopPropagation();var p=x.closest('.tdw-aipop'),ob=p&&document.querySelector('[data-aiinfo="'+p.id+'"]');closeAll();if(ob)ob.focus();return}
+    if(t.closest('.tdw-aipop')){e.stopPropagation();return}
+    if(document.querySelector('.tdw-aipop'))closeAll()},true);
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var p=document.querySelector('.tdw-aipop');if(!p)return;
+    e.stopPropagation();e.preventDefault();var b=document.querySelector('[data-aiinfo="'+p.id+'"]');closeAll();if(b)b.focus()},true);
+  var css=document.createElement('style');
+  css.textContent=
+    '.tdw-gi,.tm-gi{position:relative}'+
+    '#tdw-booking .tdw-ai,#tdw-map .tdw-ai,.tdw-ai{position:absolute;left:8px;bottom:8px;top:auto;right:auto;z-index:2;display:inline-flex;align-items:center;gap:5px;width:auto;height:auto;min-height:28px;'+
+      'margin:0;padding:4px 6px 4px 9px;border:0;border-radius:999px;background:rgba(18,28,20,.72);color:#fff;font:600 12px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.01em;cursor:pointer;'+
+      'white-space:nowrap;transform:none;filter:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}'+
+    '.tdw-ai i{font-style:normal}'+
+    '.tdw-ai .tdw-ai-i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;font:700 11px/1 Georgia,serif}'+
+    '.tdw-ai:hover,.tdw-ai[aria-expanded="true"]{background:rgba(18,28,20,.9)}'+
+    '.tdw-ai:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #22693b}'+
+    '#tdw-booking .tdw-lb .tdw-ai-lb,#tdw-map .tm-lb .tdw-ai-lb,.tdw-ai-lb{left:16px;bottom:16px;font-size:13px;min-height:32px;padding:5px 8px 5px 11px;border-radius:999px;width:auto;height:auto;background:rgba(18,28,20,.78)}'+
+    '#tdw-map .tm-lb .tdw-ai i,#tdw-booking .tdw-lb .tdw-ai i{position:static;transform:none;color:inherit;font-size:inherit}'+
+    '#tdw-map .tm-lb .tdw-ai .tdw-ai-i,#tdw-booking .tdw-lb .tdw-ai .tdw-ai-i{font-size:11px}'+
+    '.tdw-aipop{position:absolute;left:8px;right:8px;bottom:44px;z-index:3;max-width:340px;background:#fff;color:#1f2a22;border-radius:10px;padding:10px 34px 10px 12px;'+
+      'box-shadow:0 6px 20px rgba(0,0,0,.28);font:400 13px/1.45 system-ui,-apple-system,sans-serif;text-align:left;cursor:auto}'+
+    '.tdw-aipop p{margin:0;position:static;transform:none;color:inherit;font-size:inherit}'+
+    '.tdw-aipop-lb{left:16px;bottom:58px;right:auto;width:min(360px,calc(100vw - 32px));font-size:14px}'+
+    '#tdw-booking .tdw-lb .tdw-aipop-x,#tdw-map .tm-lb .tdw-aipop-x,#tdw-booking .tdw-aipop-x,#tdw-map .tdw-aipop-x,.tdw-aipop-x{position:absolute;top:4px;right:4px;left:auto;bottom:auto;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:#55625a;font:400 20px/1 system-ui,sans-serif;cursor:pointer;transform:none}'+
+    '@media(max-width:520px){#tdw-booking .tdw-lb .tdw-ai-lb,#tdw-map .tm-lb .tdw-ai-lb{bottom:50px}.tdw-aipop-lb{bottom:92px}}'+
+    '#tdw-map .tm-lb .tdw-aipop-x:hover,#tdw-booking .tdw-lb .tdw-aipop-x:hover,.tdw-aipop-x:hover{background:#eef3ef}.tdw-aipop-x:focus-visible{outline:2px solid #22693b}';
+  (document.head||document.documentElement).appendChild(css);
+  window.TDWAi={badge:badge,suffix:suffix,tekst:TXT};
+})();
+
+</script>
+<script>
+/* TDWSchets - bovenaanzicht van een plek uit Plekschets-data (meters).
+   Gedeeld door Plekkenbeheer (tool Plekschets) en de boekingswidget (plekvenster).
+   Bron van waarheid: website/plattegrond/plekschets/schets.js; bouw.mjs plakt dit in beide pagina's.
+   Data: {omtrek:[[x,y],..] m (y naar beneden), zijdes:[m], objecten:[{s,p:[[x,y],..],r?}], rotatie:graden, noord:graden|null, test:bool} */
+var TDWSchets=(function(){
+"use strict";
+var C={bg:'#f4f7f2',plek:'#e2efe4',rand:'#22693b',tekst:'#1f2a22',mu:'#5f6d64',weg:'#d3cdc1',wegr:'#a9a092',water:'#4f97bf',haag:'#2f6b45',boom:'#3f8a55',stroom:'#f0b429',vuur:'#e2672a',vuurr:'#8a3b12',test:'#a63a2e'};
+var L={
+ nl:{stroom:'Stroompaal',vuur:'Vuurplaats',weg:'Weg',water:'Beek',test:'TEST · geen echte maten',info:'Maten bij benadering (dronefoto)',plek:'Plek',opp:'oppervlakte',zijdes:'zijdes'},
+ fr:{stroom:'Borne électrique',vuur:'Emplacement feu',weg:'Chemin',water:'Ruisseau',test:'TEST · mesures fictives',info:'Dimensions approximatives (photo drone)',plek:'Emplacement',opp:'surface',zijdes:'côtés'},
+ en:{stroom:'Power point',vuur:'Fire pit',weg:'Road',water:'Stream',test:'TEST · not real measurements',info:'Approximate dimensions (drone photo)',plek:'Pitch',opp:'area',zijdes:'sides'},
+ de:{stroom:'Stromanschluss',vuur:'Feuerstelle',weg:'Weg',water:'Bach',test:'TEST · keine echten Maße',info:'Maße ungefähr (Drohnenfoto)',plek:'Stellplatz',opp:'Fläche',zijdes:'Seiten'}};
+var SOORTEN=['stroom','vuur','weg','water'];
+var PUNT={stroom:1,vuur:1};
+/* punten: lijst [[x,y],..] of tekst "x,y x,y" (tekst = veilig in de database: geen geneste lijsten) */
+function pts(v){if(typeof v==='string'){v=v.trim();return v?v.split(/\s+/).map(function(t){var a=t.split(',');return[+a[0],+a[1]]}).filter(function(p){return isFinite(p[0])&&isFinite(p[1])}):[]}return Array.isArray(v)?v:[]}
+function ptsTekst(a,d){d=d==null?2:d;return a.map(function(p){return(+p[0].toFixed(d))+','+(+p[1].toFixed(d))}).join(' ')}
+
+function opp(P){var a=0;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2}
+function oppervlakte(P){return P&&P.length>2?Math.abs(opp(P)):0}
+function zijdes(P){var z=[];if(!P||P.length<2)return z;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length];z.push(Math.hypot(q[0]-p[0],q[1]-p[1]))}return z}
+function zwaartepunt(P){var a=opp(P),cx=0,cy=0;if(Math.abs(a)<1e-9){P.forEach(function(p){cx+=p[0];cy+=p[1]});return[cx/P.length,cy/P.length]}
+  for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],f=p[0]*q[1]-q[0]*p[1];cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f}return[cx/(6*a),cy/(6*a)]}
+function draai(pt,c,deg){var r=deg*Math.PI/180,co=Math.cos(r),si=Math.sin(r),dx=pt[0]-c[0],dy=pt[1]-c[1];return[c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]}
+function getal(v,lang,d){var s=v.toFixed(d==null?1:d);return lang==='en'?s:s.replace('.',',')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* symbolen (getekend rond 0,0; grootte in px) */
+function symbool(s,x,y,k){var t='translate('+x.toFixed(1)+' '+y.toFixed(1)+')';
+  if(s==='stroom')return'<g transform="'+t+'"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="'+C.stroom+'" stroke="'+C.tekst+'" stroke-width="1.5"/><path d="M1.5-6 -4 1h3.5l-1.5 5.5L5.5-1H2z" fill="'+C.tekst+'"/></g>';
+  if(s==='vuur')return'<g transform="'+t+'"><circle r="8.5" fill="'+C.vuur+'" stroke="'+C.vuurr+'" stroke-width="1.5"/><path d="M0-5.5c1.8 2.4 3.6 4 3.6 6.4A3.6 3.6 0 0 1-3.6.9C-3.6-.6-2.5-1.7-1.6-2.6c0 1.4.6 2.2 1.4 2.4C.4-1.6-.4-3.3 0-5.5z" fill="#fff"/></g>';
+  return''}
+function lijnStijl(s,k){
+  if(s==='weg')return[{stroke:C.wegr,w:Math.max(10,3*k)+2},{stroke:C.weg,w:Math.max(10,3*k)}];
+  if(s==='water')return[{stroke:C.water,w:Math.max(4,1*k),op:.9},{stroke:'#cfe6f2',w:Math.max(1.5,.3*k),dash:'6 6'}];
+  return[{stroke:C.mu,w:2}]}
+function legendaIcoon(s){
+  if(PUNT[s])return symbool(s,9,0,7);
+  return lijnStijl(s,4).map(function(st){return'<path d="M0 0H18" fill="none" stroke="'+st.stroke+'" stroke-width="'+Math.min(st.w,8)+'" stroke-linecap="round"'+(st.dash?' stroke-dasharray="'+st.dash.replace(/[\d.]+$/,'5')+'"':'')+(st.op?' stroke-opacity="'+st.op+'"':'')+'/>'}).join('')}
+
+/* svg(schets, {lang, breedte, legenda, titel}) -> svg-tekst */
+function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
+  var P0=pts(s&&s.omtrek);if(P0.length<3)return'';
+  var rot=+s.rotatie||0,c=zwaartepunt(P0);
+  var P=P0.map(function(p){return draai(p,c,rot)});
+  // boom/haag (v1) worden genegeerd; beek = penseelstreken {b: breedte m, p} in s.beek
+  var OB=(s.objecten||[]).filter(function(x){return SOORTEN.indexOf(x.s)>=0}).map(function(x){return{s:x.s,b:x.s==='water'?1:null,p:pts(x.p)}})
+    .concat((s.beek||[]).map(function(x){return{s:'water',b:+x.b||1,p:pts(x.p)}})).filter(function(x){return x.p.length})
+    .map(function(x){x.p=x.p.map(function(p){return draai(p,c,rot)});return x});
+  // kader = plek + marge (min. 2,5 m); objecten daarbuiten vallen weg, lijnen worden afgeknipt
+  var px0=Math.min.apply(0,P.map(function(p){return p[0]})),px1=Math.max.apply(0,P.map(function(p){return p[0]})),py0=Math.min.apply(0,P.map(function(p){return p[1]})),py1=Math.max.apply(0,P.map(function(p){return p[1]}));
+  var mg=Math.max(2.5,0.18*Math.max(px1-px0,py1-py0)),bx0=px0-mg,bx1=px1+mg,by0=py0-mg,by1=py1+mg;
+  function binnen(p,r){return p[0]+r>=bx0&&p[0]-r<=bx1&&p[1]+r>=by0&&p[1]-r<=by1}
+  OB=OB.filter(function(x){return PUNT[x.s]?binnen(x.p[0],0):x.p.some(function(p,i){var q=x.p[i+1];return binnen(p,0)||(q&&binnen([(p[0]+q[0])/2,(p[1]+q[1])/2],0))})});
+  var xs=[px0,px1],ys=[py0,py1];
+  OB.forEach(function(x){if(!PUNT[x.s])return;var r=1;xs.push(Math.max(bx0,x.p[0][0]-r),Math.min(bx1,x.p[0][0]+r));ys.push(Math.max(by0,x.p[0][1]-r),Math.min(by1,x.p[0][1]+r))});
+  if(OB.some(function(x){return!PUNT[x.s]})){xs.push(px0-Math.min(mg,2),px1+Math.min(mg,2));ys.push(py0-Math.min(mg,2),py1+Math.min(mg,2))}
+  var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+  var W=o.breedte||420,pad=30,top=s.test?26:6,maxH=o.maxHoogte||380;
+  var k=Math.min((W-2*pad)/Math.max(1,x1-x0),(maxH-2*pad)/Math.max(1,y1-y0));
+  var bw=(x1-x0)*k,bh=(y1-y0)*k,ox=(W-bw)/2-x0*k,oy=top+pad-y0*k;
+  function X(p){return p[0]*k+ox}function Y(p){return p[1]*k+oy}
+  var H=top+bh+2*pad,out=[];
+  // achtergrond
+  out.push('<rect x="0" y="0" width="'+W+'" height="__H__" rx="10" fill="'+C.bg+'"/>');
+  // clip zodat wegen/beken netjes binnen het kader blijven
+  var cid='tdws'+Math.random().toString(36).slice(2,8);
+  out.push('<clipPath id="'+cid+'"><rect x="4" y="'+(top+4)+'" width="'+(W-8)+'" height="'+(bh+2*pad-8)+'" rx="8"/></clipPath><g clip-path="url(#'+cid+')">');
+  function pad_(x){return x.p.length===1?'M'+X(x.p[0]).toFixed(1)+' '+Y(x.p[0]).toFixed(1)+'h0.1':'M'+x.p.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')}
+  OB.filter(function(x){return x.s==='weg'&&x.p.length>1}).forEach(function(x){var d=pad_(x);
+    lijnStijl('weg',k).forEach(function(st){out.push('<path d="'+d+'" fill="none" stroke="'+st.stroke+'" stroke-width="'+st.w.toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')})});
+  // beek als stift: alle streken in één groep, zodat overlappen één egaal vlak geeft
+  var W_=OB.filter(function(x){return x.s==='water'});if(W_.length){out.push('<g opacity=".85">');
+    W_.forEach(function(x){out.push('<path d="'+pad_(x)+'" fill="none" stroke="'+C.water+'" stroke-width="'+Math.max(3,x.b*k).toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')});
+    out.push('</g><g opacity=".5">');W_.forEach(function(x){if(x.b*k>9)out.push('<path d="'+pad_(x)+'" fill="none" stroke="#cfe6f2" stroke-width="1.3" stroke-dasharray="5 7" stroke-linecap="round"/>')});out.push('</g>')}
+  out.push('</g>');
+  // plek
+  out.push('<path d="M'+P.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')+'Z" fill="'+C.plek+'" stroke="'+C.rand+'" stroke-width="2.5" stroke-linejoin="round"/>');
+  OB.filter(function(x){return x.s==='stroom'||x.s==='vuur'}).forEach(function(x){out.push(symbool(x.s,X(x.p[0]),Y(x.p[0])))});
+  // obstakels (weg/beek en symbolen): staat een maat daarop, dan komt hij binnen de plek
+  var obst=[];OB.forEach(function(x){if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var i=0;i+1<x.p.length;i++){var a=[X(x.p[i]),Y(x.p[i])],b=[X(x.p[i+1]),Y(x.p[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
+    for(var j=0;j<=n;j++)obst.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,(x.s==='weg'?Math.max(10,3*k)/2:Math.max(3,(x.b||1)*k)/2)+8])}});
+  function bots(x,y){return obst.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<o[2]})}
+  // maten langs de zijdes
+  var Z=s.zijdes&&s.zijdes.length===P.length?s.zijdes.map(Number):zijdes(P0),cw=opp(P)>0?1:-1,txt='font-family="system-ui,-apple-system,Segoe UI,sans-serif"';
+  P.forEach(function(p,i){var q=P[(i+1)%P.length],ax=X(p),ay=Y(p),bx=X(q),by=Y(q),len=Math.hypot(bx-ax,by-ay);if(len<22)return;
+    var nx=(by-ay)/len*cw,ny=-(bx-ax)/len*cw,mx=(ax+bx)/2+nx*11,my=(ay+by)/2+ny*11;if(bots(mx,my)){mx=(ax+bx)/2-nx*12;my=(ay+by)/2-ny*12}var ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+    if(ang>90)ang-=180;else if(ang<-90)ang+=180;
+    out.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="'+C.tekst+'" stroke="'+C.bg+'" stroke-width="3.5" paint-order="stroke" '+txt+'>'+getal(Z[i],lang)+' m</text>')});
+  P.forEach(function(p){out.push('<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="2.6" fill="'+C.rand+'"/>')});
+  // oppervlakte in het midden
+  var cc=zwaartepunt(P),A=s.oppervlakte||oppervlakte(P0);
+  out.push('<text x="'+X(cc).toFixed(1)+'" y="'+Y(cc).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="'+C.rand+'" stroke="'+C.plek+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
+  // schaalbalk
+  var stap=[1,2,5,10,20,50].filter(function(v){return v*k<=110}).pop()||1,sx=12,sy=top+18;
+  out.push('<g '+txt+' font-size="10.5" fill="'+C.mu+'"><path d="M'+sx+' '+(sy-4)+'v4h'+(stap*k).toFixed(1)+'v-4" fill="none" stroke="'+C.mu+'" stroke-width="1.5"/><text x="'+(sx+stap*k+5).toFixed(1)+'" y="'+sy+'" stroke="'+C.bg+'" stroke-width="3" paint-order="stroke">'+stap+' m</text></g>');
+  // noordpijl
+  if(s.noord!=null&&isFinite(s.noord)){var na=(+s.noord+rot),nx0=W-22,ny0=top+24;
+    out.push('<g transform="translate('+nx0+' '+ny0+') rotate('+na.toFixed(1)+')"><circle r="13" fill="#fff" fill-opacity=".85" stroke="'+C.mu+'" stroke-width="1"/><path d="M0-10 5 4 0 1-5 4z" fill="'+C.tekst+'"/></g><text x="'+nx0+'" y="'+(ny0+27)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+C.mu+'" '+txt+'>N</text>')}
+  // test-band
+  if(s.test)out.push('<rect x="0" y="0" width="'+W+'" height="22" rx="10" fill="'+C.test+'"/><rect x="0" y="12" width="'+W+'" height="10" fill="'+C.test+'"/><text x="'+(W/2)+'" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" '+txt+'>'+esc(T.test)+'</text>');
+  // legenda: alleen gebruikte symbolen
+  var y=H;if(o.legenda!==false){var used=SOORTEN.filter(function(sn){return OB.some(function(x){return x.s===sn})}),lx=12,ly=H+16;
+    used.forEach(function(sn){var w=26+T[sn].length*6.4+14;if(lx+w>W-8){lx=12;ly+=20}
+      out.push('<g transform="translate('+lx+' '+ly+')">'+legendaIcoon(sn)+'<text x="24" y="0" dominant-baseline="central" font-size="11.5" fill="'+C.tekst+'" '+txt+'>'+esc(T[sn])+'</text></g>');lx+=w});
+    var ny=used.length?ly+20:H+14;out.push('<text x="12" y="'+ny+'" font-size="10.5" fill="'+C.mu+'" '+txt+'>'+esc(T.info)+'</text>');y=ny+8}
+  var aria=(o.titel?o.titel+': ':'')+'± '+Math.round(A)+' m², '+Z.length+' '+T.zijdes+' ('+Z.map(function(z){return getal(z,lang)}).join(' / ')+' m)';
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+Math.ceil(y)+'" role="img" aria-label="'+esc(aria)+'" style="width:100%;height:auto;display:block"><title>'+esc(aria)+'</title>'+out.join('').replace('__H__',(y).toFixed(0))+'</svg>'}
+
+return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,zwaartepunt:zwaartepunt,draai:draai,SOORTEN:SOORTEN,PUNT:PUNT,L:L,C:C}})();
+
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js"></script>
+<style>
+#tdw-booking{max-width:1040px;margin:0 auto;padding:16px;font-family:inherit;color:#1f2a22}
+#tdw-booking *{box-sizing:border-box}
+#tdw-booking h2{font-size:1.5rem;margin:0 0 12px}
+#tdw-booking h3{font-size:1.15rem;margin:24px 0 10px}
+#tdw-booking .tdw-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#f3f7f3;border-radius:12px;padding:16px}
+#tdw-booking label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+#tdw-booking input,#tdw-booking select,#tdw-booking textarea{width:100%;padding:9px 10px;border:1px solid #b9c7bc;border-radius:8px;font:inherit;background:#fff;color:inherit}
+#tdw-booking .tdw-f{flex:1 1 140px;min-width:120px}
+#tdw-booking .tdw-f-wide{flex:2 1 220px}
+#tdw-booking .tdw-f-dates{flex:3 1 300px;min-width:260px}
+#tdw-booking cc-date-range-input{display:block;--in-primary:#22693b;--in-fg:#1f2a22;--in-border:#b9c7bc;--in-radius:8px;--in-font:inherit;--picker-primary:#22693b;--picker-primary-hover:#1a522e;--picker-primary-soft:#eaf4ec;--picker-range-bg:#eef3ef;--picker-fg:#1f2a22;--picker-font:inherit}
+#tdw-booking .tdw-hint{font-size:.75rem;color:#66736a;margin-top:3px}
+#tdw-booking .tdw-btn{background:#22693b;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+#tdw-booking .tdw-btn:hover{background:#1a522e}
+#tdw-booking .tdw-link{background:none;border:0;color:#22693b;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+#tdw-booking .tdw-cards{display:grid;gap:14px;margin-top:18px}
+#tdw-booking .tdw-card{display:grid;grid-template-columns:300px minmax(0,1fr) auto;gap:16px;border:1px solid #d5ded7;border-radius:12px;padding:12px;background:#fff}
+#tdw-booking .tdw-card .tdw-body{min-width:0}
+#tdw-booking .tdw-gal{display:flex;flex-direction:column;gap:6px}
+#tdw-booking .tdw-gal button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:#e3e9e4;position:relative;display:block}
+#tdw-booking .tdw-gal img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#tdw-booking .tdw-gal-main{width:100%;height:200px}
+#tdw-booking .tdw-gal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tdw-booking .tdw-gal-row button{height:52px}
+#tdw-booking .tdw-gal-row span{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;pointer-events:none}
+#tdw-booking .tdw-desc{font-size:.92rem;color:#3d4a40;white-space:pre-line;margin:0 0 6px}
+#tdw-booking .tdw-desc.tdw-clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#tdw-booking .tdw-card h4{margin:0 0 4px;font-size:1.05rem}
+#tdw-booking .tdw-side{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;flex:none}
+#tdw-booking .tdw-price{font-size:1.2rem;font-weight:700}
+#tdw-booking .tdw-muted{color:#66736a;font-size:.85rem}
+#tdw-booking .tdw-off{opacity:.55}
+#tdw-booking .tdw-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+#tdw-booking .tdw-sum{background:#f3f7f3;border-radius:12px;padding:16px;position:sticky;top:90px}
+#tdw-booking .tdw-row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;padding:4px 0}
+#tdw-booking .tdw-total{border-top:1px solid #b9c7bc;margin-top:8px;padding-top:10px;font-weight:700;font-size:1.1rem}
+#tdw-booking .tdw-note{background:#fff8e6;border-radius:8px;padding:9px 12px;font-size:.88rem;margin:0 0 10px}
+#tdw-booking .tdw-places{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#tdw-booking .tdw-place{border:1px solid #b9c7bc;border-radius:10px;padding:10px;cursor:pointer;background:#fff;font-size:.92rem;display:flex;flex-direction:column;gap:6px;font-weight:400;margin:0}
+#tdw-booking .tdw-place.tdw-on{border-color:#22693b;background:#eaf4ec;box-shadow:0 0 0 1px #22693b}
+#tdw-booking .tdw-ph{display:flex;gap:8px;align-items:center}
+#tdw-booking .tdw-ph input{width:auto;margin:0}
+#tdw-booking .tdw-thumb{display:block;width:100%;height:120px;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:#e3e9e4;position:relative}
+#tdw-booking .tdw-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#tdw-booking .tdw-thumb span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;border-radius:4px;padding:1px 6px;pointer-events:none}
+#tdw-booking .tdw-chips{display:flex;flex-wrap:wrap;gap:4px}
+#tdw-booking .tdw-chip{background:#eef3ef;border-radius:999px;padding:2px 8px;font-size:.75rem;color:#33503c;white-space:nowrap}
+#tdw-booking .tdw-chip.tdw-warn{background:#fdf0e1;color:#7a4a10}
+#tdw-booking .tdw-chip b{font-weight:700;margin-left:3px}
+#tdw-booking .tdw-suits{font-size:.78rem;color:#66736a;line-height:1.35}
+#tdw-booking .tdw-acctags{margin:2px 0 8px}
+#tdw-booking .tdw-acctags .tdw-muted{display:block;font-size:.78rem;margin-bottom:3px}
+#tdw-booking .tdw-terms{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem;line-height:1.4}
+#tdw-booking .tdw-terms input{width:22px;height:22px;min-width:22px;margin:1px 0 0;accent-color:#22693b;cursor:pointer}
+#tdw-booking .tdw-terms label{font-weight:400;font-size:.9rem;margin:0;cursor:pointer}
+#tdw-booking .tdw-terms a{color:#22693b;text-decoration:underline}
+#tdw-booking .tdw-terms input:focus-visible,#tdw-booking .tdw-btn:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+#tdw-booking .tdw-btn:disabled,#tdw-booking .tdw-btn[aria-disabled="true"]{background:#c4ccc6;color:#5b655e;cursor:not-allowed}
+#tdw-booking .tdw-btn:disabled:hover{background:#c4ccc6}
+#tdw-booking .tdw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#tdw-booking .tdw-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tdw-booking .tdw-full{grid-column:1/-1}
+#tdw-booking .tdw-radio label{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin-right:14px}
+#tdw-booking .tdw-radio input{width:auto}
+#tdw-booking .tdw-opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e9e4}
+#tdw-booking .tdw-opt select,#tdw-booking .tdw-opt input{width:90px}
+#tdw-booking .tdw-err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:.92rem}
+#tdw-booking .tdw-busy{opacity:.6;pointer-events:none}
+#tdw-booking .tdw-lb{position:fixed;inset:0;background:rgba(10,20,12,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+#tdw-booking .tdw-lb img{max-width:100%;max-height:85vh;border-radius:8px}
+#tdw-booking .tdw-lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+#tdw-booking .tdw-lb .tdw-x{top:16px;right:16px}
+#tdw-booking .tdw-lb .tdw-prev{left:16px;top:50%}
+#tdw-booking .tdw-lb .tdw-next{right:16px;top:50%}
+#tdw-booking .tdw-optinfo{font-size:.8rem;color:#66736a;margin-top:2px}
+#tdw-booking .tdw-optinfo .tdw-link{font-size:.8rem}
+#tdw-booking .tdw-power{margin:12px 2px 0;font-size:.92rem;text-align:center}
+#tdw-booking .tdw-power .tdw-link{font-size:inherit}
+
+#tdw-booking .tdw-opt,#tdw-booking .tdw-opt>div,#tdw-booking .tdw-optinfo,#tdw-booking .tdw-opt .tdw-muted,#tdw-booking .tdw-optinfo .tdw-link{text-align:left}
+#tdw-booking .tdw-opt>div:first-child{flex:1;min-width:0}
+#tdw-booking .tdw-mcard{background:#fff;color:#1f2a22;border-radius:12px;max-width:540px;width:100%;max-height:88vh;overflow:auto;padding:22px;position:relative;font-size:.95rem}
+#tdw-booking .tdw-mcard h3{margin:0 36px 10px 0}
+#tdw-booking .tdw-count{margin:16px 2px 8px;font-weight:600}
+#tdw-booking .tdw-none{margin:16px 2px 0;font-weight:600}
+#tdw-booking .tdw-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tdw-booking .tdw-ch{border:2px solid #d5ded7;border-radius:12px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+#tdw-booking .tdw-ch.tdw-on{border-color:#22693b;background:#eaf4ec}
+#tdw-booking .tdw-chh{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;width:100%}
+#tdw-booking .tdw-chh strong{font-size:1.05rem}
+#tdw-booking .tdw-chh span{font-size:.92rem;color:#3d4a40;line-height:1.4}
+#tdw-booking .tdw-chh:focus-visible{outline:3px solid #f0b429;outline-offset:3px;border-radius:6px}
+#tdw-booking .tdw-ch .tdw-btn{align-self:flex-start}
+#tdw-booking .tdw-ch{position:relative;cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
+#tdw-booking .tdw-chh::after{content:"";position:absolute;inset:-2px;border-radius:12px;cursor:pointer}
+#tdw-booking .tdw-ch .tdw-btn{position:relative;z-index:1}
+#tdw-booking .tdw-ch:hover{border-color:#22693b;box-shadow:0 2px 10px rgba(34,105,59,.12)}
+#tdw-booking .tdw-ch:not(.tdw-on):hover{background:#f6faf7}
+#tdw-booking .tdw-chh:focus-visible{outline:none}
+#tdw-booking .tdw-chh:focus-visible::after{outline:3px solid #f0b429;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#tdw-booking .tdw-ch{transition:none}}
+@media(max-width:760px){#tdw-booking .tdw-choice{grid-template-columns:1fr}}
+#tdw-booking .tdw-pkov{position:fixed;inset:0;background:rgba(10,20,12,.75);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px}
+#tdw-booking .tdw-pk{max-width:620px}
+#tdw-booking .tdw-pk-head{display:flex;gap:12px;align-items:center;margin:0 44px 10px 0}
+#tdw-booking .tdw-pk-head h3{margin:0;font-size:1.2rem}
+#tdw-booking .tdw-pk-head p{margin:2px 0 0;color:#66736a;font-size:.88rem}
+#tdw-booking .tdw-pk-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 10px;scrollbar-width:thin}
+#tdw-booking .tdw-gi>button[data-pkfoto]{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit}
+#tdw-booking .tdw-pk-gal .tdw-gi{flex:0 0 86%;scroll-snap-align:center;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e3e9e4;cursor:zoom-in}
+#tdw-booking .tdw-mcard .tdw-pk-gal img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0}
+@media(min-width:761px){
+ #tdw-booking .tdw-pk-gal.tdw-slits{overflow:hidden;scroll-snap-type:none;gap:4px;height:300px}
+ #tdw-booking .tdw-slits .tdw-gi:not(.tdw-on) .tdw-ai{display:none}
+ #tdw-booking .tdw-slits .tdw-gi{flex:1 1 0;min-width:0;aspect-ratio:auto;height:100%;border-radius:8px;cursor:pointer;transition:flex-grow .45s ease,filter .3s;filter:saturate(.75) brightness(.9)}
+ #tdw-booking .tdw-slits .tdw-gi:hover{filter:none}
+ #tdw-booking .tdw-slits .tdw-gi.tdw-on{flex-grow:8;cursor:zoom-in;filter:none}
+}
+@media(prefers-reduced-motion:reduce){#tdw-booking .tdw-slits .tdw-gi{transition:none}}
+#tdw-booking .tdw-pk-nofoto{background:#f3f7f3;border-radius:10px;padding:18px;text-align:center;color:#66736a;font-size:.9rem;margin-bottom:10px}
+#tdw-booking .tdw-pk-oms{font-size:.93rem;line-height:1.45;margin:8px 0;white-space:pre-line}
+#tdw-booking .tdw-pk .tdw-chips{margin:8px 0}
+#tdw-booking .tdw-chip.tdw-firechip{background:#fdeee6;color:#8a3b12}
+#tdw-booking .tdw-chips.tdw-fire{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
+#tdw-booking .tdw-pk .tdw-btn{width:100%;margin-top:10px}
+#tdw-booking .tdw-viewpk{background:none;border:0;padding:0;color:#22693b;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;text-align:left}
+#tdw-booking .tdw-mcard ul{margin:8px 0 12px;padding-left:20px}
+#tdw-booking .tdw-mcard img{width:100%;border-radius:8px;margin-top:10px;display:block}
+#tdw-booking .tdw-mcard .tdw-mx{position:absolute;top:12px;right:12px;background:#eef3ef;color:#1f2a22;border:0;border-radius:999px;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
+#tdw-booking .tdw-lb-n{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem}
+@media(max-width:760px){#tdw-booking .tdw-grid{grid-template-columns:1fr}#tdw-booking .tdw-sum{position:static}#tdw-booking .tdw-form{grid-template-columns:1fr}#tdw-booking .tdw-card{grid-template-columns:1fr}#tdw-booking .tdw-side{flex-direction:row;align-items:center}}
+</style>
+<script>
+(function(){
+'use strict';
+if(window.__tdwBooking)return;window.__tdwBooking=true;
+
+/* ---------- instellingen ---------- */
+var KEY='pub_bGl2ZS1hZG1fZmEwNWMyMjhmYmFlNDI4Zjg4ZjdjNWI1Yzc3OTMzZTctdXNyX29TV2JzM1dGN2lNYnpDOGRyYVhQeGlBRUNiZjEtb3I5YkZDWjhoU0pFaHFjTDVRZ2o4Wk5lRjY4b2VEUUEtYXBpX2M0ZjQzMjM3MTU1MTRjZGFhMjI3ZTI5NTdjZDY3ZDY1'; // openbare sleutel, alleen geldig op trodoway.be
+var ADMIN='4437';
+var API='https://api.camping.care';
+var HOSTED='https://booking.camping.care';
+var PLEK_DATA='https://trodoway.github.io/trodoway-plattegrond/';   // Plekkenbeheer: plekken.json + fotos/ (zelfde bron als de plattegrond)
+var SHOW_PLACES=false;   // de plekkeuze gebeurt op de kaart
+var CH={nl:{noprefTxt:'Wij kiezen een mooie plek die bij je kampeermiddel past. Geen toeslag.',go:'Ga verder',self:'Zelf mijn plek kiezen',selfTxt:'+ {p} per verblijf. Tik hieronder op een groene plek op de kaart.',selfTxt0:'Tik hieronder op een groene plek op de kaart.',back:'← Terug naar de kaart',noHut:'De Tentes Légendaires (ingerichte huurtenten) zijn nog niet te boeken, ze komen binnenkort. Heb je zelf kampeermateriaal? Kies het dan hierboven.'},
+  fr:{noprefTxt:'Nous choisissons un bel emplacement adapté à ton équipement. Sans supplément.',go:'Continuer',self:'Choisir moi-même mon emplacement',selfTxt:'+ {p} par séjour. Touche un emplacement vert sur le plan ci-dessous.',selfTxt0:'Touche un emplacement vert sur le plan ci-dessous.',back:'← Retour au plan',noHut:'Les Tentes Légendaires (tentes équipées à louer) ne sont pas encore réservables, elles arrivent bientôt. Tu as ton propre matériel ? Choisis-le ci-dessus.'},
+  en:{noprefTxt:'We pick a nice pitch that suits your camping gear. No surcharge.',go:'Continue',self:'Choose my own pitch',selfTxt:'+ {p} per stay. Tap a green pitch on the map below.',selfTxt0:'Tap a green pitch on the map below.',back:'← Back to the map',noHut:'The Tentes Légendaires (furnished rental tents) are not bookable yet, they are coming soon. Have your own gear? Choose it above.'}};
+function CHT(){return CH[lang]||CH.en}
+var PK={nl:{view:'Bekijk deze plek',pick:'Kies deze plek',picked:'Gekozen',soort:{kampeerplek:'Kampeerplek',tentplek:'Tentplek',hut:'Tente Légendaire',jaarplaats:'Jaarplaats'},photos:'Foto’s volgen binnenkort.',photo:'Foto {n} van {m}'},
+  fr:{view:'Voir cet emplacement',pick:'Choisir cet emplacement',picked:'Choisi',soort:{kampeerplek:'Emplacement camping',tentplek:'Emplacement tente',hut:'Tente Légendaire',jaarplaats:'Emplacement à l’année'},photos:'Photos bientôt disponibles.',photo:'Photo {n} sur {m}'},
+  en:{view:'View this pitch',pick:'Choose this pitch',picked:'Chosen',soort:{kampeerplek:'Camping pitch',tentplek:'Tent pitch',hut:'Tente Légendaire',jaarplaats:'Seasonal pitch'},photos:'Photos coming soon.',photo:'Photo {n} of {m}'}};
+var LANGS=['nl','fr','en'];
+var lang=(document.documentElement.lang||'nl').slice(0,2).toLowerCase();
+if(LANGS.indexOf(lang)<0)lang='en';
+
+/* ---------- plek-tags uit camping.care (nummer -> betekenis) ---------- */
+var EQUIP={tent:2943,rooftop:2944,folding:2945,hammock:2946,camper:2947,caravan:2948};
+var EQUIP_ORDER=['tent','camper','caravan','rooftop','folding','hammock'];
+var LEN_TAGS={2949:5,2950:6,2951:6.5};
+var MAX_LEN=6.5;
+var NO_CAR=2957;
+var VEHICLE={rooftop:1,folding:1,camper:1,caravan:1}; // heeft een auto bij de plek nodig
+var NEEDS_LEN={camper:1,caravan:1};
+var NOPREF_OK={tent:1,hammock:1,none:1,camper:1,caravan:1,rooftop:1,folding:1}; // iedereen mag "geen voorkeur" kiezen (Daniël, 23-11-2026: via de tags zien wij wat past); zelf kiezen = toeslag
+// Volgorde van de kenmerk-labels op een plek. Tag 2 = stroom (bevestigd door Daniël, 23-11-2026).
+// Stroom (tag 2) niet als kenmerk-chip/filter: alle plekken hebben stroom (Daniël, 29-11-2026)
+var CHIP_TAGS=[2952,2953,2954,2955,2958,2959,2960,2956,2957];
+var SUIT_TAGS=['tent','camper','caravan','rooftop','folding','hammock']; // 'geschikt voor'-regel (tags 2943-2948)
+var TERMS_PATH='/terms', RULES_PATH='/faq';         // algemene voorwaarden en huisregels (taalprefix /fr of /en komt er automatisch voor)
+var WARN_TAGS={2956:1,2957:1};
+// Vuur-kenmerken: tekst-tags uit Plekkenbeheer (niet in camping.care), via plekken.json (Daniël, 29-11-2026)
+var FIRE_TAGS=['vuurplaats','vuurschaal'];
+var FIRE_T={nl:{vuurplaats:'vaste vuurplaats',vuurschaal:'vuurschaal te leen'},
+ fr:{vuurplaats:'emplacement feu fixe',vuurschaal:'brasero à emprunter'},
+ en:{vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'}};
+function fireHtml(tags,chipCls){var L=FIRE_T[lang]||FIRE_T.en,t=(tags||[]).filter(function(x){return FIRE_TAGS.indexOf(x)>=0});if(!t.length)return'';
+  return'<div class="'+chipCls+'s tdw-fire">'+FIRE_TAGS.filter(function(k){return t.indexOf(k)>=0}).map(function(k){return'<span class="'+chipCls+' tdw-firechip">'+esc(L[k])+'</span>'}).join('')+'</div>'}
+// Toeslag voorkeursplek: product 213755 in camping.care (€ 15, 1x per verblijf). Moet als optie aan de accommodaties gekoppeld zijn;
+// de widget zet die optie automatisch aan bij een gekozen plek en uit bij "geen voorkeur". Ontbreekt de optie, dan gebeurt er niets.
+var PREF_PRODUCT=213755;
+var MAX_GUESTS={adults:6,children:4};             // per leeftijdscategorie, overige: 4
+var CAL_MONTHS=12, CAL_DAYS=[1,2,3,4,5,6,7];       // beschikbaarheid in de kalender
+/* ---------- uitleg bij extra's (optie-id uit camping.care, of herkenning op naam) ---------- */
+var TENT_IMG='https://camping-tro-do-way.odoo.com/web/image/2013-eed65f9f/IMG_0128.jpg';   // <- plak hier de link naar de foto van het bijzettentje (bv. uit de Odoo-mediabibliotheek)
+var OPT_INFO={
+  tent:{ids:[28523],re:/bijzettent|petite tente|small tent|extra tent/i,img:TENT_IMG},
+  dog:{ids:[25128],re:/hond|chien|dog/i,list:['Akita Inu','American Staffordshire Terrier','Bandog(ge)','Bull Terrier','Dogue Argentin (Dogo Argentino)','Dogue de Bordeaux','Staffordshire Bull Terrier (English Terrier)','Mâtin Brésilien (Fila Brasileiro)','Mastiff (alle herkomsten)','Pit Bull Terrier','Rhodesian Ridgeback','Rottweiler','Tosa Inu']}};
+
+var T={
+nl:{title:'Boek je plek',arr:'Aankomst',dep:'Vertrek',equip:'Kampeermiddel',len:'Lengte (m)',lenHint:'caravan incl. dissel',search:'Zoek',choose:'Kies',none:'Er is geen plek vrij die past bij je kampeermiddel op deze data.',na:'Niet beschikbaar',nofit:'Geen passende plek vrij',fit1:'1 passende plek vrij',fit:'{n} passende plekken vrij',nights:'{n} nachten',night:'1 nacht',from:'vanaf',back:'← Andere data of accommodatie',place:'Kies je plek',nopref:'Geen voorkeur',noprefsub:'wij kiezen een mooie plek voor je',mustPick:'Met een {e} kies je zelf je plek. Zo weten we zeker dat hij past.',pickPlace:'Kies eerst je plek.',pitch:'Plek',maxLen:'max. {n} m',photos:'{n} foto’s',opts:'Extra’s',details:'Jouw gegevens',sum:'Overzicht',total:'Totaal',book:'Plaats je aanvraag',bookNote:'Je betaalt nu nog niets. Hierna zie je het overzicht van je aanvraag bij camping.care. Wij kijken na of je kampeermiddel op de plek past en bevestigen je verblijf zo snel mogelijk per e-mail. In die mail staat de link om te betalen.',req:'Vul alle verplichte velden in.',dates:'Kies eerst een aankomst- en vertrekdatum.',order:'De vertrekdatum moet na de aankomstdatum liggen.',chooseEquip:'Kies je kampeermiddel.',enterLen:'Vul de lengte van je {e} in.',tooLong:'Op onze camping passen campers en caravans tot {n}m.',err:'Er ging iets mis. Probeer het opnieuw.',host:'De boekingsmodule werkt alleen op www.trodoway.be. Open deze pagina via dat adres.',load:'Even geduld…',yes:'Ja',no:'Nee',sel:'Kies…',incl:'Inbegrepen',pn:'per nacht',close:'Sluiten',more:'Lees meer',less:'Minder tonen',calLoad:'Beschikbaarheid laden…',allOrigins:'(alle herkomsten)',info:{power:{"title":"Stroom op je plek","text":"Elke plek heeft een stroomaansluiting van 6 A met CEE-stekker, goed voor ongeveer 1300 watt. Verloopstekkers en verlengkabels kun je huren voor € 2 per dag.","after":"Per plek is 3 kWh per nacht inbegrepen. Dat tellen we op over je hele verblijf: bij 4 nachten heb je dus 12 kWh. Verbruik je meer, dan rekenen we € 0,60 per extra kWh. Omdat we off-grid zijn, kun je bij ons geen elektrische auto opladen.","line":"Onze plekken zijn inclusief 3 kWh per nacht.","link":"Meer over stroom"},tent:{short:'Maximaal 1 klein tentje per plek, zonder stahoogte.',link:'Bekijk foto',title:'Bijzettentje',text:'Op je plek mag je één klein extra tentje zetten. Het moet een lage tent zijn, zonder stahoogte.'},dog:{short:'Maximaal 2 per plek. Let op: sommige rassen alleen na overleg.',link:'Welke rassen?',title:'Honden',text:'Er zijn een aantal hondenrassen die alleen na overleg op onze camping worden toegestaan:',after:'Heb je een hond van een van deze rassen? Neem dan vóór het boeken contact met ons op.'}},
+  e:{tent:'Tent',camper:'Camper',caravan:'Caravan',rooftop:'Daktent',folding:'Vouwwagen',hammock:'Hangmat',none:'Geen, ik huur een tent'},
+  tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'grind',2960:'bosgrond',2:'stroom'}},
+fr:{title:'Réserve ton emplacement',arr:'Arrivée',dep:'Départ',equip:'Équipement',len:'Longueur (m)',lenHint:'caravane timon compris',search:'Chercher',choose:'Choisir',none:'Aucun emplacement libre ne convient à ton équipement à ces dates.',na:'Indisponible',nofit:'Aucun emplacement adapté libre',fit1:'1 emplacement adapté libre',fit:'{n} emplacements adaptés libres',nights:'{n} nuits',night:'1 nuit',from:'à partir de',back:'← Autres dates ou hébergement',place:'Choisis ton emplacement',nopref:'Pas de préférence',noprefsub:'nous choisissons un bel emplacement pour toi',mustPick:'Avec un(e) {e}, tu choisis toi-même ton emplacement. Ainsi, nous sommes sûrs qu’il convient.',pickPlace:'Choisis d’abord ton emplacement.',pitch:'Emplacement',maxLen:'max. {n} m',photos:'{n} photos',opts:'Suppléments',details:'Tes coordonnées',sum:'Récapitulatif',total:'Total',book:'Envoyer ta demande',bookNote:'Tu ne paies rien maintenant. Tu verras ensuite le récapitulatif de ta demande chez camping.care. Nous vérifions que ton équipement convient à l’emplacement et confirmons ton séjour au plus vite par e-mail. Ce mail contient le lien de paiement.',req:'Remplis tous les champs obligatoires.',dates:'Choisis d’abord une date d’arrivée et de départ.',order:'La date de départ doit être après la date d’arrivée.',chooseEquip:'Choisis ton équipement.',enterLen:'Indique la longueur de ton/ta {e}.',tooLong:'Notre camping accueille les camping-cars et caravanes jusqu’à {n} m.',err:'Une erreur s’est produite. Réessaie.',host:'Le module de réservation fonctionne uniquement sur www.trodoway.be.',load:'Un instant…',yes:'Oui',no:'Non',sel:'Choisir…',incl:'Inclus',pn:'par nuit',close:'Fermer',more:'Lire la suite',less:'Afficher moins',calLoad:'Chargement des disponibilités…',allOrigins:'(toutes origines)',info:{power:{"title":"Électricité sur ton emplacement","text":"Chaque emplacement dispose d’un raccordement électrique de 6 A avec prise CEE, soit environ 1300 watts. Tu peux louer un adaptateur ou une rallonge pour 2 € par jour.","after":"3 kWh par nuit sont inclus par emplacement. Nous les additionnons sur toute la durée de ton séjour : pour 4 nuits, tu as donc 12 kWh. Si tu consommes plus, nous facturons 0,60 € par kWh supplémentaire. Comme nous sommes hors réseau, il n’est pas possible de recharger une voiture électrique chez nous.","line":"Nos emplacements incluent 3 kWh par nuit.","link":"En savoir plus sur l’électricité"},tent:{short:'Maximum 1 petite tente par emplacement, sans hauteur debout.',link:'Voir la photo',title:'Petite tente supplémentaire',text:'Tu peux installer une petite tente supplémentaire sur ton emplacement. Il doit s\u2019agir d\u2019une tente basse, sans hauteur debout.'},dog:{short:'Maximum 2 par emplacement. Attention : certaines races uniquement après concertation.',link:'Quelles races ?',title:'Chiens',text:'Certaines races de chiens ne sont acceptées sur notre camping qu\u2019après concertation :',after:'Ton chien est de l\u2019une de ces races ? Contacte-nous avant de réserver.'}},
+  e:{tent:'Tente',camper:'Camping-car',caravan:'Caravane',rooftop:'Tente de toit',folding:'Tente-remorque',hammock:'Hamac',none:'Aucun, je loue une tente'},
+  tag:{2952:'au bord du ruisseau',2953:'ombragé',2954:'ensoleillé',2955:'abrité',2956:'accès en pente raide',2957:'pas accessible en voiture',2958:'herbe',2959:'gravier',2960:'sol forestier',2:'électricité'}},
+en:{title:'Book your pitch',arr:'Arrival',dep:'Departure',equip:'Camping gear',len:'Length (m)',lenHint:'caravan incl. drawbar',search:'Search',choose:'Choose',none:'No free pitch fits your camping gear on these dates.',na:'Not available',nofit:'No suitable pitch free',fit1:'1 suitable pitch free',fit:'{n} suitable pitches free',nights:'{n} nights',night:'1 night',from:'from',back:'← Other dates or accommodation',place:'Choose your pitch',nopref:'No preference',noprefsub:'we pick a nice pitch for you',mustPick:'With a {e} you choose your own pitch, so we know for sure it fits.',pickPlace:'Please choose your pitch first.',pitch:'Pitch',maxLen:'max. {n} m',photos:'{n} photos',opts:'Extras',details:'Your details',sum:'Summary',total:'Total',book:'Send your request',bookNote:'You don’t pay anything yet. Next you’ll see the overview of your request at camping.care. We check that your camping gear fits the pitch and confirm your stay by e-mail as soon as possible. That e-mail contains the payment link.',req:'Please fill in all required fields.',dates:'Please choose an arrival and departure date first.',order:'The departure date must be after the arrival date.',chooseEquip:'Please choose your camping gear.',enterLen:'Please enter the length of your {e}.',tooLong:'Our campsite fits campervans and caravans up to {n} m.',err:'Something went wrong. Please try again.',host:'The booking module only works on www.trodoway.be.',load:'One moment…',yes:'Yes',no:'No',sel:'Choose…',incl:'Included',pn:'per night',close:'Close',more:'Read more',less:'Show less',calLoad:'Loading availability…',allOrigins:'(all origins)',info:{power:{"title":"Electricity on your pitch","text":"Every pitch has a 6 A electricity connection with a CEE plug, good for about 1300 watts. You can rent adapters and extension cables for €2 per day.","after":"3 kWh per night is included per pitch. We add this up over your whole stay, so for 4 nights you have 12 kWh. If you use more, we charge €0.60 per extra kWh. Because we’re off-grid, you can’t charge an electric car here.","line":"Our pitches include 3 kWh per night.","link":"More about electricity"},tent:{short:'Max. 1 small tent per pitch, no standing height.',link:'View photo',title:'Extra small tent',text:'You may put up one small extra tent on your pitch. It must be a low tent, without standing height.'},dog:{short:'Max. 2 per pitch. Note: some breeds only after consultation.',link:'Which breeds?',title:'Dogs',text:'Some dog breeds are only allowed on our campsite after consultation:',after:'Is your dog one of these breeds? Please contact us before booking.'}},
+  e:{tent:'Tent',camper:'Campervan',caravan:'Caravan',rooftop:'Rooftop tent',folding:'Folding trailer',hammock:'Hammock',none:'None, I’m renting a tent'},
+  tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity'}}
+}[lang];
+T.inclTax={nl:'incl. toeristenbelasting',fr:'taxe de séjour incluse',en:'incl. tourist tax'}[lang];
+T.wantNote={nl:'Je hebt plek {n} gekozen op de plattegrond. Vul hierboven aan wat nog ontbreekt, dan zoeken we meteen.',fr:'Tu as choisi l\u2019emplacement {n} sur le plan. Complète ce qui manque ci-dessus et nous cherchons tout de suite.',en:'You picked pitch {n} on the site map. Fill in what\u2019s still missing above and we\u2019ll search straight away.'}[lang];
+T.placeNA={nl:'Plek {n} is op deze data niet vrij of past niet bij je kampeermiddel. Kies hieronder een andere plek.',fr:'L\u2019emplacement {n} n\u2019est pas libre à ces dates ou ne convient pas à ton équipement. Choisis un autre emplacement ci-dessous.',en:'Pitch {n} is not free on these dates or doesn\u2019t fit your camping gear. Please choose another pitch below.'}[lang];
+T.onMap={nl:'op de kaart',fr:'sur le plan',en:'on the map'}[lang];
+T.prefFee={nl:'<strong>Let op:</strong> kies je hieronder zelf een plek, dan betaal je een toeslag van <strong>{p}</strong> (eenmalig per verblijf). Kies je <strong>Geen voorkeur</strong>, dan betaal je niets extra en zoeken wij een mooie plek voor je die bij je kampeermiddel past.',
+  fr:'<strong>Attention :</strong> si tu choisis toi-même ton emplacement ci-dessous, tu paies un supplément de <strong>{p}</strong> (une seule fois par séjour). Avec <strong>Pas de préférence</strong>, tu ne paies rien de plus et nous choisissons pour toi un bel emplacement adapté à ton équipement.',
+  en:'<strong>Please note:</strong> if you choose your own pitch below, you pay a surcharge of <strong>{p}</strong> (once per stay). Choose <strong>No preference</strong> and you pay nothing extra; we’ll pick a nice pitch for you that suits your camping gear.'}[lang];
+T.prefPlus={nl:'+ {p} toeslag',fr:'+ {p} de supplément',en:'+ {p} surcharge'}[lang];
+T.noFee={nl:'geen toeslag',fr:'sans supplément',en:'no surcharge'}[lang];
+/* ---------- nieuw: kenmerken en akkoord met voorwaarden (nl/fr/en, de staat klaar voor als de site Duits krijgt) ---------- */
+// (de wordt pas gebruikt als 'de' in LANGS staat én de rest van de widget ook Duitse teksten krijgt; tot dan valt een Duitse pagina terug op Engels)
+(function(){var X={
+  nl:{suits:'Geschikt voor:',freeTags:'Kenmerken van de vrije plekken',agree:'Ik accepteer de {terms} en de {rules}.',terms:'algemene voorwaarden',rules:'huisregels',agreeHint:'Vink eerst het vakje hierboven aan om je aanvraag te kunnen plaatsen.',newWin:'(opent in een nieuw venster)'},
+  fr:{suits:'Convient pour\u00a0:',freeTags:'Caractéristiques des emplacements libres',agree:'J’accepte les {terms} et le {rules}.',terms:'conditions générales',rules:'règlement intérieur',agreeHint:'Coche d’abord la case ci-dessus pour pouvoir envoyer ta demande.',newWin:'(s’ouvre dans une nouvelle fenêtre)'},
+  en:{suits:'Suitable for:',freeTags:'Features of the free pitches',agree:'I accept the {terms} and the {rules}.',terms:'terms and conditions',rules:'house rules',agreeHint:'Please tick the box above to be able to send your request.',newWin:'(opens in a new window)'},
+  de:{suits:'Geeignet für:',freeTags:'Merkmale der freien Stellplätze',agree:'Ich akzeptiere die {terms} und die {rules}.',terms:'Allgemeinen Geschäftsbedingungen',rules:'Hausordnung',agreeHint:'Bitte setze zuerst oben das Häkchen, um deine Anfrage senden zu können.',newWin:'(öffnet in einem neuen Fenster)'}}[lang]||{};
+  Object.keys(X).forEach(function(k){T[k]=X[k]})})();
+// taalversie van een sitepagina: nl = /terms, fr = /fr/terms, en = /en/terms
+function sitePath(p){return(lang==='nl'?'':'/'+lang)+p}
+function t(k,n){return String(T[k]).replace('{n}',n)}
+function eName(k){return T.e[k]||k}
+
+/* ---------- hulpjes ---------- */
+var root=document.getElementById('tdw-booking');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function plain(s){var d=document.createElement('div');d.innerHTML=String(s||'');return(d.textContent||'').trim()}
+function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&o.translations[lang];return(x&&(x[f]||x.description||x.name))||''}
+var money;function eur(v){if(!money)money=new Intl.NumberFormat(lang,{style:'currency',currency:S.currency||'EUR'});return money.format(Number(v)||0)}
+function htmlText(s){s=String(s||'');if(!/[<&]/.test(s))return s.trim();var d=document.createElement('div');d.innerHTML=s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h[1-6])>/gi,'\n');return(d.textContent||'').replace(/\n{3,}/g,'\n\n').trim()}
+function iso(d){return d.toISOString().slice(0,10)}
+function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)}
+function num(v){return Number(v).toLocaleString(lang,{maximumFractionDigits:1})}
+function arr(d){return Array.isArray(d)?d:((d&&d.data)||[])}
+function isObj(v){return typeof v==='object'&&v!==null}
+function toQuery(p,prefix){var out=[];Object.keys(p).forEach(function(k){var v=p[k];if(v===undefined||v===null)return;var key=prefix?prefix+'['+k+']':k;
+  if(!prefix&&Array.isArray(v)&&!v.some(isObj)){v.forEach(function(i){out.push(encodeURIComponent(key)+'[]='+encodeURIComponent(i))});return}
+  if(isObj(v)){var n=toQuery(v,key);if(n)out.push(n)}else out.push(encodeURIComponent(key)+'='+encodeURIComponent(v))});return out.join('&')}
+function api(ver,method,path,params,body){
+  var h={Accept:'application/json',Authorization:'Bearer '+KEY,'X-Language':lang};
+  var id=ver==='v3'?S.adminUid:S.adminId;if(id)h['X-Admin-Id']=String(id);
+  var init={method:method,headers:h};if(body!==undefined){h['Content-Type']='application/json';init.body=JSON.stringify(body)}
+  var q=params?toQuery(params):'';
+  return fetch(API+'/'+ver+path+(q?'?'+q:''),init).then(function(r){return r.text().then(function(tx){var d=null;try{d=tx?JSON.parse(tx):null}catch(e){d=tx}
+    if(!r.ok||(d&&d.error)){var e=new Error((d&&d.error&&d.error.message)||T.err);e.status=r.status;throw e}return d})})}
+function nightsBetween(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5)}
+function today(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+
+/* ---------- toestand ---------- */
+var S={adminId:null,adminUid:null,slug:null,currency:'EUR',ageTables:[],guests:{},arrival:'',departure:'',equip:'',len:'',
+  rental:{},accIds:[],accDetail:{},cal:{},calGen:0,picker:null,nativeDates:false,expanded:{},avail:{},prefillKey:'',results:null,acc:null,cart:null,places:[],placeId:null,media:{},lightbox:null,info:null,form:null,values:{},error:'',busy:false,view:'search',agree:false};
+
+/* ---------- komt de gast van de plattegrond? (aankomst, vertrek, kampeermiddel, lengte, plek, plek_id in de link) ---------- */
+(function(){var Q;try{Q=new URLSearchParams(location.search)}catch(e){return}
+  var a=Q.get('aankomst')||'',d=Q.get('vertrek')||'',e=Q.get('kampeermiddel')||'';if(e==='none')e='';var l=Q.get('lengte')||'',p=Q.get('plek_id')||'';
+  S.wantGuests={};[['adults','volwassenen'],['children','kinderen']].forEach(function(x){var v=Q.get(x[1]);if(v!=null&&/^\d+$/.test(v))S.wantGuests[x[0]]=Number(v)});
+  if(/^\d{4}-\d{2}-\d{2}$/.test(a)&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>a&&a>=today()){S.arrival=a;S.departure=d}
+  if(EQUIP_ORDER.indexOf(e)>=0)S.equip=e;
+  if(l&&NEEDS_LEN[S.equip]&&parseFloat(l))S.len=String(parseFloat(l));
+  if(/^\d+$/.test(p)){S.wantPlace=p;S.wantNum=(Q.get('plek')||'').replace(/[^0-9A-Za-z]/g,'')}
+  // komt de gast met een volledige plekkeuze van de plattegrond? Dan meteen door naar de stap met de plek gekozen
+  if(S.wantPlace&&S.arrival&&S.departure&&S.equip&&(!NEEDS_LEN[S.equip]||guestLen())){S.jumping=true;
+    setTimeout(function(){if(S.jumping&&S.view==='search'){S.jumping=false;render()}},25000)}})();
+
+function ageParam(){return JSON.stringify(S.ageTables.map(function(a){return{id:a.id,count:S.guests[a.id]||0}}))}
+function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'}}[lang];n=(m&&m[n])||n;
+  var to=Number(a.age_to)||0;return n+' ('+(to?a.age_from+'–'+to:a.age_from+'+')+')'}
+
+/* ---------- plekken en tags ---------- */
+function tagsOf(p){return((p.meta&&p.meta.tags)||[]).map(Number)}
+function placeMaxLen(tags){var m=0;tags.forEach(function(x){if(LEN_TAGS[x]&&LEN_TAGS[x]>m)m=LEN_TAGS[x]});return m}
+// 'Geschikt voor: tent, camper, …' uit de kampeermiddel-tags van de plek
+function suitsText(tags){return SUIT_TAGS.filter(function(k){return tags.indexOf(EQUIP[k])>=0}).map(function(k){return eName(k).toLowerCase()}).join(', ')}
+// samenvatting per plaatstype: welke kenmerken hebben de vrije, passende plekken (met aantal)
+function accTagsHtml(id){var list=S.avail[id]||[];if(!list.length)return'';var cnt={};
+  list.forEach(function(p){tagsOf(p).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+  var chips=CHIP_TAGS.filter(function(x){return cnt[x]&&T.tag[x]}).map(function(x){
+    return'<span class="tdw-chip'+(WARN_TAGS[x]?' tdw-warn':'')+'">'+esc(T.tag[x])+(cnt[x]<list.length?'<b>'+cnt[x]+'</b>':'')+'</span>'}).join('');
+  return chips?'<div class="tdw-acctags"><span class="tdw-muted">'+esc(T.freeTags)+'</span><span class="tdw-chips">'+chips+'</span></div>':''}
+function guestLen(){var v=parseFloat(String(S.len).replace(',','.'));return isFinite(v)?v:0}
+function fits(p,rental){
+  if(rental)return S.equip==='none';
+  if(S.equip==='none'||!EQUIP[S.equip])return false;
+  var tags=tagsOf(p);
+  if(tags.indexOf(EQUIP[S.equip])<0)return false;
+  if(VEHICLE[S.equip]&&tags.indexOf(NO_CAR)>=0)return false;
+  if(NEEDS_LEN[S.equip]){var m=placeMaxLen(tags);if(!m||guestLen()>m+1e-9)return false}
+  return true}
+function placeInfo(p){
+  var name=String(p.name||'').trim(),nr=(name.match(/^([0-9]+[A-Za-z]?)/)||[])[1]||'';
+  var rest=name.slice(nr.length).trim().replace(/^[|(]\s*/,'').replace(/\)\s*$/,'').trim();
+  if(/\d/.test(rest)&&/x/i.test(rest))return{title:T.pitch+' '+nr,sub:rest.replace(/\s*x\s*/gi,' × ').replace(/\s*\+\s*/g,' + ').replace(/(\d)\.(\d)/g,lang==='en'?'$1.$2':'$1,$2')+' m',nr:nr};
+  if(rest&&!/^\?*$/.test(rest)&&!/belltent/i.test(rest))return{title:rest,sub:nr?T.pitch+' '+nr:'',nr:nr};
+  return{title:T.pitch+' '+(nr||name),sub:'',nr:nr}}
+
+/* ---------- stappen ---------- */
+function loadPlekken(){if(S.pk)return;S.pk={};fetch(PLEK_DATA+'plekken.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  S.pkList=(d&&d.plekken)||[];S.pkSet=(d&&d.instellingen)||{};
+  S.pkList.forEach(function(p){if(p.ccId)S.pk[String(p.ccId)]=p});if(S.adminId)render()}).catch(function(){})}
+function plekPics(p){var x=S.pk&&S.pk[String(p.id)];
+  if(x&&x.fotos&&x.fotos.site&&x.fotos.site.length)return x.fotos.site.map(function(f){return{thumb:PLEK_DATA+f,full:PLEK_DATA+f,ai:(x.fotos.bewerkt||[]).indexOf(f)>=0}});
+  return S.media[p.id]||[]}
+function plekHtml(){var p=S.places.filter(function(x){return String(x.id)===String(S.plek)})[0];if(!p)return'';
+  var L=PK[lang]||PK.en,x=(S.pk&&S.pk[String(p.id)])||{},info=placeInfo(p),tags=tagsOf(p),pics=plekPics(p),on=String(S.placeId)===String(p.id),nFoto=pics.length;
+  if(TDWVorm.heeft(x))pics=pics.concat([{schets:true,pk:x}]);
+  S.media['plek'+p.id]=pics;
+  var nm=x.soort==='hut'&&x.naam?x.naam+' · ':'',sub=[L.soort[x.soort]||'',info.sub||''].filter(Boolean).join(' · ');
+  var chips='',ml=placeMaxLen(tags);CHIP_TAGS.forEach(function(k){if(tags.indexOf(k)>=0&&T.tag[k])chips+='<span class="tdw-chip'+(WARN_TAGS[k]?' tdw-warn':'')+'">'+esc(T.tag[k])+'</span>'});
+  var suits=suitsText(tags),oms=x.oms?(x.oms[lang]||x.oms.nl||''):'';
+  return'<div class="tdw-pkov" id="tdw-pkmodal"><div class="tdw-mcard tdw-pk" role="dialog" aria-modal="true" aria-labelledby="tdw-pk-h"><button class="tdw-mx" data-pk-close="1" aria-label="'+esc(T.close)+'">×</button>'+
+    '<div class="tdw-pk-head"><div><h3 id="tdw-pk-h">'+esc(nm+info.title)+'</h3>'+(sub?'<p>'+esc(sub)+'</p>':'')+(TDWVorm.heeft(x)?TDWVorm.knop(x,lang,'data-pkvorm="1"'):'')+'</div></div>'+
+    (pics.length&&!nFoto?'<div class="tdw-pk-nofoto">'+esc(L.photos)+'</div>':'')+(pics.length?'<div class="tdw-pk-gal'+(pics.length>1?' tdw-slits':'')+'">'+pics.map(function(m,i){if(m.schets)return TDWVorm.kaart(x,lang,'data-pkfoto="'+i+'"','tdw-gi'+(i===0?' tdw-on':''));var ai=m.ai&&window.TDWAi;return'<div class="tdw-gi'+(i===0?' tdw-on':'')+'"><button type="button" data-pkfoto="'+i+'" aria-label="'+esc(L.photo.replace('{n}',i+1).replace('{m}',nFoto)+(ai?TDWAi.suffix(lang):''))+'"><img src="'+esc(m.full)+'" alt="" loading="lazy"></button>'+(ai?TDWAi.badge(lang):'')+'</div>'}).join('')+'</div>'
+      :'<div class="tdw-pk-nofoto">'+esc(L.photos)+'</div>')+
+    (chips?'<div class="tdw-chips">'+chips+'</div>':'')+fireHtml(x.tags,'tdw-chip')+
+    (suits?'<p class="tdw-suits">'+esc(T.suits)+' '+esc(suits)+(ml?' · '+esc(t('maxLen',num(ml))):'')+'</p>':'')+
+    (oms?'<p class="tdw-pk-oms">'+esc(oms)+'</p>':'')+
+    '<button type="button" class="tdw-btn" data-pk-pick="'+esc(p.id)+'"'+(on?' disabled':'')+'>'+esc(on?L.picked:L.pick)+'</button></div></div>'}
+function boot(){
+  loadPlekken();
+  root.innerHTML='<p class="tdw-muted">'+esc(T.load)+'</p>';
+  api('v21','GET','/administrations/'+ADMIN,{get_age_tables:true,get_meta:true,translations:true}).then(function(a){
+    S.adminId=a.id;S.adminUid=a.admin_uid;S.slug=a.slug||ADMIN;S.currency=((a.meta&&a.meta.currency)||'EUR').toUpperCase();
+    S.ageTables=(a.age_tables||[]).slice().sort(function(x,y){return(x.priority||9)-(y.priority||9)});
+    S.ageTables.forEach(function(x){var w=S.wantGuests&&S.wantGuests[x.category];S.guests[x.id]=Math.min(w!=null?w:(x.priority===1?2:0),maxGuests(x))});
+    render();initPicker();
+    // welke accommodaties zijn huurtenten (plekken zonder kampeermiddel-tags)?
+    return api('v21','GET','/accommodations',{limit:100}).then(function(d){
+      var accs=arr(d).filter(function(a){return a.status==='active'});S.accIds=accs.map(function(a){return a.id});
+      return Promise.all(accs.map(function(acc){
+        api('v21','GET','/accommodations/'+acc.id,{get_media:1,get_translations:1}).then(function(x){
+          var trd=x.translations&&!Array.isArray(x.translations)&&x.translations[lang];
+          S.accDetail[acc.id]={media:arr(x.media).map(function(m){return{thumb:m.thumb,full:(m.data&&m.data.public_url)||m.thumb}}).filter(function(m){return m.thumb}),
+            desc:htmlText((trd&&trd.description)||x.description)};
+          if(S.view==='search'&&S.results)render()}).catch(function(){});
+        return api('v21','GET','/accommodations/'+acc.id+'/places').then(function(pl){
+          var act=arr(pl).filter(function(p){return p.status==='active'});
+          S.rental[acc.id]=act.length>0&&!act.some(function(p){return tagsOf(p).some(function(x){return x>=2943&&x<=2948})})
+        }).catch(function(){})}))}).then(function(){loadCalendar();if(S.arrival&&S.departure&&S.equip)autoSearch()}).catch(function(){})
+  }).catch(function(e){if(!/(^|\.)trodoway\.be$/.test(location.hostname)){root.innerHTML='<div class="tdw-err">'+esc(T.host)+'</div>';return}fail(e)})}
+function fail(e){S.busy=false;S.jumping=false;S.error=(e&&e.message)||T.err;render()}
+
+/* ---------- datumkiezer met beschikbaarheid ---------- */
+function groupAccs(){return S.accIds.filter(function(id){var r=!!S.rental[id];return !S.equip?true:S.equip==='none'?r:!r})}
+function loadCalendar(){
+  var gen=++S.calGen,start=today(),jobs=[];S.cal={};S.calEnd=start;pushAvail();
+  for(var m=0;m<CAL_MONTHS;m++)S.accIds.forEach(function(id){jobs.push({acc:id,from:addDays(start,m*31),to:addDays(start,m*31+30)})});
+  var running=0,idx=0,done={};
+  function next(){
+    if(gen!==S.calGen)return;
+    while(running<4&&idx<jobs.length){(function(j){running++;
+      api('v21','GET','/cache/live',{start_date:j.from,end_date:j.to,days:CAL_DAYS,admin_id:S.adminId,accommodation_id:j.acc,age_tables:ageParam()}).then(function(d){
+        if(gen!==S.calGen)return;S.cal[j.acc]=S.cal[j.acc]||{};
+        Object.keys(d||{}).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k))S.cal[j.acc][k]=d[k]})}).catch(function(){}).then(function(){
+        running--;if(gen!==S.calGen)return;done[j.from]=(done[j.from]||0)+1;
+        while(done[S.calEnd]===S.accIds.length){S.calEnd=addDays(S.calEnd,31)}
+        pushAvail();next()})})(jobs[idx++])}}
+  next()}
+function pushAvail(){
+  if(!S.picker)return;
+  if(!S.accIds.length){S.picker.availability={};return}
+  var accs=groupAccs(),start=today(),end=addDays(start,CAL_MONTHS*31),night={},arrive={},out={};
+  accs.forEach(function(id){var c=S.cal[id]||{};Object.keys(c).forEach(function(a){var byLen=c[a];if(!byLen||Array.isArray(byLen))return;
+    Object.keys(byLen).forEach(function(L){var e=byLen[L],n=Number(L);if(!e||!n)return;
+      for(var i=0;i<n;i++)night[addDays(a,i)]=1;
+      var pn=Number(e.total_price)/n,cur=arrive[a];
+      if(!cur||n<cur.min)arrive[a]={min:n,price:cur&&cur.min===n?Math.min(cur.price,pn):pn};
+      else if(n===cur.min)cur.price=Math.min(cur.price,pn)})})});
+  for(var d=start;d<=end;d=addDays(d,1)){
+    if(d>=S.calEnd){out[d]={available:false};continue}
+    if(!night[d]){out[d]={available:false};continue}
+    out[d]=arrive[d]?{price:Math.round(arrive[d].price*100)/100,minStay:arrive[d].min}:{minStay:31}}
+  S.picker.availability=out}
+function initPicker(){
+  var tries=0;(function wait(){
+    if(window.customElements&&customElements.get('cc-date-range-input')){
+      var p=document.createElement('cc-date-range-input');
+      p.setAttribute('variant','split');p.setAttribute('locale',lang);p.setAttribute('currency','EUR');p.setAttribute('months','2');
+      if(S.arrival&&S.departure){p.setAttribute('start-date',S.arrival);p.setAttribute('check-in',S.arrival);p.setAttribute('check-out',S.departure)}
+      p.addEventListener('range-change',function(e){var a=e.detail.checkIn||'',d=e.detail.checkOut||'',changed=a!==S.arrival||d!==S.departure;S.arrival=a;S.departure=d;if(changed&&a&&d)autoSearch()});
+      // één 'accommodatie' instellen: dan geeft het component beschikbaarheid en prijzen door aan de kalender
+      p.accommodationOptions=[{id:'all',icon:'tent',nl:'Camping',en:'Campsite',fr:'Camping',de:'Camping'}];p.accommodations=['all'];
+      var patch=function(){setTimeout(function(){var inner=p.shadowRoot&&p.shadowRoot.querySelector('cc-date-range-picker');
+        if(inner&&inner.shadowRoot&&!inner.shadowRoot.querySelector('style[data-tdw]')){var st=document.createElement('style');st.setAttribute('data-tdw','');st.textContent='.tabs{display:none!important}';inner.shadowRoot.appendChild(st)}},60)};
+      p.addEventListener('click',patch);p.addEventListener('focusin',patch);
+      S.picker=p;pushAvail();if(S.view==='search')render();return}
+    if(++tries>40){S.nativeDates=true;if(S.view==='search')render();return}
+    setTimeout(wait,200)})()}
+// automatisch opnieuw zoeken zodra de data compleet zijn (alleen als het kampeermiddel al gekozen is)
+function autoSearch(){clearTimeout(S.autoTimer);S.autoTimer=setTimeout(function(){
+  if(S.view!=='search'||!S.arrival||!S.departure||!S.equip)return;
+  if(NEEDS_LEN[S.equip]&&!guestLen())return;
+  if(nightsBetween(S.arrival,S.departure)<1)return;
+  doSearch()},300)}
+function doSearch(){
+  S.error='';
+  if(!S.arrival||!S.departure){S.error=T.dates;return render()}
+  if(nightsBetween(S.arrival,S.departure)<1){S.error=T.order;return render()}
+  if(!S.equip){S.error=T.chooseEquip;return render()}
+  if(NEEDS_LEN[S.equip]){var L=guestLen();
+    if(!L){S.error=T.enterLen.replace('{e}',eName(S.equip).toLowerCase());return render()}
+    if(L>MAX_LEN+1e-9){S.error=t('tooLong',num(MAX_LEN));return render()}}
+  var cats=S.ageTables.filter(function(a){return S.guests[a.id]>0}).map(function(a){return{id:a.category,count:String(S.guests[a.id])}});
+  S.busy=true;S.results=null;S.avail={};render();
+  api('v3','GET','/accommodations/search',{arrival:S.arrival,departure:S.departure,age_table_categories:JSON.stringify(cats),
+    sorts:[{column:'available_stock',order:'desc'},{column:'rank',order:'desc'}],offset:1,limit:20}).then(function(d){
+    var list=arr(d).filter(function(a){return(S.equip==='none')===!!S.rental[a.numeric_id]});
+    return Promise.all(list.map(function(a){
+      if(a.closed||!(Number(a.available_stock)>0)){a._fit=0;return null}
+      return api('v21','GET','/availability/places',{accommodation_id:a.numeric_id,start_date:S.arrival,end_date:S.departure}).then(function(pl){
+        var rental=!!S.rental[a.numeric_id];
+        S.avail[a.numeric_id]=arr(pl).filter(function(p){return p.status!=='inactive'&&fits(p,rental)});
+        a._fit=S.avail[a.numeric_id].length;
+        // echte totaalprijs (incl. toeristenbelasting en milieuheffing); de zoek-API laat die weg
+        if(a._fit>0)return api('v21','GET','/price_calculation',calcParams(a.numeric_id)).then(function(c){if(c&&c.total!=null)a.price_total=c.total;var po=((c&&c.available_option_rows)||[]).filter(function(o){return String(o.product_id)===String(PREF_PRODUCT)})[0];if(po&&Number(po.type_amount))S.prefAmt=Number(po.type_amount)}).catch(function(){})
+      }).catch(function(){a._fit=0})
+    })).then(function(){
+      list.sort(function(x,y){return(y._fit>0)-(x._fit>0)});
+      S.results=list;
+      if(S.wantPlace){var wp=S.wantPlace,hit=null;S.wantPlace=null;
+        list.forEach(function(a){if(!hit&&(S.avail[a.numeric_id]||[]).some(function(p){return String(p.id)===wp}))hit=a});
+        if(hit){S.jumping=true;choose(hit,wp);return}
+        S.error=T.placeNA.replace('{n}',S.wantNum||'')}
+      S.jumping=false;S.busy=false;render()})
+  }).catch(fail)}
+
+function calcParams(id){return{arrival:S.arrival,departure:S.departure,accommodation_id:id,age_tables:ageParam(),get_guests_price:true,get_taxes_price:true,get_discounts_price:true,get_required_options_price:true,get_options:true,get_deposit:false,search_alternative:false}}
+
+function prefill(){
+  var f=(S.form&&S.form.main_traveler)||[];
+  function pick(field,re){var data=field.select_data||(field.meta&&field.meta.select_data)||[];
+    for(var i=0;i<data.length;i++){var txt=(data[i].text||'')+' '+(data[i].value||'');if(re.test(txt))return data[i].value}return null}
+  var RE={tent:/^tent\b|^tente\b/i,rooftop:/dak|toit|roof/i,folding:/vouw|remorque|folding/i,hammock:/hangmat|hamac|hammock/i,camper:/^camper|camping-car/i,caravan:/^carava/i,none:/huur|belltent|location|rent/i};
+  var key=S.equip+'|'+guestLen(),fresh=key!==S.prefillKey;S.prefillKey=key;
+  f.forEach(function(field){var k=field.key,auto=/kampeermateriaal|afmeting|langer_dan|65m/i.test(k);
+    if(!auto)return;if(fresh)delete S.values[k];if(S.values[k])return;
+    if(/kampeermateriaal/i.test(k)&&RE[S.equip]){var v=pick(field,RE[S.equip]);if(v!=null)S.values[k]=v}
+    else if(/afmeting/i.test(k)&&NEEDS_LEN[S.equip]&&guestLen())S.values[k]=num(guestLen())+' m x ';
+    else if(/langer_dan|65m/i.test(k)&&S.equip){var w=NEEDS_LEN[S.equip]?pick(field,/akkoord|accord|agree/i):pick(field,/ander|autre|other/i);if(w!=null)S.values[k]=w}});
+  if(S.equip==='none'){var lp=f.filter(function(x){return x.key==='license_plate'})[0];if(lp&&!lp.required&&!S.values.license_plate)S.values.license_plate=''}}
+
+function loadMedia(acc,places){
+  places.forEach(function(p){
+    if(S.media[p.id])return;S.media[p.id]=[];
+    api('v21','GET','/accommodations/'+acc+'/places/'+p.id+'/media').then(function(m){
+      S.media[p.id]=arr(m).map(function(x){return{thumb:x.thumb,full:(x.data&&x.data.public_url)||x.thumb}}).filter(function(x){return x.thumb});
+      if(S.view==='checkout'&&S.media[p.id].length&&!S.busy)render()}).catch(function(){})})}
+
+function choose(acc,placeId){
+  S.error='';S.busy=true;S.acc=acc;S.placeId=null;render();
+  var id=acc.numeric_id;
+  S.places=(S.avail[id]||[]).slice().sort(function(a,b){return(parseInt(a.name,10)||0)-(parseInt(b.name,10)||0)});
+  Promise.all([
+    api('v21','GET','/price_calculation',calcParams(id)),
+    S.form?Promise.resolve(S.form):api('v21','GET','/fields/forms',{type:'booking',translations:true}).catch(function(){return null})
+  ]).then(function(r){
+    S.cart=r[0];
+    S.form=r[1]&&r[1].main_traveler?r[1]:{main_traveler:[]};prepAddress();S.prevCountry=S.values.country;
+    prefill();
+    S.busy=false;S.jumping=false;S.view='checkout';render();root.scrollIntoView({behavior:'smooth',block:'start'});
+    loadMedia(id,S.places);
+    if(placeId)setPlace(placeId)}).catch(function(e){S.acc=null;fail(e)})}
+
+function mutate(p){S.error='';S.busy=true;render();return p.then(function(c){if(c&&c.calculation_draft_id)S.cart=c;S.busy=false;render()}).catch(fail)}
+function prefOption(){return((S.cart&&S.cart.available_option_rows)||[]).filter(function(o){return String(o.product_id)===String(PREF_PRODUCT)})[0]}
+function setPlace(id){var d=S.cart.calculation_draft_id;S.placeId=id;
+  mutate((id?api('v21','PUT','/price_calculation/'+d+'/place/'+id):api('v21','DELETE','/price_calculation/'+d+'/place')).then(function(c){
+    if(c&&c.calculation_draft_id)S.cart=c;
+    var o=prefOption(),want=id?1:0;            // toeslag voorkeursplek aan/uit
+    if(!o||optionValue(o)===want)return c;
+    return api('v21','PUT','/price_calculation/'+d+'/add_option',undefined,{accommodation_id:S.acc.numeric_id,option_ids:[o.id],option_value:want})}))}
+function setOption(oid,val){mutate(api('v21','PUT','/price_calculation/'+S.cart.calculation_draft_id+'/add_option',undefined,{accommodation_id:S.acc.numeric_id,option_ids:[oid],option_value:Number(val)||0}))}
+function optionValue(o){var rows=(S.cart.option_rows||[]).concat(S.cart.rows||[]);for(var i=0;i<rows.length;i++){var r=rows[i];
+  if(((r.type==='option'||r.type==='product_option')&&String(r.type_id)===String(o.id))||(r.type==='product'&&o.product_id&&String(r.type_id)===String(o.product_id)))return Number(r.amount)||1}return 0}
+
+function submit(){
+  if(!S.agree){updateAgree();var ag=root.querySelector('#tdw-agree');if(ag)ag.focus();return}
+  if(S.places.length&&!NOPREF_OK[S.equip]&&!S.placeId){S.error=T.pickPlace;render();var pe=root.querySelector('.tdw-err');if(pe)pe.scrollIntoView({block:'center'});return}
+  var fields=S.form.main_traveler||[],mt={meta:{}},meta={},top={},missing=false;
+  fields.forEach(function(f){var v=(S.values[f.key]==null?'':String(S.values[f.key])).trim();
+    if(f.required&&!v)missing=true;if(!v)return;
+    if(f.type==='reservation'){if(f.category==='system')top[f.key]=v;else meta[f.key]=v}
+    else if(f.category==='system')mt[f.key]=v;else mt.meta[f.key]=v});
+  if(missing){S.error=T.req;render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'});return}
+  var body={main_traveler:mt,co_travelers:[],accommodation_id:S.acc.numeric_id,calculation_id:S.cart.calculation_id,calculation_draft_id:S.cart.calculation_draft_id,
+    place_id:S.placeId||null,status:'pending',source:'online',language:lang,license_plate:top.license_plate||null,note_guest:top.note_guest||null,meta:meta};
+  S.error='';S.busy=true;render();
+  api('v21','POST','/reservations',undefined,body).then(function(r){
+    if(!r||!r.id||!r.meta||!r.meta.hash)throw new Error(T.err);
+    window.location.href=HOSTED+'/'+S.slug+'/reservations/'+r.id+'/'+r.meta.hash}).catch(fail)}
+
+/* ---------- weergave ---------- */
+var COUNTRIES=['BE','NL','FR','DE','LU','GB','IE','CH','AT','DK','SE','NO','FI','ES','PT','IT','PL','CZ','SK','HU','SI','HR','RO','BG','GR','EE','LV','LT','IS','US','CA','AU','NZ'];
+function countryOptions(sel){var dn;try{dn=new Intl.DisplayNames([lang],{type:'region'})}catch(e){}
+  return'<option value="">'+esc(T.sel)+'</option>'+COUNTRIES.map(function(c){return'<option value="'+c+'"'+(sel===c?' selected':'')+'>'+esc(dn?dn.of(c):c)+'</option>'}).join('')}
+
+/* ---------- adres: land vooraf, landcode telefoon, postcode opzoeken ---------- */
+var DIAL={BE:'+32',NL:'+31',FR:'+33',DE:'+49',LU:'+352',GB:'+44',IE:'+353',CH:'+41',AT:'+43',DK:'+45',SE:'+46',NO:'+47',FI:'+358',ES:'+34',PT:'+351',IT:'+39',PL:'+48',CZ:'+420',SK:'+421',HU:'+36',SI:'+386',HR:'+385',RO:'+40',BG:'+359',GR:'+30',EE:'+372',LV:'+371',LT:'+370',IS:'+354',US:'+1',CA:'+1',AU:'+61',NZ:'+64'};
+var ZIPPO={BE:1,DE:1,LU:1,AT:1,CH:1,DK:1,ES:1,PT:1,IT:1,PL:1,CZ:1,SK:1,HU:1,SI:1,HR:1,FI:1,SE:1,NO:1,GB:1,US:1,CA:1,AU:1,NZ:1};
+var ADDR_ORDER=['first_name','last_name','country','zipcode','address_number','address','city','email','phone'];
+function sortFields(list){return list.slice().sort(function(a,b){var x=ADDR_ORDER.indexOf(a.key),y=ADDR_ORDER.indexOf(b.key);if(x<0&&y<0)return 0;if(x<0)return 1;if(y<0)return -1;return x-y})}
+function guessCountry(){var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+  for(var i=0;i<ls.length;i++){var m=/^[a-z]{2,3}-([A-Z]{2})$/i.exec(ls[i]||'');if(m&&DIAL[m[1].toUpperCase()])return m[1].toUpperCase()}
+  return{nl:'NL',fr:'BE',de:'DE',en:'GB'}[lang]||'BE'}
+function prepAddress(){if(!S.values.country)S.values.country=guessCountry();setDial(S.values.country,true)}
+function setDialSwap(from,to){var cur=String(S.values.phone==null?'':S.values.phone).trim();if(from&&DIAL[from]&&cur===DIAL[from])S.values.phone='';setDial(to)}
+function setDial(c,silent){var cur=String(S.values.phone==null?'':S.values.phone).trim(),pre=DIAL[c]||'';
+  var isPre=!cur||/^\+\d{1,4}$/.test(cur);if(!isPre||!pre)return;S.values.phone=pre+' ';
+  if(!silent){var el=root.querySelector('[data-f="phone"]');if(el)el.value=S.values.phone}}
+function setVal(k,v){if(!v)return;var cur=String(S.values[k]==null?'':S.values[k]).trim();if(cur&&!(S.autoAddr&&S.autoAddr[k]===cur))return;
+  S.values[k]=v;S.autoAddr=S.autoAddr||{};S.autoAddr[k]=v;var el=root.querySelector('[data-f="'+k+'"]');if(el)el.value=v}
+function lookupAddr(){clearTimeout(S.addrTimer);S.addrTimer=setTimeout(function(){
+  var c=S.values.country,z=String(S.values.zipcode||'').replace(/\s+/g,'').toUpperCase(),nr=String(S.values.address_number||'').trim().match(/^\d+/),key=c+'|'+z+'|'+(nr?nr[0]:'');
+  if(!c||z.length<4||key===S.addrKey)return;S.addrKey=key;
+  var j=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})};
+  if(c==='NL'){if(!/^\d{4}[A-Z]{2}$/.test(z))return;
+    var q='postcode:'+z+(nr?' and huisnummer:'+nr[0]:'');
+    j('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=straatnaam,woonplaatsnaam&fq=type:'+(nr?'adres':'postcode')+'&q='+encodeURIComponent(q)).then(function(d){var x=d&&d.response&&d.response.docs&&d.response.docs[0];if(x){setVal('address',x.straatnaam);setVal('city',x.woonplaatsnaam)}}).catch(function(){})}
+  else if(c==='FR'){if(!/^\d{5}$/.test(z))return;
+    j('https://geo.api.gouv.fr/communes?fields=nom&codePostal='+z).then(function(d){if(d&&d[0])setVal('city',d[0].nom)}).catch(function(){})}
+  else if(ZIPPO[c]){j('https://api.zippopotam.us/'+c.toLowerCase()+'/'+encodeURIComponent(c==='GB'?z.slice(0,-3)||z:z)).then(function(d){var p=d&&d.places&&d.places[0];if(p)setVal('city',p['place name'])}).catch(function(){})}
+},450)}
+function fieldHtml(f){
+  var k=esc(f.key),v=S.values[f.key]==null?'':S.values[f.key],lab=esc((tr(f,'description')||f.name||f.key).trim())+(f.required?' *':''),ft=f.field_type,inp;
+  var data=f.select_data||(f.meta&&f.meta.select_data)||[];
+  if(ft==='radio'||ft==='bool'){if(!data.length)data=[{value:'1',text:T.yes},{value:'0',text:T.no}];
+    inp='<div class="tdw-radio">'+data.map(function(o){return'<label><input type="radio" name="tdw-'+k+'" data-f="'+k+'" value="'+esc(o.value)+'"'+(String(v)===String(o.value)?' checked':'')+'> '+esc(tr(o,'description')||o.text)+'</label>'}).join('')+'</div>'}
+  else if(ft==='select')inp='<select data-f="'+k+'"><option value="">'+esc(T.sel)+'</option>'+data.map(function(o){return'<option value="'+esc(o.value)+'"'+(String(v)===String(o.value)?' selected':'')+'>'+esc(tr(o,'description')||o.text)+'</option>'}).join('')+'</select>';
+  else if(ft==='country')inp='<select data-f="'+k+'" autocomplete="country">'+countryOptions(v)+'</select>';
+  else if(ft==='textarea')inp='<textarea rows="3" data-f="'+k+'">'+esc(v)+'</textarea>';
+  else{var type=ft==='date'?'date':(f.key==='email'||ft==='email')?'email':(f.key==='phone'||ft==='phone')?'tel':'text';
+    var ac={first_name:'given-name',last_name:'family-name',email:'email',phone:'tel',zipcode:'postal-code',city:'address-level2',address:'address-line1'}[f.key]||'';
+    inp='<input type="'+type+'" data-f="'+k+'" value="'+esc(v)+'"'+(ac?' autocomplete="'+ac+'"':'')+'>'}
+  var wide=ft==='textarea'||ft==='radio'||ft==='bool'||String(lab).length>32;
+  return'<div class="'+(wide?'tdw-full':'')+'"><label>'+lab+'</label>'+inp+'</div>'}
+
+function optionHtml(o){
+  var name=esc(tr(o,'name')||o.name),val=optionValue(o),amt=Number(o.amount),price=!Number(o.type_amount)?'':o.type==='procent'?Number(o.type_amount)+'%':eur(o.type_amount)+(o.type_pro==='night'||o.type_pro==='day'?' '+T.pn:''),ctl;
+  if(String(o.required)==='1')ctl='<span class="tdw-muted">'+esc(T.incl)+'</span>';
+  else if(amt===-2&&o.data&&o.data.select_data)ctl='<select data-o="'+esc(o.id)+'"><option value="0">0</option>'+o.data.select_data.map(function(d){return'<option value="'+esc(d.value)+'"'+(String(val)===String(d.value)?' selected':'')+'>'+esc(d.text)+'</option>'}).join('')+'</select>';
+  else if(amt===-1)ctl='<input type="number" min="0" data-o="'+esc(o.id)+'" value="'+val+'">';
+  else{var n=amt>0?amt:1,s='';for(var i=0;i<=n;i++)s+='<option value="'+i+'"'+(val===i?' selected':'')+'>'+i+'</option>';ctl='<select data-o="'+esc(o.id)+'">'+s+'</select>'}
+  var ik=optInfoKey(o),it=ik&&T.info[ik],extra='';
+  if(it)extra='<div class="tdw-optinfo">'+esc(it.short)+((ik!=='tent'||OPT_INFO.tent.img)?' <button type="button" class="tdw-link" data-info="'+ik+'">'+esc(it.link)+'</button>':'')+'</div>';
+  return'<div class="tdw-opt"><div>'+name+'<div class="tdw-muted">'+esc(price)+'</div>'+extra+'</div>'+ctl+'</div>'}
+function optInfoKey(o){for(var k in OPT_INFO){var c=OPT_INFO[k];if(c.ids.indexOf(Number(o.id))>=0||c.re.test(String(o.name||'')))return k}return null}
+function infoHtml(){
+  var k=S.info,it=T.info[k],c=OPT_INFO[k]||{};if(!it)return'';
+  return'<div class="tdw-lb" id="tdw-modal"><div class="tdw-mcard" role="dialog" aria-modal="true"><button class="tdw-mx" data-info-close="1" aria-label="'+esc(T.close)+'">×</button>'+
+    '<h3>'+esc(it.title)+'</h3><p>'+esc(it.text)+'</p>'+
+    (c.list?'<ul>'+c.list.map(function(x){return'<li>'+esc(x.replace('(alle herkomsten)',T.allOrigins))+'</li>'}).join('')+'</ul>':'')+
+    (it.after?'<p>'+esc(it.after)+'</p>':'')+
+    (c.img?'<img src="'+esc(c.img)+'" alt="'+esc(it.title)+'">':'')+'</div></div>'}
+
+/* ---------- akkoord met algemene voorwaarden en huisregels (verplicht vóór 'Boek en betaal') ---------- */
+function termsHtml(){
+  var nw='<span class="tdw-sr"> '+esc(T.newWin)+'</span>';
+  var a1='<a href="'+esc(sitePath(TERMS_PATH))+'" target="_blank" rel="noopener">'+esc(T.terms)+nw+'</a>';
+  var a2='<a href="'+esc(sitePath(RULES_PATH))+'" target="_blank" rel="noopener">'+esc(T.rules)+nw+'</a>';
+  var txt=esc(T.agree).replace('{terms}',a1).replace('{rules}',a2);
+  return'<div class="tdw-terms"><input type="checkbox" id="tdw-agree" required aria-required="true"'+(S.agree?' checked':'')+'><label for="tdw-agree">'+txt+'</label></div>'}
+// knop aan/uit zetten zonder de hele widget opnieuw te tekenen (zo blijft de focus op het vakje)
+function updateAgree(){var b=root.querySelector('#tdw-book'),h=root.querySelector('#tdw-agree-hint');
+  if(b){b.disabled=!S.agree;b.setAttribute('aria-disabled',S.agree?'false':'true')}
+  if(h)h.textContent=S.agree?'':T.agreeHint}
+function maxGuests(a){return MAX_GUESTS[a.category]!=null?MAX_GUESTS[a.category]:4}
+function searchBar(){
+  var h='<div class="tdw-bar">';
+  // personen eerst: de kalenderprijzen hangen af van het gezelschap (Daniël, 29-11-2026)
+  S.ageTables.forEach(function(a){var s='',mx=maxGuests(a);for(var i=0;i<=mx;i++)s+='<option'+(S.guests[a.id]===i?' selected':'')+'>'+i+'</option>';
+    h+='<div class="tdw-f"><label>'+esc(ageLabel(a))+'</label><select data-g="'+a.id+'">'+s+'</select></div>'});
+  if(S.nativeDates||!S.picker)h+='<div class="tdw-f"><label for="tdw-arr">'+esc(T.arr)+'</label><input id="tdw-arr" type="date" min="'+today()+'" value="'+esc(S.arrival)+'"></div>'+
+    '<div class="tdw-f"><label for="tdw-dep">'+esc(T.dep)+'</label><input id="tdw-dep" type="date" min="'+esc(S.arrival||today(1))+'" value="'+esc(S.departure)+'"></div>';
+  else h+='<div class="tdw-f tdw-f-dates" id="tdw-dates-slot"></div>';
+  h+='<div class="tdw-f tdw-f-wide"><label for="tdw-equip">'+esc(T.equip)+'</label><select id="tdw-equip"><option value="">'+esc(T.sel)+'</option>'+
+    EQUIP_ORDER.map(function(k){return'<option value="'+k+'"'+(S.equip===k?' selected':'')+'>'+esc(eName(k))+'</option>'}).join('')+'</select></div>';
+  if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"><label for="tdw-len">'+esc(T.len)+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" value="'+esc(S.len)+'">'+
+    (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+'</div>';
+  return h+'</div>'+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
+// wat ontbreekt nog om vanzelf te zoeken? (geen Zoek-knop meer, Daniël 29-11-2026)
+function need(){if(S.busy||S.results||S.error)return'';if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
+  if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',eName(S.equip).toLowerCase());return''}
+
+function placeCard(p,on){
+  var info=placeInfo(p),tags=tagsOf(p),m=plekPics(p),chips='';
+  var ml=placeMaxLen(tags);
+  if(ml&&(S.equip==='camper'||S.equip==='caravan'))chips+='<span class="tdw-chip">'+esc(t('maxLen',num(ml)))+'</span>';
+  CHIP_TAGS.forEach(function(x){if(tags.indexOf(x)>=0&&T.tag[x])chips+='<span class="tdw-chip'+(WARN_TAGS[x]?' tdw-warn':'')+'">'+esc(T.tag[x])+'</span>'});
+  var suits=suitsText(tags),po=prefOption(),fee=po&&Number(po.type_amount)?'<br><strong>'+esc(T.prefPlus.replace('{p}',eur(po.type_amount)))+'</strong>':'';
+  return'<label class="tdw-place'+(on?' tdw-on':'')+'">'+
+    (m.length?'<button type="button" class="tdw-thumb" data-pk="'+esc(p.id)+'"><img src="'+esc(m[0].thumb)+'" alt="'+esc(info.title)+'" loading="lazy">'+(m.length>1?'<span>'+esc(t('photos',m.length))+'</span>':'')+'</button>':'')+
+    '<span class="tdw-ph"><input type="radio" name="tdw-place" value="'+esc(p.id)+'"'+(on?' checked':'')+'><span><strong>'+esc(info.title)+'</strong>'+(info.sub?'<br><span class="tdw-muted">'+esc(info.sub)+'</span>':'')+fee+'</span></span>'+
+    (chips?'<span class="tdw-chips">'+chips+'</span>':'')+
+    (suits?'<span class="tdw-suits">'+esc(T.suits)+' '+esc(suits)+'</span>':'')+
+    '<button type="button" class="tdw-viewpk" data-pk="'+esc(p.id)+'">'+esc((PK[lang]||PK.en).view)+'</button>'+
+    '</label>'}
+
+function lightboxHtml(){
+  var lb=S.lightbox,m=S.media[lb.id]||[];if(!m.length)return'';var i=(lb.i+m.length)%m.length;
+  return'<div class="tdw-lb" id="tdw-lb"><button class="tdw-x" data-lb="close" aria-label="'+esc(T.close)+'">×</button>'+
+    (m.length>1?'<button class="tdw-prev" data-lb="prev" aria-label="‹">‹</button><button class="tdw-next" data-lb="next" aria-label="›">›</button>':'')+
+    (m[i].schets?TDWVorm.groot(m[i].pk,lang,''):'<img src="'+esc(m[i].full)+'" alt="">'+(m[i].ai&&window.TDWAi?TDWAi.badge(lang,'tdw-ai-lb'):''))+(m.length>1?'<div class="tdw-lb-n">'+(i+1)+' / '+m.length+'</div>':'')+'</div>'}
+
+/* ---------- keuze: geen voorkeur of zelf kiezen op de kaart ---------- */
+function guestCat(c){var n=0;S.ageTables.forEach(function(a){if(a.category===c)n+=S.guests[a.id]||0});return n}
+function feeStr(){if(!S.prefAmt)return(S.pkSet&&S.pkSet.toeslag)||'';try{return new Intl.NumberFormat(lang,{style:'currency',currency:S.currency||'EUR',minimumFractionDigits:S.prefAmt%1?2:0}).format(S.prefAmt)}catch(e){return eur(S.prefAmt)}}
+// accommodaties met minstens één echt te boeken plek (niet 'binnenkort') volgens Plekkenbeheer
+function bookableAcc(id){return !(S.pkList&&S.pkList.length)||S.pkList.some(function(p){return String(p.acc)===String(id)&&p.boekbaar&&!p.binnenkort})}
+function hutOpen(){return !(S.pkList&&S.pkList.length)||S.pkList.some(function(p){return p.soort==='hut'&&p.boekbaar&&!p.binnenkort})}
+function cands(){return(S.results||[]).filter(function(a){return a._fit>0&&bookableAcc(a.numeric_id)})}
+function choiceHtml(){var L=CHT();
+  if(S.equip==='none'&&!hutOpen())return'<p class="tdw-note" style="margin-top:14px">'+esc(L.noHut)+'</p>';
+  var n=cands().reduce(function(s,a){return s+a._fit},0);
+  if(!n)return'<p class="tdw-none">'+esc(T.none)+'</p>';
+  var fee=feeStr(),self=S.mode==='self';
+  return'<p class="tdw-count">'+esc(n===1?T.fit1:t('fit',n))+'</p><div class="tdw-choice">'+
+    '<div class="tdw-ch'+(self?'':' tdw-on')+'"><button type="button" class="tdw-chh" data-mode="nopref" aria-pressed="'+!self+'"><strong>'+esc(T.nopref)+'</strong><span>'+esc(L.noprefTxt)+'</span></button>'+
+      '<button type="button" class="tdw-btn" id="tdw-nopref">'+esc(L.go)+'</button></div>'+
+    '<div class="tdw-ch'+(self?' tdw-on':'')+'"><button type="button" class="tdw-chh" data-mode="self" aria-pressed="'+self+'"><strong>'+esc(L.self)+'</strong><span>'+esc(fee?L.selfTxt.replace('{p}',fee):L.selfTxt0)+'</span></button></div></div>'}
+// geen voorkeur: de goedkoopste passende accommodatie, zonder plek (wij wijzen een plek toe)
+function chooseNopref(){var c=cands().slice().sort(function(x,y){return(Number(x.price_total)||1e9)-(Number(y.price_total)||1e9)});if(c[0]){S.mode='nopref';choose(c[0],null)}}
+function mapEl(){return document.getElementById('tdw-map')}
+// de kaart volgt de zoekbalk; in de stappen na de kaart is ze verborgen
+function syncMap(){var m=mapEl();if(m)m.hidden=S.view!=='search'||!!(S.jumping&&!S.error);if(window.tdwMap)window.tdwMap.set(window.tdwState())}
+window.tdwState=function(){return{arrival:S.arrival,departure:S.departure,equip:S.equip,len:S.len,adults:guestCat('adults'),children:guestCat('children'),fee:feeStr()}};
+window.tdwOnPick=function(){if(S.mode!=='self'&&S.view==='search'){S.mode='self';render()}};
+window.tdwOpenDates=function(){var sl=root.querySelector('#tdw-dates-slot')||root.querySelector('#tdw-arr');if(!sl)return;sl.scrollIntoView({block:'center'});
+  var f=S.picker&&S.picker.shadowRoot&&S.picker.shadowRoot.querySelector('.field');if(f)f.click();else if(sl.focus)sl.focus()};
+// plek gekozen op de kaart: meteen naar de volgende stap, met die plek
+window.tdwBookPlace=function(id,nr){if(S.view!=='search')return;S.mode='self';id=String(id);
+  if(need()&&!S.busy){render();root.scrollIntoView({behavior:'smooth',block:'start'});return}
+  var hit=(S.results||[]).filter(function(a){return(S.avail[a.numeric_id]||[]).some(function(p){return String(p.id)===id})})[0];
+  if(hit){choose(hit,id);return}
+  if(S.busy||!S.results){S.wantPlace=id;S.wantNum=String(nr||'');S.jumping=true;render();if(!S.busy)autoSearch();return}
+  S.error=T.placeNA.replace('{n}',nr||'');render();root.scrollIntoView({behavior:'smooth',block:'start'})};
+function render(){
+  var h='<h2>'+esc(T.title)+'</h2>';
+  if(S.error&&S.view!=='search')h+='<div class="tdw-err">'+esc(S.error)+'</div>';
+  if(S.jumping&&S.view==='search'&&!S.error){h+='<p class="tdw-muted" style="margin-top:14px">'+esc(T.load)+'</p>'}
+  else if(S.view==='search'){
+    if(S.wantPlace&&S.wantNum)h+='<p class="tdw-note">'+esc(T.wantNote.replace('{n}',S.wantNum))+'</p>';
+    h+=searchBar();
+    if(T.info.power)h+='<p class="tdw-power"><span aria-hidden="true">⚡</span> '+esc(T.info.power.line)+' <button type="button" class="tdw-link" data-info="power">'+esc(T.info.power.link)+'</button></p>';
+    if(S.error)h+='<div class="tdw-err" style="margin-top:14px">'+esc(S.error)+'</div>';
+    if(S.busy)h+='<p class="tdw-muted" style="margin-top:14px">'+esc(T.load)+'</p>';
+    if(S.results)h+=choiceHtml();
+  }else{
+    var c=S.cart,a=S.acc,nn=nightsBetween(S.arrival,S.departure),noprefOk=!!NOPREF_OK[S.equip];
+    h+='<p><button class="tdw-link" id="tdw-back">'+esc(CHT().back)+'</button></p><div class="tdw-grid"><div>';
+    if(SHOW_PLACES&&S.places.length){
+      h+='<h3>'+esc(T.place)+'</h3>';
+      if(!noprefOk)h+='<p class="tdw-note">'+esc(T.mustPick.replace('{e}',eName(S.equip).toLowerCase()))+'</p>';
+      var po=prefOption(),fee=po&&Number(po.type_amount)?eur(po.type_amount):'';
+      if(fee)h+='<p class="tdw-note">'+T.prefFee.replace('{p}',esc(fee))+'</p>';   // vaste tekst met <strong>, bedrag ge-escaped
+      h+='<div class="tdw-places">';
+      if(noprefOk)h+='<label class="tdw-place'+(S.placeId?'':' tdw-on')+'"><span class="tdw-ph"><input type="radio" name="tdw-place" value=""'+(S.placeId?'':' checked')+'><span><strong>'+esc(T.nopref)+'</strong><br><span class="tdw-muted">'+esc(T.noprefsub)+'</span>'+(fee?'<br><strong>'+esc(T.noFee)+'</strong>':'')+'</span></span></label>';
+      h+=S.places.map(function(p){return placeCard(p,String(S.placeId)===String(p.id))}).join('')+'</div>'}
+    var opts=(c.available_option_rows||[]).filter(function(o){return String(o.product_id)!==String(PREF_PRODUCT)}); // toeslag voorkeursplek gaat automatisch
+    if(opts.length)h+='<h3>'+esc(T.opts)+'</h3>'+opts.map(optionHtml).join('');
+    h+='<h3>'+esc(T.details)+'</h3><div class="tdw-form">'+sortFields(S.form.main_traveler||[]).map(fieldHtml).join('')+'</div>';
+    var pl=S.placeId&&S.places.filter(function(p){return String(p.id)===String(S.placeId)})[0];
+    h+='</div><aside class="tdw-sum"><strong>'+esc(T.sum)+'</strong><div class="tdw-muted" style="margin:4px 0 10px">'+esc(a.name)+(pl?' · '+esc(placeInfo(pl).title):'')+'<br>'+esc(S.arrival)+' → '+esc(S.departure)+' · '+esc(nn===1?T.night:t('nights',nn))+'<br>'+esc(eName(S.equip))+(NEEDS_LEN[S.equip]&&guestLen()?' · '+esc(num(guestLen()))+' m':'')+'</div>';
+    var seen={};(c.rows||[]).concat(c.option_rows||[]).forEach(function(r){if(!Number(r.total))return;var sk=r.type+':'+r.type_id;if(seen[sk])return;seen[sk]=1;h+='<div class="tdw-row"><span>'+esc(r.description||r.name)+(Number(r.amount)>1?' × '+esc(r.amount):'')+'</span><span>'+esc(eur(r.total))+'</span></div>'});
+    h+='<div class="tdw-row tdw-total"><span>'+esc(T.total)+'</span><span>'+esc(eur(c.total))+'</span></div>'+
+      termsHtml()+
+      '<button type="button" class="tdw-btn" id="tdw-book" style="width:100%;margin-top:12px"'+(S.agree?' aria-disabled="false"':' disabled aria-disabled="true"')+' aria-describedby="tdw-agree-hint">'+esc(T.book)+'</button>'+
+      '<p class="tdw-muted" id="tdw-agree-hint" aria-live="polite" style="margin:6px 0 0">'+(S.agree?'':esc(T.agreeHint))+'</p>'+
+      '<p class="tdw-muted" style="margin:8px 0 0">'+esc(T.bookNote)+'</p></aside></div>';
+}
+  if(S.plek&&S.view==='checkout')h+=plekHtml();
+  if(S.lightbox)h+=lightboxHtml();
+  if(S.info)h+=infoHtml();
+  root.innerHTML=h;root.classList.toggle('tdw-busy',!!S.busy);
+  var slot=root.querySelector('#tdw-dates-slot');if(slot&&S.picker)slot.appendChild(S.picker);
+  syncMap()}
+
+/* ---------- gebeurtenissen ---------- */
+root.addEventListener('change',function(e){var el=e.target;
+  if(el.id==='tdw-arr'){S.arrival=el.value;if(S.departure&&S.departure<=S.arrival)S.departure='';var d=root.querySelector('#tdw-dep');if(d){d.min=S.arrival;if(!S.departure)d.value=''}}
+  else if(el.id==='tdw-dep'){S.departure=el.value;autoSearch()}
+  else if(el.id==='tdw-equip'){S.equip=el.value;S.results=null;S.error='';if(!NEEDS_LEN[S.equip])S.len='';render();pushAvail();autoSearch()}
+  else if(el.id==='tdw-len')S.len=el.value;
+  else if(el.dataset.g){S.guests[el.dataset.g]=Number(el.value);clearTimeout(S.calTimer);S.calTimer=setTimeout(loadCalendar,500);if(S.results||S.arrival)autoSearch()}
+  else if(el.id==='tdw-agree'){S.agree=!!el.checked;updateAgree()}
+  else if(el.name==='tdw-place')setPlace(el.value||null);
+  else if(el.dataset.o)setOption(el.dataset.o,el.value);
+  else if(el.dataset.f){var fk=el.dataset.f;S.values[fk]=el.value;
+    if(fk==='country'){S.addrKey='';var pv=S.prevCountry;setDialSwap(pv,el.value);S.prevCountry=el.value;lookupAddr()}
+    else if(fk==='zipcode'||fk==='address_number')lookupAddr()}});
+root.addEventListener('input',function(e){var el=e.target;
+  if(el.id==='tdw-len'){S.len=el.value;clearTimeout(S.lenTimer);S.lenTimer=setTimeout(function(){if(guestLen()){S.results=null;S.error='';autoSearch()}},600)}
+  else if(el.dataset&&el.dataset.f&&el.type!=='radio'){S.values[el.dataset.f]=el.value;if(el.dataset.f==='zipcode'||el.dataset.f==='address_number')lookupAddr()}});
+root.addEventListener('click',function(e){var el=e.target;
+  var md=el.closest&&el.closest('[data-mode]');if(md){S.mode=md.dataset.mode;render();if(S.mode==='self'){var m=mapEl();if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  if(el.closest&&el.closest('#tdw-nopref')){chooseNopref();return}
+  var pk=el.closest&&el.closest('[data-pk]');if(pk){e.preventDefault();S.plek=pk.dataset.pk;render();var mc=root.querySelector('#tdw-pkmodal .tdw-mx');if(mc)mc.focus();return}
+  if(el.closest&&el.closest('[data-pkvorm]')){e.preventDefault();S.lightbox={id:'plek'+S.plek,i:(S.media['plek'+S.plek]||[]).length-1};render();return}
+  var pf=el.closest&&el.closest('[data-pkfoto]');if(pf){e.preventDefault();var g=pf.closest('.tdw-slits');
+    // desktop: smalle strook eerst openklappen; de open foto opent de lightbox
+    if(g&&window.innerWidth>760&&!pf.parentNode.classList.contains('tdw-on')){g.querySelectorAll('.tdw-gi').forEach(function(x){x.classList.toggle('tdw-on',x===pf.parentNode)});return}
+    S.lightbox={id:'plek'+S.plek,i:Number(pf.dataset.pkfoto)||0};render();return}
+  if((el.dataset&&el.dataset.pkClose)||el.id==='tdw-pkmodal'){e.preventDefault();S.plek=null;render();return}
+  if(el.dataset&&el.dataset.pkPick){e.preventDefault();var id=el.dataset.pkPick;S.plek=null;setPlace(id);return}
+  var ph=el.closest&&el.closest('[data-photo]');if(ph){e.preventDefault();S.lightbox={id:ph.dataset.photo,i:Number(ph.dataset.i)||0};render();return}
+  if(el.dataset&&el.dataset.info){e.preventDefault();S.info=el.dataset.info;render();return}
+  if((el.dataset&&el.dataset.infoClose)||el.id==='tdw-modal'){e.preventDefault();S.info=null;render();return}
+  if(el.dataset&&el.dataset.more){S.expanded[el.dataset.more]=!S.expanded[el.dataset.more];render();return}
+  if(el.dataset&&el.dataset.lb){e.preventDefault();var lb=el.dataset.lb;if(lb==='close')S.lightbox=null;else S.lightbox.i+=lb==='next'?1:-1;render();return}
+  if(el.id==='tdw-lb'){S.lightbox=null;render();return}
+  if(el.dataset&&el.dataset.acc!==undefined)choose(S.results[Number(el.dataset.acc)]);
+  else if(el.id==='tdw-back'){S.plek=null;S.view='search';S.agree=false;S.cart=null;S.acc=null;S.placeId=null;S.lightbox=null;S.info=null;S.error='';render()}
+  else if(el.id==='tdw-book')submit()});
+document.addEventListener('keydown',function(e){if(S.info&&e.key==='Escape'){S.info=null;render();return}if(S.plek&&!S.lightbox&&e.key==='Escape'){S.plek=null;render();return}if(!S.lightbox)return;
+  if(e.key==='Escape')S.lightbox=null;else if(e.key==='ArrowRight')S.lightbox.i++;else if(e.key==='ArrowLeft')S.lightbox.i--;else return;render()});
+
+boot();
+})();
+</script>
+<div id="tdw-map" data-src="https://trodoway.github.io/trodoway-plattegrond/"></div>
+<style>
+#tdw-map{--g:#22693b;--g2:#1a522e;--gs:#eaf4ec;--fg:#1f2a22;--mu:#66736a;--bd:#d5ded7;--vrij:#3ddc84;--bezet:#7d837f;--later:#d08a00;--sel:#f0b429;max-width:1180px;margin:0 auto;padding:12px 16px 24px;font-family:inherit;color:var(--fg);position:relative}
+#tdw-map *{box-sizing:border-box}
+#tdw-map h2{font-size:1.45rem;margin:0 0 4px}
+#tdw-map .tm-intro{margin:0 0 12px;color:var(--mu);font-size:.95rem}
+/* zoekbalk: zelfde opmaak als .tdw-bar op /boeken (view 4071) */
+#tdw-map .tm-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#f3f7f3;border-radius:12px;padding:16px;position:relative;z-index:20}
+#tdw-map .tm-bar label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+#tdw-map .tm-bar input,#tdw-map .tm-bar select{width:100%;padding:9px 10px;border:1px solid #b9c7bc;border-radius:8px;font:inherit;background:#fff;color:inherit}
+#tdw-map .tm-f{flex:1 1 140px;min-width:120px}
+#tdw-map .tm-f-wide{flex:2 1 220px}
+#tdw-map .tm-f-dates{flex:3 1 300px;min-width:260px}
+#tdw-map .tm-f-dates.tm-native{display:flex;gap:12px;flex-wrap:wrap}
+#tdw-map .tm-f-dates.tm-native>div{flex:1 1 120px}
+#tdw-map #tm-guests{display:contents}
+#tdw-map cc-date-range-input{display:block;--in-primary:#22693b;--in-fg:#1f2a22;--in-border:#b9c7bc;--in-radius:8px;--in-font:inherit;--picker-primary:#22693b;--picker-primary-hover:#1a522e;--picker-primary-soft:#eaf4ec;--picker-range-bg:#eef3ef;--picker-fg:#1f2a22;--picker-font:inherit}
+#tdw-map .tm-fhint{font-size:.75rem;color:#66736a;margin-top:3px}
+#tdw-map .tm-len[hidden],#tdw-map .tm-fhint[hidden]{display:none}
+#tdw-map .tm-hint{font-size:.85rem;color:var(--mu);margin:8px 2px 0;min-height:1.2em}
+#tdw-map .tm-hint.tm-warn{color:#8a4b00}
+#tdw-map .tm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 8px}
+#tdw-map .tm-chips{display:flex;flex-wrap:wrap;gap:6px}
+#tdw-map .tm-chip{border:1px solid #b9c7bc;background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.85rem;color:var(--fg);cursor:pointer}
+#tdw-map .tm-chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+#tdw-map .tm-fwrap{display:contents}
+#tdw-map .tm-fbtn{display:none}
+#tdw-map .tm-seg{display:inline-flex;border:1px solid #b9c7bc;border-radius:999px;overflow:hidden}
+#tdw-map .tm-seg button{border:0;background:#fff;padding:6px 14px;min-height:36px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--fg)}
+#tdw-map .tm-seg button[aria-pressed="true"]{background:var(--fg);color:#fff}
+#tdw-map button:focus-visible,#tdw-map a:focus-visible,#tdw-map input:focus-visible,#tdw-map select:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#tdw-map .tm-main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:900px){#tdw-map .tm-main{grid-template-columns:minmax(0,1fr) 380px}}
+/* kaart */
+#tdw-map .tm-stage{position:relative}
+#tdw-map .tm-wrap{position:relative;width:min(100%,calc(82vh * .703));aspect-ratio:314.25/447;margin:0 auto;overflow:hidden;border-radius:12px;background:#2f6b45;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#tdw-map .tm-wrap.tm-zoomed{touch-action:none}
+#tdw-map .tm-wrap.tm-drag{cursor:grabbing}
+#tdw-map .tm-layer{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#tdw-map .tm-layer img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+#tdw-map .tm-dot{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;margin:0;border:1px solid rgba(255,255,255,.55);background:transparent;cursor:pointer;box-shadow:none;transition:opacity .2s,box-shadow .2s}
+#tdw-map .tm-dot::before{content:"";position:absolute;inset:-35%;border-radius:50%}
+#tdw-map .tm-dot.st-vrij{border:2px solid #fff;box-shadow:0 0 0 3px var(--vrij),0 0 8px 3px rgba(61,220,132,.7)}
+#tdw-map .tm-dot.st-bezet{border:2px solid #fff;background:rgba(110,116,112,.82);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+#tdw-map .tm-dot.st-nofit{border:2px dashed rgba(255,255,255,.7);background:rgba(40,50,44,.55);box-shadow:none}
+#tdw-map .tm-dot.st-later{border:3px dashed var(--later);background:rgba(208,138,0,.25);box-shadow:none}
+#tdw-map .tm-dot.st-binnenkort{border:2px dotted rgba(255,255,255,.95);background:rgba(235,240,237,.45);box-shadow:none;cursor:help}
+#tdw-map .tm-dot.tm-uit{opacity:.3}
+#tdw-map .tm-dot.tm-sel{outline:3px solid var(--sel);outline-offset:2px;z-index:2}
+#tdw-map .tm-jaar{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(40,50,44,.45);cursor:help}
+#tdw-map .tm-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#tdw-map .tm-zoom button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.95);color:var(--fg);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#tdw-map .tm-pinch{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(20,30,24,.75);color:#fff;font-size:.8rem;border-radius:999px;padding:4px 12px;pointer-events:none;white-space:nowrap}
+/* legenda: elk rondje is een uitsnede van de echte kaart met dezelfde stip-stijl erover */
+#tdw-map .tm-legend{margin:12px auto 0;max-width:720px;border:1px solid var(--bd);border-radius:12px;background:#fff}
+#tdw-map .tm-legend summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+#tdw-map .tm-legend summary::-webkit-details-marker{display:none}
+#tdw-map .tm-legend summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+#tdw-map .tm-legend[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+#tdw-map .tm-legend ul{list-style:none;margin:0;padding:0 14px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:600px){#tdw-map .tm-legend ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tdw-map .tm-legend li{display:flex;gap:10px;align-items:center;font-size:.86rem;line-height:1.35}
+#tdw-map .tm-legend li b{display:block;font-size:.88rem}
+#tdw-map .tm-legend li span{color:var(--mu)}
+#tdw-map .tm-sw{position:relative;flex:none;width:30px;height:30px;margin:5px;border-radius:50%;background-color:transparent;background-repeat:no-repeat;overflow:visible}
+#tdw-map .tm-sw .tm-dot,#tdw-map .tm-sw .tm-jaar{left:50%;top:50%;width:30px;cursor:default;pointer-events:none}
+#tdw-map .tm-sw .tm-dot::before{display:none}
+/* lijst */
+#tdw-map .tm-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#tdw-map .tm-list button,#tdw-map .tm-list .tm-li-off{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--bd);border-radius:10px;background:#fff;padding:6px 10px 6px 6px;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+#tdw-map .tm-list .tm-li-off{cursor:default;color:var(--mu);background:#f6f7f6}
+#tdw-map .tm-list img,#tdw-map .tm-list .tm-noimg{width:56px;height:42px;object-fit:cover;border-radius:6px;background:#e3e9e4;display:block}
+#tdw-map .tm-list b{display:block}
+#tdw-map .tm-list small{color:var(--mu)}
+/* status-label */
+#tdw-map .tm-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;white-space:nowrap;background:#eef1ef;color:#3e4a42}
+#tdw-map .tm-pill.st-vrij{background:#e1f5e8;color:#0d6b32}
+#tdw-map .tm-pill.st-bezet{background:#e9ebea;color:#4d5550}
+#tdw-map .tm-pill.st-nofit{background:#f4ece4;color:#7a4a10}
+#tdw-map .tm-pill.st-later{background:#fff1d6;color:#7a5200}
+#tdw-map .tm-pill.st-binnenkort{background:#e9eef8;color:#2f4677}
+#tdw-map .tm-soon{background:#f3f6fb;border-left:4px solid #8fa3cf;border-radius:8px;padding:10px 12px;font-size:.92rem;margin:10px 0 4px}
+/* detailpaneel / bottom sheet */
+#tdw-map .tm-panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;position:sticky;top:90px}
+#tdw-map .tm-empty{color:var(--mu);font-size:.95rem;text-align:center;padding:30px 10px}
+#tdw-map .tm-handle{display:none}
+#tdw-map .tm-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:999px;border:0;background:#eef3ef;font-size:1.3rem;cursor:pointer;color:var(--fg)}
+#tdw-map .tm-head{display:flex;gap:12px;align-items:center;margin:0 44px 10px 0}
+#tdw-map .tm-head h3{margin:0;font-size:1.2rem}
+#tdw-map .tm-head p{margin:2px 0 0;color:var(--mu);font-size:.88rem}
+#tdw-map .tm-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 10px;padding:0 16px;scrollbar-width:thin}
+#tdw-map .tm-gi>button[data-lb]{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit}
+#tdw-map .tm-gal .tm-gi{flex:0 0 86%;scroll-snap-align:center;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e3e9e4;cursor:zoom-in}
+#tdw-map .tm-gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){
+ #tdw-map .tm-gal.tm-slits{overflow:hidden;scroll-snap-type:none;gap:4px;height:230px;margin:0 0 10px;padding:0}
+ #tdw-map .tm-slits .tm-gi:not(.tm-on) .tdw-ai{display:none}
+ #tdw-map .tm-slits .tm-gi{flex:1 1 0;min-width:0;aspect-ratio:auto;height:100%;border-radius:8px;cursor:pointer;transition:flex-grow .45s ease,filter .3s;filter:saturate(.75) brightness(.9)}
+ #tdw-map .tm-slits .tm-gi:hover{filter:none}
+ #tdw-map .tm-slits .tm-gi.tm-on{flex-grow:12;cursor:zoom-in;filter:none}
+ #tdw-map .tm-slits:not(.tm-many) .tm-gi.tm-on{flex-grow:8}
+}
+@media(prefers-reduced-motion:reduce){#tdw-map .tm-slits .tm-gi{transition:none}}
+#tdw-map .tm-nofoto{background:#f3f7f3;border-radius:10px;padding:18px;text-align:center;color:var(--mu);font-size:.9rem;margin-bottom:10px}
+#tdw-map .tm-tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+#tdw-map .tm-tag{background:#eef3ef;border-radius:999px;padding:2px 9px;font-size:.78rem;color:#33503c}
+#tdw-map .tm-tag.tm-w{background:#fdf0e1;color:#7a4a10}
+#tdw-map .tm-tag.tm-fire{background:#fdeee6;color:#8a3b12}
+#tdw-map .tm-firetags{margin-bottom:2px}
+#tdw-map .tm-suits{font-size:.82rem;color:var(--mu);margin:0 0 8px}
+#tdw-map .tm-schets{margin:10px 0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:#f4f7f2}#tdw-map .tm-schets svg{display:block;width:100%;height:auto}
+#tdw-map .tm-oms{font-size:.93rem;line-height:1.45;margin:8px 0;white-space:pre-line}
+#tdw-map .tm-reason{font-size:.88rem;margin:8px 0;color:#7a4a10}
+#tdw-map .tm-fee{font-size:.85rem;color:var(--mu);margin:10px 0 6px}
+#tdw-map .tm-book{display:block;width:100%;text-align:center;background:var(--g);color:#fff;border:0;border-radius:10px;padding:13px 16px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+#tdw-map .tm-book:hover{background:var(--g2)}
+#tdw-map .tm-book[aria-disabled="true"]{background:#c4ccc6;color:#4f5952;cursor:not-allowed;pointer-events:none}
+#tdw-map .tm-book2{background:#fff;color:var(--g);border:2px solid var(--g)}
+#tdw-map .tm-back{position:fixed;inset:0;background:rgba(10,20,12,.35);z-index:9990;opacity:0;pointer-events:none;transition:opacity .2s}
+@media(max-width:899px){
+ #tdw-map .tm-panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9991;max-height:78vh;overflow:auto;border-radius:18px 18px 0 0;border:0;box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s ease;padding-top:22px;overscroll-behavior:contain}
+ #tdw-map.tm-open .tm-panel{transform:none}
+ #tdw-map.tm-open .tm-back{opacity:1;pointer-events:auto}
+ #tdw-map .tm-handle{display:block;position:absolute;top:0;left:0;right:0;height:22px;cursor:grab;touch-action:none}
+ #tdw-map .tm-handle::after{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#c9d1cb}
+ #tdw-map .tm-empty{display:none}
+ #tdw-map .tm-tools{flex-wrap:nowrap}
+ #tdw-map .tm-fwrap{display:block;position:relative;flex:1;min-width:0}
+ #tdw-map .tm-fbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid #b9c7bc;background:#fff;border-radius:999px;padding:6px 14px;min-height:36px;font:inherit;font-size:.85rem;color:var(--fg);cursor:pointer}
+ #tdw-map .tm-fbtn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+ #tdw-map .tm-fopen .tm-fbtn::after{transform:translateY(2px) rotate(-135deg)}
+ #tdw-map .tm-chips{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:60;flex-direction:column;flex-wrap:nowrap;gap:2px;min-width:240px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #d6ded8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px}
+ #tdw-map .tm-fopen .tm-chips{display:flex}
+ #tdw-map .tm-chip{border:0;border-radius:8px;text-align:left;padding:10px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ #tdw-map .tm-chip[aria-pressed="true"]::after{content:"✓";font-weight:700}
+ #tdw-map .tm-seg{flex:none} #tdw-map .tm-gal .tm-gi{flex-basis:84%}
+}
+@media(prefers-reduced-motion:reduce){#tdw-map .tm-panel,#tdw-map .tm-dot,#tdw-map .tm-back{transition:none}}
+#tdw-map .tm-lb{position:fixed;inset:0;background:rgba(10,20,12,.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}
+#tdw-map .tm-lb img{max-width:100%;max-height:86vh;border-radius:8px}
+#tdw-map .tm-lb button{position:absolute;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:1.4rem;cursor:pointer}
+#tdw-map .tm-lb .tm-lx{top:14px;right:14px}#tdw-map .tm-lb .tm-lp{left:12px;top:50%}#tdw-map .tm-lb .tm-ln{right:12px;top:50%}
+#tdw-map .tm-lb span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem}
+#tdw-map .tm-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;padding:0}
+#tdw-map .tm-err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+/* in de gecombineerde widget: zelfde breedte als het boekingsdeel, zonder eigen zoekbalk */
+#tdw-map{max-width:1040px;padding-top:0}
+#tdw-map[hidden]{display:none}
+</style>
+<script>
+(function(){
+'use strict';
+if(window.__tdwMap)return;window.__tdwMap=true;
+var root=document.getElementById('tdw-map');if(!root)return;
+
+/* ---------- instellingen ---------- */
+var DATA_URL=(root.getAttribute('data-src')||'').replace(/\/?$/,'/');   // waar plekken.json + kaart + fotos/ staan
+var MOCK=root.getAttribute('data-mock')||'';                            // ALLEEN voor de lokale test: nep-beschikbaarheid
+var KEY='pub_bGl2ZS1hZG1fZmEwNWMyMjhmYmFlNDI4Zjg4ZjdjNWI1Yzc3OTMzZTctdXNyX29TV2JzM1dGN2lNYnpDOGRyYVhQeGlBRUNiZjEtb3I5YkZDWjhoU0pFaHFjTDVRZ2o4Wk5lRjY4b2VEUUEtYXBpX2M0ZjQzMjM3MTU1MTRjZGFhMjI3ZTI5NTdjZDY3ZDY1'; // openbare sleutel, alleen geldig op trodoway.be
+var API='https://api.camping.care';
+var LANGS=['nl','fr','en'];
+var lang=(document.documentElement.lang||'nl').slice(0,2).toLowerCase();if(LANGS.indexOf(lang)<0)lang='en';
+var MAX_SCALE=5;
+
+/* ---------- plek-tags (zelfde lijst als de boekingswidget) ---------- */
+var EQUIP={tent:2943,rooftop:2944,folding:2945,hammock:2946,camper:2947,caravan:2948};
+var EQUIP_ORDER=['tent','camper','caravan','rooftop','folding','hammock'];
+var LEN_TAGS={2949:5,2950:6,2951:6.5},MAX_LEN=6.5,NO_CAR=2957;
+var VEHICLE={rooftop:1,folding:1,camper:1,caravan:1},NEEDS_LEN={camper:1,caravan:1};
+// Stroom (tag 2) niet als kenmerk-chip/filter: alle plekken hebben stroom (Daniël, 29-11-2026)
+var CHIP_TAGS=[2952,2953,2954,2955,2958,2959,2960,2956,2957],WARN_TAGS={2956:1,2957:1};
+/* personen en kalender: zelfde instellingen als /boeken */
+var MAX_GUESTS={adults:6,children:4};
+var CAL_MONTHS=12,CAL_DAYS=[1,2,3,4,5,6,7];
+var GUEST_PARAM={adults:'volwassenen',children:'kinderen'};   // namen in de link (ook naar /boeken)
+// leeftijdsgroepen tot camping.care antwoordt (en voor de lokale test); op trodoway.be komen ze uit camping.care
+var AGE_DEFAULT=[{id:'adults',category:'adults',name:'Adults',age_from:13,age_to:0,priority:1},{id:'children',category:'children',name:'Children',age_from:0,age_to:12,priority:2}];
+// vuurplaats/vuurschaal = tekst-tags uit Plekkenbeheer; 'alleenAlsEr': filter pas tonen als minstens één boekbare plek het kenmerk heeft
+var FILTERS=[{k:'beek',t:2952},{k:'gras',t:2958},{k:'grind',t:2959},{k:'bos',t:2960},{k:'vuurplaats',t:'vuurplaats',alleenAlsEr:1},{k:'vuurschaal',t:'vuurschaal',alleenAlsEr:1},{k:'car',not:NO_CAR},{k:'nocar',t:NO_CAR}];
+var FIRE_TAGS=['vuurplaats','vuurschaal'];
+
+var T={
+nl:{title:'Plattegrond',intro:'Tik op een plek op de kaart voor foto’s en kenmerken.',arr:'Aankomst',dep:'Vertrek',equip:'Kampeermiddel',sel:'Kies…',len:'Lengte (m)',lenHint:'caravan incl. dissel',search:'Zoek',adults:'Volwassenen',children:'Kinderen',
+ pickDates:'Kies je data om te zien wat vrij is.',loading:'Beschikbaarheid laden…',nFree:'{n} plekken vrij',nFit:'{n} plekken vrij die passen',oneFit:'1 plek vrij die past',noneFit:'Geen passende plek vrij op deze data.',
+ order:'De vertrekdatum moet na de aankomstdatum liggen.',past:'Kies een aankomstdatum vanaf vandaag.',onlySite:'De beschikbaarheid is alleen te zien op www.trodoway.be.',availErr:'De beschikbaarheid kon niet geladen worden. Probeer het later opnieuw.',enterLen:'Vul de lengte van je {e} in om te zien welke plekken passen.',tooLong:'Op onze camping passen campers en caravans tot {n}m.',
+ map:'Kaart',list:'Lijst',zin:'Inzoomen',zout:'Uitzoomen',zreset:'Hele kaart',pinch:'Knijp of tik op + om in te zoomen',
+ f:{beek:'Aan de beek',gras:'Gras',grind:'Grind',bos:'Bosgrond',vuurplaats:'Vaste vuurplaats',vuurschaal:'Vuurschaal te leen',car:'Bereikbaar met auto',nocar:'Niet bereikbaar met auto'},
+ st:{neutraal:'',vrij:'vrij',bezet:'bezet',nofit:'past niet',later:'te boeken vanaf {d}',jaar:'jaarplaats, niet te boeken',onbekend:'beschikbaarheid onbekend',binnenkort:'binnenkort'},
+ lgTitle:'Wat betekenen de kleuren?',
+ lg:{neutraal:['Nog geen data gekozen','Zo zien alle plekken eruit tot je je aankomst en vertrek kiest.'],vrij:['Vrij','Vrij op je data en past bij je kampeermiddel. Tik erop om te boeken.'],bezet:['Bezet','Al geboekt op je data. Je kunt de plek wel bekijken.'],
+  nofit:['Past niet','Past niet bij je kampeermiddel (soort, lengte of bereikbaar met de auto).'],later:['Later te boeken','Nieuwe plek, te boeken vanaf {d}.'],jaar:['Jaarplaats','Wordt per jaar verhuurd, niet te boeken.'],
+  binnenkortPlek:['Nieuwe plek (stippellijn): binnenkort','Deze plek wordt nog klaargemaakt. Nog niet te boeken.'],binnenkort:['Tente Légendaire (tent-icoon): binnenkort','Onze ingerichte huurtenten komen eraan. Nog niet te boeken.'],hut:['Tente Légendaire (tent-icoon)','Ingerichte tent om te huren. Kies bij kampeermiddel “Geen, ik huur een tent”.']},
+ noHut:'De Tentes Légendaires (ingerichte huurtenten) zijn nog niet te boeken, ze komen binnenkort. Heb je zelf kampeermateriaal? Kies het dan hierboven.',eSoon:' (binnenkort)',
+ soort:{kampeerplek:'Kampeerplek',tentplek:'Tentplek',hut:'Tente Légendaire',jaarplaats:'Jaarplaats'},
+ pitch:'Plek',empty:'Tik op een plek op de kaart om foto’s, kenmerken en de boekknop te zien.',close:'Sluiten',photos:'Foto’s volgen binnenkort.',photo:'Foto {n} van {m}',prev:'Vorige',next:'Volgende',
+ suits:'Geschikt voor:',maxLen:'campers en caravans tot {n} m',fee:'+ {p} per verblijf',equipFirst:'Kies eerst je kampeermiddel',book:'Boek deze plek',pickFirst:'Kies eerst je data',lenFirst:'Vul eerst de lengte van je {e} in',other:'Kies andere data',
+ why:{equip:'Deze plek is niet geschikt voor een {e}.',car:'Deze plek is niet bereikbaar met de auto.',len:'Hier passen campers en caravans tot {n} m.',hut:'Dit is een ingerichte tent om te huren. Kies bij kampeermiddel “Geen, ik huur een tent”.',rent:'Je huurt een tent: kies dan een van de Tentes Légendaires (tent-icoon).',rentSoon:'Je wilt een tent huren, maar de Tentes Légendaires zijn nog niet te boeken. Ze komen binnenkort.',soon:'Deze Tente Légendaire komt binnenkort. Nog niet te boeken.',soonPlek:'Deze nieuwe plek komt binnenkort. Nog niet te boeken.',later:'Deze plek is te boeken vanaf {d}.',bezet:'Deze plek is niet vrij op je data.'},
+ e:{tent:'Tent',camper:'Camper',caravan:'Caravan',rooftop:'Daktent',folding:'Vouwwagen',hammock:'Hangmat',none:'Geen, ik huur een tent'},
+ tag:{2952:'aan de beek',2953:'schaduw',2954:'zon',2955:'beschut',2956:'steile toegang',2957:'niet bereikbaar met auto',2958:'gras',2959:'grind',2960:'bosgrond',2:'stroom',vuurplaats:'vaste vuurplaats',vuurschaal:'vuurschaal te leen'},dataErr:'De plattegrond kon niet geladen worden.'},
+fr:{title:'Plan du camping',intro:'Touche un emplacement sur le plan pour voir les photos et les caractéristiques.',arr:'Arrivée',dep:'Départ',equip:'Équipement',sel:'Choisir…',len:'Longueur (m)',lenHint:'caravane timon compris',search:'Chercher',adults:'Adultes',children:'Enfants',
+ pickDates:'Choisis tes dates pour voir ce qui est libre.',loading:'Chargement des disponibilités…',nFree:'{n} emplacements libres',nFit:'{n} emplacements libres adaptés',oneFit:'1 emplacement libre adapté',noneFit:'Aucun emplacement adapté libre à ces dates.',
+ order:'La date de départ doit être après la date d’arrivée.',past:'Choisis une date d’arrivée à partir d’aujourd’hui.',onlySite:'Les disponibilités sont visibles uniquement sur www.trodoway.be.',availErr:'Impossible de charger les disponibilités. Réessaie plus tard.',enterLen:'Indique la longueur de ton/ta {e} pour voir les emplacements adaptés.',tooLong:'Notre camping accueille les camping-cars et caravanes jusqu’à {n} m.',
+ map:'Plan',list:'Liste',zin:'Zoomer',zout:'Dézoomer',zreset:'Tout le plan',pinch:'Pince ou touche + pour zoomer',
+ f:{beek:'Au bord du ruisseau',gras:'Herbe',grind:'Gravier',bos:'Sol forestier',vuurplaats:'Emplacement feu fixe',vuurschaal:'Brasero à emprunter',car:'Accessible en voiture',nocar:'Pas accessible en voiture'},
+ st:{neutraal:'',vrij:'libre',bezet:'occupé',nofit:'ne convient pas',later:'réservable à partir de {d}',jaar:'emplacement à l’année, non réservable',onbekend:'disponibilité inconnue',binnenkort:'bientôt'},
+ lgTitle:'Que signifient les couleurs ?',
+ lg:{neutraal:['Pas encore de dates','Tous les emplacements ont cet aspect tant que tu n’as pas choisi tes dates.'],vrij:['Libre','Libre à tes dates et adapté à ton équipement. Touche-le pour réserver.'],bezet:['Occupé','Déjà réservé à tes dates. Tu peux quand même le consulter.'],
+  nofit:['Ne convient pas','Ne convient pas à ton équipement (type, longueur ou accès en voiture).'],later:['Réservable plus tard','Nouvel emplacement, réservable à partir de {d}.'],jaar:['À l’année','Loué à l’année, non réservable.'],
+  binnenkortPlek:['Nouvel emplacement (pointillés) : bientôt','Cet emplacement est encore en préparation. Pas encore réservable.'],binnenkort:['Tente Légendaire (icône tente) : bientôt','Nos tentes équipées à louer arrivent bientôt. Pas encore réservables.'],hut:['Tente Légendaire (icône tente)','Tente équipée à louer. Choisis « Aucun, je loue une tente » comme équipement.']},
+ noHut:'Les Tentes Légendaires (tentes équipées à louer) ne sont pas encore réservables, elles arrivent bientôt. Tu as ton propre matériel ? Choisis-le ci-dessus.',eSoon:' (bientôt)',
+ soort:{kampeerplek:'Emplacement camping',tentplek:'Emplacement tente',hut:'Tente Légendaire',jaarplaats:'Emplacement à l’année'},
+ pitch:'Emplacement',empty:'Touche un emplacement sur le plan pour voir les photos, les caractéristiques et le bouton de réservation.',close:'Fermer',photos:'Photos bientôt disponibles.',photo:'Photo {n} sur {m}',prev:'Précédente',next:'Suivante',
+ suits:'Convient pour :',maxLen:'camping-cars et caravanes jusqu’à {n} m',fee:'+ {p} par séjour',equipFirst:'Choisis d’abord ton équipement',book:'Réserver cet emplacement',pickFirst:'Choisis d’abord tes dates',lenFirst:'Indique d’abord la longueur de ton/ta {e}',other:'Choisir d’autres dates',
+ why:{equip:'Cet emplacement ne convient pas pour un(e) {e}.',car:'Cet emplacement n’est pas accessible en voiture.',len:'Ici, camping-cars et caravanes jusqu’à {n} m.',hut:'C’est une tente équipée à louer. Choisis « Aucun, je loue une tente » comme équipement.',rent:'Tu loues une tente : choisis alors une des Tentes Légendaires (icône tente).',rentSoon:'Tu veux louer une tente, mais les Tentes Légendaires ne sont pas encore réservables. Elles arrivent bientôt.',soon:'Cette Tente Légendaire arrive bientôt. Pas encore réservable.',soonPlek:'Ce nouvel emplacement arrive bientôt. Pas encore réservable.',later:'Cet emplacement est réservable à partir de {d}.',bezet:'Cet emplacement n’est pas libre à tes dates.'},
+ e:{tent:'Tente',camper:'Camping-car',caravan:'Caravane',rooftop:'Tente de toit',folding:'Tente-remorque',hammock:'Hamac',none:'Aucun, je loue une tente'},
+ tag:{2952:'au bord du ruisseau',2953:'ombragé',2954:'ensoleillé',2955:'abrité',2956:'accès en pente raide',2957:'pas accessible en voiture',2958:'herbe',2959:'gravier',2960:'sol forestier',2:'électricité',vuurplaats:'emplacement feu fixe',vuurschaal:'brasero à emprunter'},dataErr:'Impossible de charger le plan.'},
+en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr:'Arrival',dep:'Departure',equip:'Camping gear',sel:'Choose…',len:'Length (m)',lenHint:'caravan incl. drawbar',search:'Search',adults:'Adults',children:'Children',
+ pickDates:'Choose your dates to see what is free.',loading:'Loading availability…',nFree:'{n} pitches free',nFit:'{n} suitable pitches free',oneFit:'1 suitable pitch free',noneFit:'No suitable pitch free on these dates.',
+ order:'The departure date must be after the arrival date.',past:'Please choose an arrival date from today.',onlySite:'Availability is only shown on www.trodoway.be.',availErr:'Availability could not be loaded. Please try again later.',enterLen:'Enter the length of your {e} to see which pitches fit.',tooLong:'Our campsite fits campervans and caravans up to {n} m.',
+ map:'Map',list:'List',zin:'Zoom in',zout:'Zoom out',zreset:'Whole map',pinch:'Pinch or tap + to zoom in',
+ f:{beek:'By the stream',gras:'Grass',grind:'Gravel',bos:'Forest floor',vuurplaats:'Fixed fire pit',vuurschaal:'Fire bowl to borrow',car:'Car access',nocar:'No car access'},
+ st:{neutraal:'',vrij:'free',bezet:'booked',nofit:'does not fit',later:'bookable from {d}',jaar:'seasonal pitch, not bookable',onbekend:'availability unknown',binnenkort:'coming soon'},
+ lgTitle:'What do the colours mean?',
+ lg:{neutraal:['No dates chosen yet','All pitches look like this until you choose your arrival and departure.'],vrij:['Free','Free on your dates and suits your camping gear. Tap it to book.'],bezet:['Booked','Already booked on your dates. You can still have a look.'],
+  nofit:['Does not fit','Does not suit your camping gear (type, length or car access).'],later:['Bookable later','New pitch, bookable from {d}.'],jaar:['Seasonal pitch','Rented by the year, not bookable.'],
+  binnenkortPlek:['New pitch (dotted): coming soon','This pitch is still being prepared. Not bookable yet.'],binnenkort:['Tente Légendaire (tent icon): coming soon','Our furnished rental tents are on their way. Not bookable yet.'],hut:['Tente Légendaire (tent icon)','Furnished tent for rent. Choose “None, I’m renting a tent” as camping gear.']},
+ noHut:'The Tentes Légendaires (furnished rental tents) are not bookable yet, they are coming soon. Have your own gear? Choose it above.',eSoon:' (coming soon)',
+ soort:{kampeerplek:'Camping pitch',tentplek:'Tent pitch',hut:'Tente Légendaire',jaarplaats:'Seasonal pitch'},
+ pitch:'Pitch',empty:'Tap a pitch on the map to see photos, features and the booking button.',close:'Close',photos:'Photos coming soon.',photo:'Photo {n} of {m}',prev:'Previous',next:'Next',
+ suits:'Suitable for:',maxLen:'campervans and caravans up to {n} m',fee:'+ {p} per stay',equipFirst:'Choose your camping gear first',book:'Book this pitch',pickFirst:'Choose your dates first',lenFirst:'Enter the length of your {e} first',other:'Choose other dates',
+ why:{equip:'This pitch is not suitable for a {e}.',car:'This pitch cannot be reached by car.',len:'Campervans and caravans up to {n} m fit here.',hut:'This is a furnished tent for rent. Choose “None, I’m renting a tent” as camping gear.',rent:'You are renting a tent: choose one of the Tentes Légendaires (tent icon).',rentSoon:'You want to rent a tent, but the Tentes Légendaires are not bookable yet. They are coming soon.',soon:'This Tente Légendaire is coming soon. Not bookable yet.',soonPlek:'This new pitch is coming soon. Not bookable yet.',later:'This pitch is bookable from {d}.',bezet:'This pitch is not free on your dates.'},
+ e:{tent:'Tent',camper:'Campervan',caravan:'Caravan',rooftop:'Rooftop tent',folding:'Folding trailer',hammock:'Hammock',none:'None, I’m renting a tent'},
+ tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity',vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'},dataErr:'The site map could not be loaded.'}
+}[lang];
+
+/* ---------- hulpjes ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(s,o){return String(s).replace(/\{(\w)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function sitePath(p){return(lang==='nl'?'':'/'+lang)+p}
+function monthName(iso){try{return new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(new Date(iso+'T12:00:00Z'))}catch(e){return iso}}
+function num(v){return Number(v).toLocaleString(lang,{maximumFractionDigits:1})}
+function eName(k){return T.e[k]||k}
+function maat(m){return String(m||'').replace(/\s*x\s*/gi,' × ').replace(/\s*\+\s*/g,' + ').replace(/(\d)\.(\d)/g,lang==='en'?'$1.$2':'$1,$2')+(/\d$/.test(m||'')?' m':'')}
+function isSite(){return /(^|\.)trodoway\.be$/.test(location.hostname)}
+function isObj(v){return typeof v==='object'&&v!==null}
+// zelfde query-opbouw als /boeken (arrays als days[]=1&days[]=2)
+function toQuery(p,prefix){var out=[];Object.keys(p).forEach(function(k){var v=p[k];if(v===undefined||v===null)return;var key=prefix?prefix+'['+k+']':k;
+  if(!prefix&&Array.isArray(v)&&!v.some(isObj)){v.forEach(function(i){out.push(encodeURIComponent(key)+'[]='+encodeURIComponent(i))});return}
+  if(isObj(v)){var n=toQuery(v,key);if(n)out.push(n)}else out.push(encodeURIComponent(key)+'='+encodeURIComponent(v))});return out.join('&')}
+function api(path,params){var q=params?toQuery(params):'';
+  return fetch(API+'/v21'+path+(q?'?'+q:''),{headers:{Accept:'application/json',Authorization:'Bearer '+KEY,'X-Admin-Id':String(S.admin),'X-Language':lang}})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&o.translations[lang];return(x&&(x[f]||x.description||x.name))||''}
+function arr(d){return Array.isArray(d)?d:((d&&d.data)||[])}
+
+/* ---------- toestand ---------- */
+var S={data:null,admin:4437,plekken:[],byNr:{},arrival:'',departure:'',equip:'',len:'',filters:{},view:'map',sel:null,
+  avail:null,availKey:'',availErr:false,loading:false,media:{},s:1,tx:0,ty:0,lb:null,lastFocus:null,
+  adminId:null,ageTables:AGE_DEFAULT.slice(),guests:{},wantGuests:{},picker:null,nativeDates:false,cal:{},calGen:0,calEnd:''};
+
+// gegevens uit de link (zelfde namen als /boeken): ?aankomst=&vertrek=&volwassenen=&kinderen=&kampeermiddel=&lengte=&plek=
+(function(){var Q;try{Q=new URLSearchParams(location.search)}catch(e){return}
+  var a=Q.get('aankomst')||'',d=Q.get('vertrek')||'',e=Q.get('kampeermiddel')||'';if(e==='none')e='';var l=Q.get('lengte')||'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(a))S.arrival=a;if(/^\d{4}-\d{2}-\d{2}$/.test(d))S.departure=d;
+  Object.keys(GUEST_PARAM).forEach(function(c){var v=Q.get(GUEST_PARAM[c]);if(v!=null&&/^\d+$/.test(v))S.wantGuests[c]=Number(v)});
+  if(EQUIP_ORDER.indexOf(e)>=0)S.equip=e;if(parseFloat(l))S.len=String(parseFloat(l));S.wantNr=(Q.get('plek')||'').replace(/\D/g,'')})();
+/* ---------- personen (leeftijdsgroepen uit camping.care, zoals /boeken) ---------- */
+function maxGuests(a){return MAX_GUESTS[a.category]!=null?MAX_GUESTS[a.category]:4}
+function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'},en:{Adults:'Adults',Children:'Children'}}[lang];n=(m&&m[n])||n;
+  var to=Number(a.age_to)||0;return n+' ('+(to?a.age_from+'–'+to:a.age_from+'+')+')'}
+function setAgeTables(list){var old=S.guests,byCat={};S.ageTables.forEach(function(a){byCat[a.category]=old[a.id]});
+  S.ageTables=list.slice().sort(function(x,y){return(x.priority||9)-(y.priority||9)});S.guests={};
+  S.ageTables.forEach(function(a){var v=S.wantGuests[a.category]!=null?S.wantGuests[a.category]:byCat[a.category]!=null?byCat[a.category]:(a.priority===1?2:0);S.guests[a.id]=Math.min(v,maxGuests(a))})}
+function guestCount(cat){return S.gc?(S.gc[cat]||0):(cat==='adults'?2:0)}   // personen komen uit de zoekbalk erboven
+function ageParam(){return JSON.stringify(S.ageTables.map(function(a){return{id:a.id,count:S.guests[a.id]||0}}))}
+function guestsHtml(){return S.ageTables.map(function(a){var s='',mx=maxGuests(a);for(var i=0;i<=mx;i++)s+='<option'+(S.guests[a.id]===i?' selected':'')+'>'+i+'</option>';
+  return'<div class="tm-f"><label for="tm-g-'+esc(a.id)+'">'+esc(ageLabel(a))+'</label><select id="tm-g-'+esc(a.id)+'" data-g="'+esc(a.id)+'">'+s+'</select></div>'}).join('')}
+// personen in de link: alleen als ze afwijken van de standaard (2 volwassenen, 0 kinderen); naar /boeken altijd
+function guestQuery(always){var q=[];Object.keys(GUEST_PARAM).forEach(function(c){var n=guestCount(c),def=c==='adults'?2:0;if(always||n!==def)q.push([GUEST_PARAM[c],String(n)])});return q}
+setAgeTables(AGE_DEFAULT);
+function syncUrl(){try{var Q=new URLSearchParams(location.search);
+  [['aankomst',S.arrival],['vertrek',S.departure],['volwassenen',''],['kinderen',''],['kampeermiddel',S.equip],['lengte',NEEDS_LEN[S.equip]?S.len:''],['plek',S.sel?S.sel.nr:'']].concat(guestQuery(false)).forEach(function(x){if(x[1])Q.set(x[0],x[1]);else Q.delete(x[0])});
+  var q=Q.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
+
+/* ---------- status per plek ---------- */
+function guestLen(){var v=parseFloat(String(S.len).replace(',','.'));return isFinite(v)?v:0}
+function datesOk(){return S.arrival&&S.departure&&S.departure>S.arrival&&S.arrival>=today()}
+function hasTag(p,t){return(p.tags||[]).indexOf(t)>=0}
+function maxLen(p){var m=0;(p.tags||[]).forEach(function(x){if(LEN_TAGS[x]>m)m=LEN_TAGS[x]});return m}
+// waarom past deze plek niet bij het gekozen kampeermiddel? ('' = past)
+// binnenkort = plek die er nog niet (klaar) staat: Tente Légendaire of nieuwe kampeerplek (plek 21, v2 1-12-2026); te bekijken, niet te boeken
+function isSoon(p){return !!p.binnenkort}
+function bookable(p){return !!p.boekbaar&&!isSoon(p)}
+// is er minstens één huurtent (hut) nu te boeken? Zo niet, dan is "Geen, ik huur een tent" (nog) niet mogelijk.
+function hutOpen(){return S.plekken.some(function(p){return p.soort==='hut'&&bookable(p)})}
+function misfit(p){
+  if(!S.equip)return'';
+  if(p.soort==='hut')return S.equip==='none'?'':fmt(T.why.hut);
+  if(S.equip==='none')return hutOpen()?T.why.rent:T.why.rentSoon;
+  if(!hasTag(p,EQUIP[S.equip]))return fmt(T.why.equip,{e:eName(S.equip).toLowerCase()});
+  if(VEHICLE[S.equip]&&hasTag(p,NO_CAR))return T.why.car;
+  if(NEEDS_LEN[S.equip]){var m=maxLen(p);if(!m)return fmt(T.why.equip,{e:eName(S.equip).toLowerCase()});if(guestLen()&&guestLen()>m+1e-9)return fmt(T.why.len,{n:num(m)})}
+  return''}
+function isLater(p){return p.vanaf&&(datesOk()?S.arrival<p.vanaf:false)}
+function status(p){
+  if(isSoon(p))return'binnenkort';
+  if(!p.boekbaar)return'jaar';
+  if(isLater(p))return'later';
+  if(!datesOk()||!S.avail)return misfit(p)?'nofit':(S.loading||!datesOk()?'neutraal':'onbekend');
+  var acc=S.avail[p.acc];if(!acc)return misfit(p)?'nofit':'onbekend';
+  if(!acc[p.ccId])return'bezet';
+  return misfit(p)?'nofit':'vrij'}
+function passesFilters(p){return FILTERS.every(function(f){if(!S.filters[f.k])return true;return f.not?!hasTag(p,f.not)&&p.soort!=='hut':hasTag(p,f.t)})}
+function stLabel(st,p){return st==='neutraal'?'':fmt(T.st[st],{d:p&&p.vanaf?monthName(p.vanaf):''})}
+function nameOf(p){return p.soort==='hut'&&p.naam?p.naam:''}
+function ariaLabel(p){var st=status(p),l=(nameOf(p)?nameOf(p)+', ':'')+T.pitch+' '+p.nr;var s=stLabel(st,p);return s?l+', '+s:l}
+
+/* ---------- beschikbaarheid ---------- */
+function loadAvail(){
+  var key=S.arrival+'|'+S.departure;
+  if(!datesOk()){S.avail=null;S.availKey='';update();return}
+  if(key===S.availKey&&S.avail)return update();
+  S.availKey=key;S.avail=null;S.availErr=false;
+  if(!MOCK&&!isSite()){S.onlySite=true;update();return}
+  S.loading=true;update();
+  // alleen accommodaties met minstens één boekbare plek opvragen
+  var accs=Object.keys(S.data.accommodaties||{}).filter(function(a){return S.plekken.some(function(p){return bookable(p)&&p.ccId&&String(p.acc)===a})}),res={},fails=0;
+  var job=MOCK?fetch(MOCK,{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
+      var bezet=(m.bezet||[]).map(String);accs.forEach(function(a){res[a]={}});
+      S.plekken.forEach(function(p){if(p.ccId&&res[p.acc]&&bezet.indexOf(p.nr)<0)res[p.acc][p.ccId]=1});
+      (m.fout||[]).forEach(function(a){delete res[a]})})
+    :Promise.all(accs.map(function(a){return api('/availability/places',{accommodation_id:a,start_date:S.arrival,end_date:S.departure}).then(function(d){
+      res[a]={};arr(d).forEach(function(p){if(p.status!=='inactive')res[a][p.id]=1})}).catch(function(){fails++})}));
+  job.catch(function(){fails=accs.length}).then(function(){if(S.availKey!==key)return;S.loading=false;S.avail=res;S.availErr=accs.length>0&&fails===accs.length;update()})}
+
+/* ---------- opbouw ---------- */
+function fLabel(){var n=FILTERS.filter(function(f){return S.filters[f.k]}).length;return({nl:'Filters',fr:'Filtres',en:'Filters',de:'Filter'}[lang]||'Filters')+(n?' ('+n+')':'')}
+function filterOk(f){return !f.alleenAlsEr||S.plekken.some(function(p){return bookable(p)&&hasTag(p,f.t)})}
+function filterChips(){return FILTERS.filter(filterOk).map(function(f){return'<button type="button" class="tm-chip" data-f="'+f.k+'" aria-pressed="'+(!!S.filters[f.k])+'">'+esc(T.f[f.k])+'</button>'}).join('')}
+function build(){
+  var d=S.data,img=DATA_URL+d.kaart.bestand;
+  root.innerHTML=
+   '<p class="tm-intro">'+esc(T.intro)+'</p>'+
+   '<div class="tm-tools"><div class="tm-fwrap"><button type="button" class="tm-fbtn" data-fbtn aria-expanded="false">'+esc(fLabel())+'</button><div class="tm-chips" role="group" aria-label="Filter">'+filterChips()+'</div></div>'+
+     '<div class="tm-seg" role="group"><button type="button" data-v="map" aria-pressed="true">'+esc(T.map)+'</button><button type="button" data-v="list" aria-pressed="false">'+esc(T.list)+'</button></div></div>'+
+   '<div class="tm-main"><div class="tm-stage">'+
+     '<div class="tm-mapview"><div class="tm-wrap" id="tm-wrap"><div class="tm-layer" id="tm-layer"><img src="'+esc(img)+'" alt="" draggable="false">'+
+       S.plekken.map(dotHtml).join('')+'</div>'+
+       '<div class="tm-zoom"><button type="button" data-z="in" aria-label="'+esc(T.zin)+'">+</button><button type="button" data-z="out" aria-label="'+esc(T.zout)+'">−</button><button type="button" data-z="reset" aria-label="'+esc(T.zreset)+'">⤢</button></div>'+
+       '<div class="tm-pinch" id="tm-pinch">'+esc(T.pinch)+'</div></div>'+
+       legendHtml(img)+'</div>'+
+     '<ul class="tm-list" id="tm-list" hidden></ul>'+
+   '</div><div class="tm-back" id="tm-back"></div><aside class="tm-panel" id="tm-panel" aria-labelledby="tm-ph"><div class="tm-handle" id="tm-handle"></div><div id="tm-pbody"><p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p></div></aside></div>';
+  bind();if(window.tdwState)applyState(window.tdwState(),true);update();
+  if(S.wantNr&&S.byNr[S.wantNr]&&(S.byNr[S.wantNr].boekbaar||isSoon(S.byNr[S.wantNr])))openPlace(S.byNr[S.wantNr],false);
+  loadAvail()}
+/* legenda: elk rondje is een uitsnede van de echte kaart rond een voorbeeldplek, met exact dezelfde stip-stijl erover */
+var SW=30,SWDOT=30;   // legenda: het rondje is precies het icoon van de kaart, zonder vlak eromheen
+function pick(pref,ok){for(var i=0;i<pref.length;i++){var p=S.byNr[pref[i]];if(p&&ok(p))return p}return S.plekken.filter(ok)[0]}
+function swatch(img,p,cls){if(!p)return'';var W=SWDOT/0.046,H=W*S.data.kaart.hoogte/S.data.kaart.breedte;
+  var bg='background-image:url(&quot;'+esc(img)+'&quot;);background-size:'+W.toFixed(1)+'px '+H.toFixed(1)+'px;background-position:'+(SW/2-p.x*W).toFixed(1)+'px '+(SW/2-p.y*H).toFixed(1)+'px';
+  return'<span class="tm-sw" aria-hidden="true" style="'+bg+'"><span class="'+(cls==='jaar'?'tm-jaar':'tm-dot st-'+cls)+'"></span></span>'}
+function legendHtml(img){
+  var gewoon=pick(['1','8','2'],function(p){return bookable(p)&&p.soort!=='hut'}),
+      hut=pick(['35','15','18','46'],function(p){return p.soort==='hut'}),
+      jaar=pick(['3','5','7'],function(p){return !p.boekbaar&&!isSoon(p)}),
+      vanaf=S.plekken.filter(function(p){return bookable(p)&&p.vanaf&&p.vanaf>today()}).map(function(p){return p.vanaf}).sort()[0];
+  var rows=[['neutraal',gewoon],['vrij',gewoon],['bezet',gewoon],['nofit',gewoon]];
+  if(vanaf)rows.push(['later',gewoon]);
+  rows.push(['jaar',jaar]);
+  if(S.plekken.some(function(p){return p.soort==='hut'&&isSoon(p)}))rows.push(['binnenkort',hut]);
+  var nieuw=pick(['21'],function(p){return p.soort!=='hut'&&isSoon(p)});if(nieuw)rows.push(['binnenkortPlek',nieuw]);
+  if(hutOpen())rows.push(['hut',hut]);
+  var open=false;try{open=window.matchMedia('(min-width:900px)').matches}catch(e){}
+  return'<details class="tm-legend"'+(open?' open':'')+'><summary>'+esc(T.lgTitle)+'</summary><ul>'+rows.filter(function(r){return r[1]}).map(function(r){var t=T.lg[r[0]];
+    return'<li>'+swatch(img,r[1],r[0]==='hut'?'neutraal':r[0]==='binnenkortPlek'?'binnenkort':r[0])+'<div><b>'+esc(t[0])+'</b><span>'+esc(fmt(t[1],{d:vanaf?monthName(vanaf):''}))+'</span></div></li>'}).join('')+'</ul></details>'}
+function dotHtml(p){var pos='left:'+(p.x*100)+'%;top:'+(p.y*100)+'%';
+  if(!p.boekbaar&&!isSoon(p))return'<span class="tm-jaar" style="'+pos+'" role="img" title="'+esc(T.pitch+' '+p.nr+': '+T.st.jaar)+'" aria-label="'+esc(T.pitch+' '+p.nr+', '+T.st.jaar)+'"></span>';
+  return'<button type="button" class="tm-dot" style="'+pos+'" data-nr="'+esc(p.nr)+'"></button>'}
+
+function update(){
+  // stippen
+  root.querySelectorAll('.tm-layer .tm-dot').forEach(function(b){var p=S.byNr[b.getAttribute('data-nr')],st=status(p);
+    b.className='tm-dot st-'+st+(passesFilters(p)?'':' tm-uit')+(S.sel===p?' tm-sel':'');b.setAttribute('aria-label',ariaLabel(p));b.title=ariaLabel(p)});
+  // hint
+  var h=root.querySelector('#tm-hint'),msg='',warn=false;
+  if(S.arrival&&S.departure&&S.departure<=S.arrival){msg=T.order;warn=true}
+  else if(S.arrival&&S.arrival<today()){msg=T.past;warn=true}
+  else if(NEEDS_LEN[S.equip]&&guestLen()>MAX_LEN+1e-9){msg=fmt(T.tooLong,{n:num(MAX_LEN)});warn=true}
+  else if(S.equip==='none'&&!hutOpen()){msg=T.noHut;warn=true}
+  else if(!datesOk())msg=T.pickDates;
+  else if(S.onlySite&&!S.avail)msg=T.onlySite;
+  else if(S.loading)msg=T.loading;
+  else if(S.availErr){msg=T.availErr;warn=true}
+  else if(S.avail){var n=S.plekken.filter(function(p){return status(p)==='vrij'&&passesFilters(p)}).length;
+    msg=S.equip?(n===1?T.oneFit:n?fmt(T.nFit,{n:n}):T.noneFit):fmt(T.nFree,{n:n});
+    if(NEEDS_LEN[S.equip]&&!guestLen())msg+=' '+fmt(T.enterLen,{e:eName(S.equip).toLowerCase()})}
+  if(h){h.textContent=msg;h.className='tm-hint'+(warn?' tm-warn':'')}
+  var lw=root.querySelector('.tm-len');if(lw)lw.hidden=!NEEDS_LEN[S.equip];
+  var lh=root.querySelector('#tm-lh');if(lh)lh.hidden=S.equip!=='caravan';
+  if(S.view==='list')renderList();
+  if(S.sel)renderPanel();
+  syncUrl()}
+
+function thumbOf(p){return p.fotos&&p.fotos.thumb?DATA_URL+p.fotos.thumb:(S.media[p.ccId]&&S.media[p.ccId][0]?S.media[p.ccId][0].thumb:'')}
+function renderList(){var ul=root.querySelector('#tm-list');
+  ul.innerHTML=S.plekken.filter(function(p){return !bookable(p)||passesFilters(p)}).map(function(p){var st=status(p),lab=stLabel(st,p),th=thumbOf(p);
+    var inner=(th?'<img src="'+esc(th)+'" alt="" loading="lazy">':'<span class="tm-noimg"></span>')+
+      '<span><b>'+esc(T.pitch+' '+p.nr)+(nameOf(p)?' · '+esc(nameOf(p)):'')+'</b><small>'+esc(T.soort[p.soort]||'')+(p.maat?' · '+esc(maat(p.maat)):'')+'</small></span>'+
+      (lab?'<span class="tm-pill st-'+st+'">'+esc(lab)+'</span>':'<span></span>');
+    return'<li>'+(p.boekbaar||isSoon(p)?'<button type="button" data-nr="'+esc(p.nr)+'" aria-label="'+esc(ariaLabel(p))+'">'+inner+'</button>':'<div class="tm-li-off">'+inner+'</div>')+'</li>'}).join('')}
+
+/* ---------- detailpaneel ---------- */
+function photosOf(p){if(p.fotos&&p.fotos.site&&p.fotos.site.length)return p.fotos.site.map(function(f){return{full:DATA_URL+f,ai:(p.fotos.bewerkt||[]).indexOf(f)>=0}});
+  return(S.media[p.ccId]||[]).map(function(m){return{full:m.full}})}
+function loadMedia(p){if(S.media[p.ccId]||!isSite()||(p.fotos&&p.fotos.site&&p.fotos.site.length))return;S.media[p.ccId]=[];
+  api('/accommodations/'+p.acc+'/places/'+p.ccId+'/media').then(function(m){
+    S.media[p.ccId]=arr(m).map(function(x){return{thumb:x.thumb,full:(x.data&&x.data.public_url)||x.thumb}}).filter(function(x){return x.thumb});
+    if(S.sel===p)renderPanel()}).catch(function(){})}
+function bookUrl(p){var q=[];
+  if(datesOk()){q.push('aankomst='+S.arrival,'vertrek='+S.departure)}
+  guestQuery(true).forEach(function(x){q.push(x[0]+'='+x[1])});
+  var e=p.soort==='hut'?'none':S.equip;if(e)q.push('kampeermiddel='+e);
+  if(NEEDS_LEN[e]&&guestLen())q.push('lengte='+guestLen());
+  q.push('plek='+encodeURIComponent(p.nr),'plek_id='+p.ccId);
+  return sitePath((S.data.instellingen&&S.data.instellingen.boeken)||'/boeken')+'?'+q.join('&')}
+function renderPanel(){var p=S.sel,body=root.querySelector('#tm-pbody');if(!p||!body)return;
+  var st=status(p),lab=stLabel(st,p),pics=picsMet(p),nFoto=photosOf(p).length,why='';
+  if(st==='nofit')why=misfit(p);else if(st==='later')why=fmt(T.why.later,{d:monthName(p.vanaf)});else if(st==='bezet')why=T.why.bezet;
+  else if(p.vanaf&&!datesOk()&&today()<p.vanaf)why=fmt(T.why.later,{d:monthName(p.vanaf)});
+  var tags=CHIP_TAGS.filter(function(x){return hasTag(p,x)}).map(function(x){return'<span class="tm-tag'+(WARN_TAGS[x]?' tm-w':'')+'">'+esc(T.tag[x])+'</span>'}).join('');
+  var fire=FIRE_TAGS.filter(function(x){return hasTag(p,x)}).map(function(x){return'<span class="tm-tag tm-fire">'+esc(T.tag[x])+'</span>'}).join('');
+  var suits=['tent','camper','caravan','rooftop','folding','hammock'].filter(function(k){return hasTag(p,EQUIP[k])}).map(function(k){return eName(k).toLowerCase()});
+  var ml=maxLen(p),oms=p.oms?(p.oms[lang]||p.oms.nl||''):'';
+  var soon=st==='binnenkort';
+  var feeP=S.fee||(S.data.instellingen&&S.data.instellingen.toeslag)||'',fee=!soon&&feeP&&p.soort!=='hut'?'<p class="tm-fee">'+esc(fmt(T.fee,{p:feeP}))+'</p>':'';
+  var btn=soon?'<p class="tm-soon">'+esc(p.soort==='hut'?T.why.soon:T.why.soonPlek)+'</p>':st==='bezet'?'<button type="button" class="tm-book tm-book2" data-act="dates">'+esc(T.other)+'</button>'
+    :(st==='nofit'||st==='later')?'<a class="tm-book" aria-disabled="true" role="link">'+esc(T.book)+'</a>'
+    :!datesOk()?'<button type="button" class="tm-book" data-act="dates">'+esc(T.pickFirst)+'</button>'
+    :!S.equip?'<button type="button" class="tm-book" data-act="equip">'+esc(T.equipFirst)+'</button>'
+    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button type="button" class="tm-book" data-act="len">'+esc(fmt(T.lenFirst,{e:eName(S.equip).toLowerCase()}))+'</button>'
+    :'<button type="button" class="tm-book" data-act="book">'+esc(T.book)+'</button>';
+  body.innerHTML='<button type="button" class="tm-x" data-act="close" aria-label="'+esc(T.close)+'">×</button>'+
+    '<div class="tm-head">'+'<div><h3 id="tm-ph" tabindex="-1">'+esc(nameOf(p)?nameOf(p)+' · ':'')+esc(T.pitch+' '+p.nr)+'</h3><p>'+esc(T.soort[p.soort]||'')+(!TDWVorm.heeft(p)&&p.maat?' · '+esc(maat(p.maat)):'')+'</p>'+(TDWVorm.heeft(p)?TDWVorm.knop(p,lang,'data-act="vorm"'):'')+'</div></div>'+
+    (pics.length&&!nFoto?'<div class="tm-nofoto">'+esc(T.photos)+'</div>':'')+(pics.length?'<div class="tm-gal'+(pics.length>1?' tm-slits':'')+(pics.length>4?' tm-many':'')+'">'+pics.map(function(x,i){if(x.schets)return TDWVorm.kaart(p,lang,'data-lb="'+i+'"','tm-gi'+(i===0?' tm-on':''));var ai=x.ai&&window.TDWAi;return'<div class="tm-gi'+(i===0?' tm-on':'')+'"><button type="button"'+(i===0?' aria-current="true"':'')+' data-lb="'+i+'" aria-label="'+esc(fmt(T.photo,{n:i+1,m:nFoto})+(ai?TDWAi.suffix(lang):''))+'"><img src="'+esc(x.full)+'" alt="" loading="lazy"></button>'+(ai?TDWAi.badge(lang):'')+'</div>'}).join('')+'</div>':'<div class="tm-nofoto">'+esc(T.photos)+'</div>')+
+    (lab?'<span class="tm-pill st-'+st+'">'+esc(lab)+'</span>':'')+
+    (tags?'<div class="tm-tags">'+tags+'</div>':'')+
+    (fire?'<div class="tm-tags tm-firetags">'+fire+'</div>':'')+
+    (oms?'<p class="tm-oms">'+esc(oms)+'</p>':'')+
+    (why?'<p class="tm-reason">'+esc(why)+'</p>':'')+btn}
+function openPlace(p,focus){if(window.tdwOnPick)window.tdwOnPick();S.lastFocus=document.activeElement;S.sel=p;loadMedia(p);renderPanel();root.classList.add('tm-open');update();
+  if(S.s>1)centerOn(p);
+  if(focus!==false){var h=root.querySelector('#tm-ph');if(h)h.focus({preventScroll:true})}
+  if(window.innerWidth>=900){var pn=root.querySelector('#tm-panel');var r=pn.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight)pn.scrollIntoView({block:'nearest'})}}
+function closePanel(){root.classList.remove('tm-open');S.sel=null;root.querySelector('#tm-pbody').innerHTML='<p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p>';update();
+  if(S.lastFocus&&S.lastFocus.focus&&document.contains(S.lastFocus))S.lastFocus.focus({preventScroll:true})}
+
+/* ---------- lightbox ---------- */
+function picsMet(p){var a=photosOf(p);return TDWVorm.heeft(p)?a.concat([{schets:true}]):a}
+function openLb(i){var pics=picsMet(S.sel);if(!pics.length)return;S.lb={i:i,pics:pics};var d=document.createElement('div');d.className='tm-lb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');root.appendChild(d);drawLb()}
+function drawLb(){var d=root.querySelector('.tm-lb');if(!d)return;var L=S.lb,n=L.pics.length;
+  var it=L.pics[L.i],ai=it.ai&&window.TDWAi;d.innerHTML=(it.schets?TDWVorm.groot(S.sel,lang,T.pitch+' '+S.sel.nr):'<img src="'+esc(it.full)+'" alt="'+esc(fmt(T.photo,{n:L.i+1,m:n})+(ai?TDWAi.suffix(lang):''))+'">'+(ai?TDWAi.badge(lang,'tdw-ai-lb'):''))+'<button type="button" class="tm-lx" data-lbx aria-label="'+esc(T.close)+'">×</button>'+
+   (n>1?'<button type="button" class="tm-lp" data-lbs="-1" aria-label="'+esc(T.prev)+'">‹</button><button type="button" class="tm-ln" data-lbs="1" aria-label="'+esc(T.next)+'">›</button>':'')+'<span>'+(L.i+1)+' / '+n+'</span>';
+  d.querySelector('[data-lbx]').focus()}
+function closeLb(){var d=root.querySelector('.tm-lb');if(d)d.remove();S.lb=null;var g=root.querySelector('.tm-gal button');if(g)g.focus()}
+
+/* ---------- zoomen en slepen (zonder bibliotheek) ---------- */
+function wrapEl(){return root.querySelector('#tm-wrap')}
+function apply(){var w=wrapEl();if(!w)return;var W=w.clientWidth,H=w.clientHeight;
+  S.s=Math.max(1,Math.min(MAX_SCALE,S.s));S.tx=Math.min(0,Math.max(W*(1-S.s),S.tx));S.ty=Math.min(0,Math.max(H*(1-S.s),S.ty));
+  root.querySelector('#tm-layer').style.transform='translate('+S.tx+'px,'+S.ty+'px) scale('+S.s+')';
+  w.classList.toggle('tm-zoomed',S.s>1.001);var pi=root.querySelector('#tm-pinch');if(pi)pi.style.display=S.s>1.001?'none':''}
+function zoomAt(f,cx,cy){var ns=Math.max(1,Math.min(MAX_SCALE,S.s*f)),k=ns/S.s;S.tx=cx-(cx-S.tx)*k;S.ty=cy-(cy-S.ty)*k;S.s=ns;apply()}
+function centerOn(p){var w=wrapEl();if(!w)return;S.tx=w.clientWidth/2-p.x*w.clientWidth*S.s;S.ty=w.clientHeight/2-p.y*w.clientHeight*S.s;apply()}
+function bindZoom(){var w=wrapEl(),pts={},start=null,moved=false;
+  function rel(e){var r=w.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function snap(){var ids=Object.keys(pts);if(ids.length>=2){var a=pts[ids[0]],b=pts[ids[1]];return{n:2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,s:S.s,tx:S.tx,ty:S.ty}}
+    if(ids.length===1){var c=pts[ids[0]];return{n:1,cx:c.x,cy:c.y,s:S.s,tx:S.tx,ty:S.ty}}return null}
+  w.addEventListener('pointerdown',function(e){if(e.target.closest('.tm-zoom'))return;pts[e.pointerId]=rel(e);start=snap();moved=false});
+  w.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=rel(e);var c=snap();if(!c||!start||c.n!==start.n){start=c;return}
+    if(c.n===2){var ns=Math.max(1,Math.min(MAX_SCALE,start.s*c.d/start.d)),k=ns/start.s;S.s=ns;S.tx=c.cx-(start.cx-start.tx)*k;S.ty=c.cy-(start.cy-start.ty)*k;moved=true;apply();e.preventDefault()}
+    else{var dx=c.cx-start.cx,dy=c.cy-start.cy;if(!moved&&Math.hypot(dx,dy)<6)return;
+      if(S.s<=1.001&&e.pointerType==='touch')return;moved=true;w.classList.add('tm-drag');try{w.setPointerCapture(e.pointerId)}catch(x){}
+      S.tx=start.tx+dx;S.ty=start.ty+dy;apply()}});
+  function up(e){delete pts[e.pointerId];start=snap();w.classList.remove('tm-drag')}
+  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',function(e){up(e);moved=false});
+  w.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  w.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey||S.s>1.001))return;e.preventDefault();var c=rel(e);zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)),c.x,c.y)},{passive:false});
+  w.addEventListener('dblclick',function(e){if(e.target.closest('.tm-dot,.tm-zoom'))return;var c=rel(e);zoomAt(2,c.x,c.y)});
+  window.addEventListener('resize',apply)}
+
+/* ---------- gebeurtenissen ---------- */
+function bind(){
+  document.addEventListener('click',function(ev){var w=root.querySelector('.tm-fwrap.tm-fopen');if(w&&!w.contains(ev.target)){w.classList.remove('tm-fopen');var b=w.querySelector('.tm-fbtn');if(b)b.setAttribute('aria-expanded','false')}});
+  root.addEventListener('click',function(ev){var t=ev.target.closest('button,a');if(!t||!root.contains(t))return;
+    if(t.classList.contains('tm-dot')||t.closest('#tm-list')&&t.hasAttribute('data-nr')){openPlace(S.byNr[t.getAttribute('data-nr')]);return}
+    if(t.hasAttribute('data-fbtn')){var fw=t.parentNode,op=!fw.classList.contains('tm-fopen');fw.classList.toggle('tm-fopen',op);t.setAttribute('aria-expanded',op);return}
+    if(t.hasAttribute('data-f')){var k=t.getAttribute('data-f');S.filters[k]=!S.filters[k];t.setAttribute('aria-pressed',!!S.filters[k]);var o={car:'nocar',nocar:'car'}[k];if(o&&S.filters[k]&&S.filters[o]){S.filters[o]=false;var oc=root.querySelector('.tm-chip[data-f="'+o+'"]');if(oc)oc.setAttribute('aria-pressed','false')}var fb=root.querySelector('.tm-fbtn');if(fb)fb.textContent=fLabel();update();return}
+    if(t.hasAttribute('data-v')){S.view=t.getAttribute('data-v');root.querySelectorAll('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.view)});
+      root.querySelector('.tm-mapview').hidden=S.view!=='map';root.querySelector('#tm-list').hidden=S.view!=='list';update();return}
+    if(t.hasAttribute('data-z')){var z=t.getAttribute('data-z'),w=wrapEl();if(z==='reset'){S.s=1;S.tx=0;S.ty=0;apply()}else zoomAt(z==='in'?1.6:1/1.6,w.clientWidth/2,w.clientHeight/2);return}
+    if(t.getAttribute('data-act')==='vorm'){openLb(picsMet(S.sel).length-1);return}
+    if(t.getAttribute('data-act')==='close'){closePanel();return}
+    if(t.getAttribute('data-act')==='book'){var bp=S.sel;if(window.innerWidth<900)closePanel();if(bp&&window.tdwBookPlace)window.tdwBookPlace(bp.ccId,bp.nr);return}
+    if(t.getAttribute('data-act')==='dates'){if(window.innerWidth<900)closePanel();if(window.tdwOpenDates)window.tdwOpenDates();return}
+    if(t.getAttribute('data-act')==='len'||t.getAttribute('data-act')==='equip'){var fid=t.getAttribute('data-act')==='len'?'tdw-len':'tdw-equip';if(window.innerWidth<900)closePanel();var fi=document.getElementById(fid);if(fi){fi.scrollIntoView({block:'center'});fi.focus()}return}
+    if(t.hasAttribute('data-lb')){var gal=t.closest('.tm-slits');
+      // desktop: een smalle strook eerst openklappen; de open foto opent de lightbox
+      if(gal&&window.innerWidth>=900&&!t.parentNode.classList.contains('tm-on')){gal.querySelectorAll('.tm-gi').forEach(function(x){var on=x===t.parentNode,b=x.querySelector('[data-lb]');x.classList.toggle('tm-on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});return}
+      openLb(+t.getAttribute('data-lb'));return}
+    if(t.hasAttribute('data-lbx')){closeLb();return}
+    if(t.hasAttribute('data-lbs')){var L=S.lb,n=L.pics.length;L.i=(L.i+Number(t.getAttribute('data-lbs'))+n)%n;drawLb();return}});
+  root.querySelector('#tm-back').addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){if(S.lb)closeLb();else if(S.sel)closePanel()}
+    else if(S.lb&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')){var L=S.lb,n=L.pics.length;L.i=(L.i+(ev.key==='ArrowRight'?1:-1)+n)%n;drawLb()}});
+  // bottom sheet naar beneden vegen om te sluiten
+  var hd=root.querySelector('#tm-handle'),pn=root.querySelector('#tm-panel'),y0=null;
+  hd.addEventListener('pointerdown',function(ev){y0=ev.clientY;hd.setPointerCapture(ev.pointerId);pn.style.transition='none'});
+  hd.addEventListener('pointermove',function(ev){if(y0==null)return;var dy=Math.max(0,ev.clientY-y0);pn.style.transform='translateY('+dy+'px)'});
+  hd.addEventListener('pointerup',function(ev){if(y0==null)return;var dy=ev.clientY-y0;y0=null;pn.style.transition='';pn.style.transform='';if(dy>70)closePanel()});
+  bindZoom();apply()}
+
+/* ---------- koppeling met het boekingsdeel (#tdw-booking) ---------- */
+function applyState(o,quiet){if(!o)return;var ch=o.arrival!==S.arrival||o.departure!==S.departure;
+  S.arrival=o.arrival||'';S.departure=o.departure||'';S.equip=o.equip||'';S.len=o.len||'';S.gc={adults:o.adults,children:o.children};S.fee=o.fee||'';
+  if(quiet||!S.data||!root.querySelector('#tm-wrap'))return;if(ch)loadAvail();else update()}
+window.tdwMap={set:function(o){applyState(o)}};
+
+/* ---------- start ---------- */
+fetch(DATA_URL+'plekken.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(d){
+  S.data=d;S.admin=(d.instellingen&&d.instellingen.admin)||S.admin;
+  S.plekken=(d.plekken||[]).slice().sort(function(a,b){return Number(a.nr)-Number(b.nr)});
+  S.plekken.forEach(function(p){S.byNr[p.nr]=p});build()
+}).catch(function(e){root.innerHTML='<div class="tm-err">'+esc(T.dataErr)+'</div>';if(window.console)console.error('Plattegrond:',e)});
+})();
+</script>
