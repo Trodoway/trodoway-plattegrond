@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T09:14:03.808Z",
+ "bijgewerkt": "2026-12-01T10:22:58.820Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -68,7 +68,7 @@
     "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras. dichtbij sanitair"
    },
    "fotos": {
-    "thumb": "fotos/p01-3-400.jpg",
+    "thumb": "fotos/p01-1-400.jpg",
     "site": [
      "fotos/p01-1.jpg",
      "fotos/p01-2.jpg",
@@ -99,7 +99,7 @@
     "nl": "Grote grasplek aan het begin van de camping. Niet bereikbaar met auto, kruiwagens bij parkeerplaats voor de spullen. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant. dichtbij sanitair."
    },
    "fotos": {
-    "thumb": "fotos/p02-6-400.jpg",
+    "thumb": "fotos/p02-3-400.jpg",
     "site": [
      "fotos/p02-3.jpg",
      "fotos/p02-6.jpg",
@@ -137,7 +137,7 @@
     "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant"
    },
    "fotos": {
-    "thumb": "fotos/p04-2-400.jpg",
+    "thumb": "fotos/p04-1-400.jpg",
     "site": [
      "fotos/p04-1.jpg",
      "fotos/p04-2.jpg",
@@ -398,7 +398,16 @@
     2,
     "vuurschaal"
    ],
-   "maat": "10x7"
+   "maat": "10x7",
+   "oms": {
+    "nl": "Ruim, omringd door groen, makkelijke toegang. Tegenover Plan B/afwas, dichtbij sanitair."
+   },
+   "fotos": {
+    "thumb": "fotos/p17-2-400.jpg",
+    "site": [
+     "fotos/p17-2.jpg"
+    ]
+   }
   },
   {
    "nr": "18",
@@ -434,7 +443,17 @@
     2,
     "vuurschaal"
    ],
-   "maat": "10x7"
+   "maat": "10x7",
+   "oms": {
+    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Veel zon. Naast Plan B/afwas dichtbij sanitair."
+   },
+   "fotos": {
+    "thumb": "fotos/p19-1-400.jpg",
+    "site": [
+     "fotos/p19-1.jpg",
+     "fotos/p19-2.jpg"
+    ]
+   }
   },
   {
    "nr": "20",
@@ -459,7 +478,7 @@
    ],
    "maat": "10x10",
    "oms": {
-    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Naast 1 van de 2 sanitair gebouwtjes. Dichtbij Plan B/ afwas. Veel zon."
+    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Naast 1 van de 2 sanitair gebouwtjes. Dichtbij Plan B/ afwas. De dennenbomen waren te groot geworden dus deze zijn verwijderd hierdoor veel zon."
    },
    "fotos": {
     "thumb": "fotos/p20-umx4eud0hlu6-400.jpg",
@@ -545,7 +564,7 @@
     "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Vlakbij een sanitair gebouw."
    },
    "fotos": {
-    "thumb": "fotos/p23-umx4evcpxswh-400.jpg",
+    "thumb": "fotos/p23-2-400.jpg",
     "site": [
      "fotos/p23-2.jpg",
      "fotos/p23-5.jpg",
@@ -578,7 +597,7 @@
     "nl": "Veel schaduw, ligt beschut, veel groen eromheen. Naast deze plek loopt er een smal wandelpad direct de heuvel op het bos in. Verharde grond met steentjes. vlakbij sanitair gebouw."
    },
    "fotos": {
-    "thumb": "fotos/p24-1-400.jpg",
+    "thumb": "fotos/p24-2-400.jpg",
     "site": [
      "fotos/p24-2.jpg",
      "fotos/p24-1.jpg"
@@ -640,7 +659,7 @@
     "nl": "Dit is de eerste plek op het autovrije gedeelte. Naast de plek is een laden en lossen plek voor de tentplekken deze is afgezet met een laag schapenhekje. De plek bestaat uit 2 hoogteniveau's. De plek voor je tent is .... x .... m."
    },
    "fotos": {
-    "thumb": "fotos/p26-8-400.jpg",
+    "thumb": "fotos/p26-11-400.jpg",
     "site": [
      "fotos/p26-11.jpg",
      "fotos/p26-3.jpg",
@@ -664,7 +683,18 @@
     2954,
     2
    ],
-   "maat": "9x11"
+   "maat": "9x11",
+   "oms": {
+    "nl": "Op het autovrije gedeelte."
+   },
+   "fotos": {
+    "thumb": "fotos/p27-7-400.jpg",
+    "site": [
+     "fotos/p27-7.jpg",
+     "fotos/p27-3.jpg",
+     "fotos/p27-1.jpg"
+    ]
+   }
   },
   {
    "nr": "28",
@@ -716,7 +746,7 @@
     "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. Veel zon."
    },
    "fotos": {
-    "thumb": "fotos/p29-5-400.jpg",
+    "thumb": "fotos/p29-2-400.jpg",
     "site": [
      "fotos/p29-2.jpg",
      "fotos/p29-5.jpg",
@@ -758,7 +788,18 @@
     2954,
     2
    ],
-   "maat": "7x15"
+   "maat": "7x15",
+   "oms": {
+    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. aan 1 kant een heg tussen de buren."
+   },
+   "fotos": {
+    "thumb": "fotos/p29-7-400.jpg",
+    "site": [
+     "fotos/p29-7.jpg",
+     "fotos/p31-3.jpg",
+     "fotos/p31-4.jpg"
+    ]
+   }
   },
   {
    "nr": "32",
@@ -781,7 +822,7 @@
     "nl": "op het autovrije gedeelte. Direct aan het beekje."
    },
    "fotos": {
-    "thumb": "fotos/p32-6-400.jpg",
+    "thumb": "fotos/p32-4-400.jpg",
     "site": [
      "fotos/p32-4.jpg",
      "fotos/p32-6.jpg",
@@ -810,7 +851,7 @@
     "nl": "op het autovrije gedeelte ena laatste plekje. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje."
    },
    "fotos": {
-    "thumb": "fotos/p33-9-400.jpg",
+    "thumb": "fotos/p33-3-400.jpg",
     "site": [
      "fotos/p33-3.jpg",
      "fotos/p33-9.jpg",
@@ -1077,7 +1118,7 @@
     "nl": "verhard met steentjes. aan beide kanten heg."
    },
    "fotos": {
-    "thumb": "fotos/p43-2-400.jpg",
+    "thumb": "fotos/p43-1-400.jpg",
     "site": [
      "fotos/p43-1.jpg",
      "fotos/p43-2.jpg",
@@ -1110,7 +1151,7 @@
     "nl": "steentjes als ondergrond. aan beide kanten groen tussen de plekken."
    },
    "fotos": {
-    "thumb": "fotos/p44-4-400.jpg",
+    "thumb": "fotos/p44-9-400.jpg",
     "site": [
      "fotos/p44-9.jpg",
      "fotos/p44-5.jpg",
