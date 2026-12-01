@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T19:02:19.664Z",
+ "bijgewerkt": "2026-12-01T19:44:14.510Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -65,7 +65,7 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras. dichtbij sanitair"
+    "nl": "Ruime plek aan het begin van de camping. Grotendeels steentjes, met een stukje gras. Dicht bij het sanitair."
    },
    "fotos": {
     "thumb": "fotos/p01-3-400.jpg",
@@ -128,7 +128,7 @@
     "noord": null
    },
    "oms": {
-    "nl": "Grote grasplek aan het begin van de camping. Niet bereikbaar met auto, kruiwagens bij parkeerplaats voor de spullen. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant. dichtbij sanitair."
+    "nl": "Grote grasplek aan het begin van de camping, met makkelijke toegang tot de beek. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen. Dicht bij het sanitair."
    },
    "fotos": {
     "thumb": "fotos/p02-3-400.jpg",
@@ -194,7 +194,7 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant"
+    "nl": "Ruime, lange grasplek aan het begin van de camping, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen."
    },
    "fotos": {
     "thumb": "fotos/p04-1-400.jpg",
@@ -256,7 +256,7 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek. de plek is hoger gelegen aan de beek.  geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. onze 2 schapen grazen overdag aan de overkant"
+    "nl": "Ruime, lange grasplek aan het begin van de camping, aan de beek. De plek ligt wat hoger dan het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen."
    },
    "fotos": {
     "thumb": "fotos/p06-4-400.jpg",
@@ -298,7 +298,7 @@
    ],
    "maat": "13x5",
    "oms": {
-    "nl": "Grote plek met steentjes als ondergrond, direct aan de beek, beek is makkelijk toegangkelijk. onze 2 schapen grazen overdag aan de overkant"
+    "nl": "Grote plek met steentjes, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen."
    },
    "fotos": {
     "thumb": "fotos/p08-2-400.jpg",
@@ -332,7 +332,7 @@
    ],
    "maat": "10x6.5",
    "oms": {
-    "nl": "Grote grindplek direct aan de bosrand."
+    "nl": "Grote plek met steentjes, direct aan de bosrand."
    },
    "fotos": {
     "thumb": "fotos/p09-4-400.jpg",
@@ -364,7 +364,7 @@
    ],
    "maat": "9x4.5",
    "oms": {
-    "nl": "Plek met redelijk stijle toegang, niet geschikt voor grotere/zware campers."
+    "nl": "Plek met een vrij steile oprit. Niet geschikt voor grote of zware campers."
    },
    "fotos": {
     "thumb": "fotos/p10-2-400.jpg",
@@ -397,7 +397,7 @@
    ],
    "maat": "6x4+5x4.5",
    "oms": {
-    "nl": "Plek die bestaat uit 2 delen. veel schaduw"
+    "nl": "Plek die uit twee delen bestaat. Veel schaduw."
    },
    "fotos": {
     "thumb": "fotos/p11-1-400.jpg",
@@ -429,7 +429,7 @@
    ],
    "maat": "10x6",
    "oms": {
-    "nl": "Zonnige plek bovenop een plateau. Vlakke toegang, achteruit inrijden."
+    "nl": "Zonnige plek boven op een plateau. Vlakke toegang; je rijdt de plek achteruit in."
    },
    "fotos": {
     "thumb": "fotos/p13-2-400.jpg",
@@ -484,7 +484,7 @@
    ],
    "maat": "10x7",
    "oms": {
-    "nl": "Ruim, omringd door groen, makkelijke toegang. Tegenover Plan B/afwas, dichtbij sanitair."
+    "nl": "Ruime plek, omringd door groen, met makkelijke toegang. Tegenover Plan B (afwas) en dicht bij het sanitair."
    },
    "fotos": {
     "thumb": "fotos/p17-2-400.jpg",
@@ -529,7 +529,7 @@
    ],
    "maat": "10x7",
    "oms": {
-    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Veel zon. Naast Plan B/afwas dichtbij sanitair."
+    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. Naast Plan B (afwas) en dicht bij het sanitair."
    },
    "fotos": {
     "thumb": "fotos/p19-1-400.jpg",
@@ -562,7 +562,7 @@
    ],
    "maat": "10x10",
    "oms": {
-    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Naast 1 van de 2 sanitair gebouwtjes. Dichtbij Plan B/ afwas. De dennenbomen waren te groot geworden dus deze zijn verwijderd hierdoor veel zon."
+    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. De grote dennen zijn weggehaald, dus je hebt hier veel zon. Naast een van de twee sanitairgebouwen en dicht bij Plan B (afwas)."
    },
    "fotos": {
     "thumb": "fotos/p20-umx4eud0hlu6-400.jpg",
@@ -611,7 +611,7 @@
    ],
    "maat": "",
    "oms": {
-    "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Naast een sanitair gebouw."
+    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Naast een sanitairgebouw."
    },
    "fotos": {
     "thumb": "fotos/p22-7-400.jpg",
@@ -645,7 +645,7 @@
    ],
    "maat": "",
    "oms": {
-    "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Vlakbij een sanitair gebouw."
+    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Dicht bij een sanitairgebouw."
    },
    "fotos": {
     "thumb": "fotos/p23-umx4evcpxswh-400.jpg",
@@ -678,7 +678,7 @@
    ],
    "maat": "7.5x5",
    "oms": {
-    "nl": "Veel schaduw, ligt beschut, veel groen eromheen. Naast deze plek loopt er een smal wandelpad direct de heuvel op het bos in. Verharde grond met steentjes. vlakbij sanitair gebouw."
+    "nl": "Beschutte plek met steentjes, veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw."
    },
    "fotos": {
     "thumb": "fotos/p24-2-400.jpg",
@@ -710,7 +710,7 @@
    ],
    "maat": "8x8",
    "oms": {
-    "nl": "Veel schaduw, ligt beschut, veel groen eromheen. Naast deze plek loopt er een smal wandelpad direct de heuvel op het bos in. vlakbij sanitair gebouw"
+    "nl": "Beschutte plek met veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw."
    },
    "fotos": {
     "thumb": "fotos/p25-2-400.jpg",
@@ -740,7 +740,7 @@
    ],
    "maat": "7x11",
    "oms": {
-    "nl": "Dit is de eerste plek op het autovrije gedeelte. Naast de plek is een laden en lossen plek voor de tentplekken deze is afgezet met een laag schapenhekje. De plek bestaat uit 2 hoogteniveau's. De plek voor je tent is .... x .... m."
+    "nl": "De eerste plek op het autovrije deel. De plek heeft twee niveaus. Ernaast ligt de laad- en losplek voor de tentplekken, afgezet met een laag schapenhekje."
    },
    "fotos": {
     "thumb": "fotos/p26-umx4ku0gkstx-400.jpg",
@@ -769,7 +769,7 @@
    ],
    "maat": "9x11",
    "oms": {
-    "nl": "Op het autovrije gedeelte."
+    "nl": "Op het autovrije deel."
    },
    "fotos": {
     "thumb": "fotos/p27-7-400.jpg",
@@ -798,7 +798,7 @@
    ],
    "maat": "8x11",
    "oms": {
-    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. Veel zon."
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
    },
    "fotos": {
     "thumb": "fotos/p28-2-400.jpg",
@@ -827,7 +827,7 @@
    ],
    "maat": "7x10",
    "oms": {
-    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. Veel zon."
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
    },
    "fotos": {
     "thumb": "fotos/p29-2-400.jpg",
@@ -874,7 +874,7 @@
    ],
    "maat": "7x15",
    "oms": {
-    "nl": "op het autovrije gedeelte. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje. aan 1 kant een heg tussen de buren."
+    "nl": "Plek op het autovrije deel, direct aan de beek. Aan één kant scheidt een heg je van de buren. Op de heuvel aan de boskant kun je een hangmat ophangen."
    },
    "fotos": {
     "thumb": "fotos/p31-3-400.jpg",
@@ -903,7 +903,7 @@
    ],
    "maat": "7x9",
    "oms": {
-    "nl": "op het autovrije gedeelte. Direct aan het beekje."
+    "nl": "Plek op het autovrije deel, direct aan de beek."
    },
    "fotos": {
     "thumb": "fotos/p32-5-400.jpg",
@@ -932,7 +932,7 @@
    ],
    "maat": "6x10",
    "oms": {
-    "nl": "op het autovrije gedeelte ena laatste plekje. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje."
+    "nl": "Voorlaatste plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
    },
    "fotos": {
     "thumb": "fotos/p33-2-400.jpg",
@@ -961,7 +961,7 @@
    ],
    "maat": "5.5x9",
    "oms": {
-    "nl": "op het autovrije gedeelte. laatste plek op de camping. Op de heuvel aan de boskant kan je een hangmat hangen. Direct aan het beekje."
+    "nl": "De laatste plek van de camping, op het autovrije deel en direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
    },
    "fotos": {
     "thumb": "fotos/p34-6-400.jpg",
@@ -1029,7 +1029,7 @@
    ],
    "maat": "6.5x6.5+5x5",
    "oms": {
-    "nl": "De plek heeft een gedeelte met bosgrond/steentjes als ondergrond (6,5 x 6,5) en een kleiner gedeelte met bosgrond/gras. 5x5. Je kan niet met je camper/caravan op het gras gedeelte komen. schaduwrijk"
+    "nl": "Schaduwrijke plek in twee delen: een stuk bosgrond met steentjes van 6,5 x 6,5 m en een kleiner stuk bosgrond met gras van 5 x 5 m. Met je camper of caravan kun je niet op het grasdeel."
    },
    "fotos": {
     "thumb": "fotos/p37-1-400.jpg",
@@ -1061,7 +1061,7 @@
    ],
    "maat": "",
    "oms": {
-    "nl": "Deze plek heeft een gedeelte met als ondergrond steentjes voor je auto/ camper en een gedeelte gras. schaduwrijk."
+    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras."
    },
    "fotos": {
     "thumb": "fotos/p38-3-400.jpg",
@@ -1093,7 +1093,7 @@
    ],
    "maat": "",
    "oms": {
-    "nl": "Deze plek heeft een gedeelte met als ondergrond steentjes voor je auto/ camper en een gedeelte gras. schaduwrijk."
+    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras."
    },
    "fotos": {
     "thumb": "fotos/p39-1-400.jpg",
@@ -1126,7 +1126,7 @@
    ],
    "maat": "12x6",
    "oms": {
-    "nl": "Aan beide kanten een heg. Veel schaduw. Bosgrond met steentjes."
+    "nl": "Plek op bosgrond met steentjes, met veel schaduw en aan beide kanten een heg."
    },
    "fotos": {
     "thumb": "fotos/p40-5-400.jpg",
@@ -1167,7 +1167,7 @@
    ],
    "maat": "10x7",
    "oms": {
-    "nl": "bosgrond/ gras als ondergrond aan beide kanten heg."
+    "nl": "Plek op bosgrond met gras, aan beide kanten een heg."
    },
    "fotos": {
     "thumb": "fotos/p42-1-400.jpg",
@@ -1199,7 +1199,7 @@
    ],
    "maat": "10x7.5",
    "oms": {
-    "nl": "verhard met steentjes. aan beide kanten heg."
+    "nl": "Plek met steentjes en aan beide kanten een heg."
    },
    "fotos": {
     "thumb": "fotos/p43-1-400.jpg",
@@ -1232,7 +1232,7 @@
    ],
    "maat": "10x9",
    "oms": {
-    "nl": "steentjes als ondergrond. aan beide kanten groen tussen de plekken."
+    "nl": "Plek met steentjes en aan beide kanten groen tussen jou en de buren."
    },
    "fotos": {
     "thumb": "fotos/p44-9-400.jpg",
@@ -1265,7 +1265,7 @@
    ],
    "maat": "10x8",
    "oms": {
-    "nl": "laatste plek die bereikbaar is met de auto. steentjes als ondergrond."
+    "nl": "Plek met steentjes; de laatste plek die je met de auto kunt bereiken."
    },
    "fotos": {
     "thumb": "fotos/p45-1-400.jpg",
