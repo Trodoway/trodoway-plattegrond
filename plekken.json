@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T17:02:30.559Z",
+ "bijgewerkt": "2026-12-01T19:02:19.664Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -165,6 +165,34 @@
     "vuurplaats"
    ],
    "maat": "",
+   "oppervlakte": 66.9,
+   "schets": {
+    "omtrek": "0.52,2.03 11.56,0 13.2,6.39 0,6.58",
+    "zijdes": [
+     11.2,
+     6.6,
+     13.2,
+     4.6
+    ],
+    "objecten": [
+     {
+      "s": "weg",
+      "p": "-3.77,9.22 -0.03,9.15 5.35,9.26 11.04,9.24 14.07,9.15 17.15,9.19"
+     },
+     {
+      "s": "stroom",
+      "p": "8.81,0.7"
+     }
+    ],
+    "beek": [
+     {
+      "b": 1.25,
+      "p": "-3.77,-1.16 -0.98,-0.97 1.81,-1.72 7.72,-2.45 10.83,-3.04 13.35,-3.76 15.58,-4.51"
+     }
+    ],
+    "rotatie": 0,
+    "noord": null
+   },
    "oms": {
     "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek, geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. makkelijke toegang tot de beek. onze 2 schapen grazen overdag aan de overkant"
    },
@@ -203,6 +231,30 @@
     "vuurplaats"
    ],
    "maat": "",
+   "oppervlakte": 60.7,
+   "schets": {
+    "omtrek": "0.09,0 12.58,1.16 12.83,5.31 0,5.44",
+    "zijdes": [
+     12.5,
+     4.2,
+     12.8,
+     5.4
+    ],
+    "objecten": [
+     {
+      "s": "weg",
+      "p": "-0.32,7.86 20.87,7.65"
+     }
+    ],
+    "beek": [
+     {
+      "b": 1.5,
+      "p": "-0.32,-2.57 3.26,-2.61 6.76,-2.31 9.45,-1.87 12.06,-2.13 14.8,-2.76 20.9,-3.11"
+     }
+    ],
+    "rotatie": 0,
+    "noord": null
+   },
    "oms": {
     "nl": "Ruime lange grasplek aan het begin van de camping. Aan de beek. de plek is hoger gelegen aan de beek.  geen toegang met de auto. Kruiwagens voor de spullen beschikbaar bij de parkeerplaats. onze 2 schapen grazen overdag aan de overkant"
    },
