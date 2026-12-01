@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T08:10:57.972Z",
+ "bijgewerkt": "2026-12-01T08:33:10.707Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -45,6 +45,25 @@
     "vuurschaal"
    ],
    "maat": "10.5x6.5",
+   "oppervlakte": 71.3,
+   "schets": {
+    "omtrek": "0.53,0.38 11.22,0 11.07,6.61 0,6.9",
+    "zijdes": [
+     10.7,
+     6.6,
+     11.1,
+     6.5
+    ],
+    "objecten": [
+     {
+      "s": "weg",
+      "p": "-6.91,8.81 -2.15,8.43 2.61,8.05 7.37,8.05 12.13,7.85 13.77,7.47"
+     }
+    ],
+    "beek": [],
+    "rotatie": 0,
+    "noord": null
+   },
    "oms": {
     "nl": "Ruime plek aan het begin van de camping. Grotendeels grindondergrond met wat gras. dichtbij sanitair"
    },
@@ -459,18 +478,8 @@
    "x": 0.4524,
    "y": 0.3186,
    "soort": "kampeerplek",
-   "boekbaar": true,
-   "ccId": 200524,
-   "acc": 193177,
+   "boekbaar": false,
    "tags": [
-    2943,
-    2944,
-    2947,
-    2949,
-    2952,
-    2954,
-    2960,
-    2,
     "vuurschaal"
    ],
    "maat": ""
