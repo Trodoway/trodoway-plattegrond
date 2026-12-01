@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T07:02:46.202Z",
+ "bijgewerkt": "2026-12-01T08:10:57.972Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -438,7 +438,21 @@
     2,
     "vuurschaal"
    ],
-   "maat": "10x10"
+   "maat": "10x10",
+   "oms": {
+    "nl": "De beek loopt langs deze plek, maar ligt hier lager dan de staanplaats. Naast 1 van de 2 sanitair gebouwtjes. Dichtbij Plan B/ afwas. Veel zon."
+   },
+   "fotos": {
+    "thumb": "fotos/p20-umx4eud0hlu6-400.jpg",
+    "site": [
+     "fotos/p20-1.jpg",
+     "fotos/p20-umx4eud0hlu6.jpg"
+    ],
+    "bewerkt": [
+     "fotos/p20-umx4eud0hlu6.jpg",
+     "fotos/p20-umx4eud0hlu6-400.jpg"
+    ]
+   }
   },
   {
    "nr": "21",
@@ -521,11 +535,11 @@
     "nl": "Deze plek bestaat uit 2 niveau's: langs het pad een verharde plek ... x ... meter. En dan heb je iets lager nog een groen strook direct aan de beek. Bij veel regen is deze strook drassig. Vlakbij een sanitair gebouw."
    },
    "fotos": {
-    "thumb": "fotos/p23-1-400.jpg",
+    "thumb": "fotos/p23-umx4evcpxswh-400.jpg",
     "site": [
-     "fotos/p23-1.jpg",
      "fotos/p23-2.jpg",
-     "fotos/p23-5.jpg"
+     "fotos/p23-5.jpg",
+     "fotos/p23-umx4evcpxswh.jpg"
     ]
    }
   },
