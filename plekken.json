@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-01T08:33:10.707Z",
+ "bijgewerkt": "2026-12-01T09:02:23.584Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -464,8 +464,8 @@
    "fotos": {
     "thumb": "fotos/p20-umx4eud0hlu6-400.jpg",
     "site": [
-     "fotos/p20-1.jpg",
-     "fotos/p20-umx4eud0hlu6.jpg"
+     "fotos/p20-umx4eud0hlu6.jpg",
+     "fotos/p20-1.jpg"
     ],
     "bewerkt": [
      "fotos/p20-umx4eud0hlu6.jpg",
@@ -479,6 +479,7 @@
    "y": 0.3186,
    "soort": "kampeerplek",
    "boekbaar": false,
+   "binnenkort": true,
    "tags": [
     "vuurschaal"
    ],
