@@ -1,6 +1,7 @@
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): versie "vuur" + plekschets in het plekvenster. Basis: klaar-voor-live/widget-plattegrond-boeken-2026-11-29-vuur.html =====
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): label "Bewerkte foto" + uitleg op foto's die in Plekkenbeheer als AI-bewerkt gemarkeerd zijn (plekken.json fotos.bewerkt). =====
 <!-- Basis: concept/widget-plattegrond-boeken-schets.html (vuur + plekschets). -->
+<!-- ===== CONCEPT v6 1-12-2026: v5 + kaart groter (desktop tot 1180 px breed, max. 86vh hoog; mobiel volle breedte) en bovenkant van de kaart weggesneden tot net boven de bovenste plekken (KAART_TOP 0.235). =====
 <!-- ===== CONCEPT v5 1-12-2026: v4 + tik naast de afbeelding sluit de lightbox, focus terug naar de opener. =====
 <!-- ===== CONCEPT v4 1-12-2026 (NIET LIVE): v3 + keuzekaders over het hele kader klikbaar. =====
 <!-- ===== CONCEPT v3 1-12-2026 (NIET LIVE): schets als knop "Vorm en maten" onder de titel en als laatste kaart in de fotogalerij (groot in de lightbox); geen fotootje in de kop; zonder de zin over stoken; binnenkort-tekst per soort. Basis: widget-plattegrond-boeken-2026-11-30-schets-aifoto.html =====
@@ -979,10 +980,10 @@ boot();
 @media(min-width:900px){#tdw-map .tm-main{grid-template-columns:minmax(0,1fr) 380px}}
 /* kaart */
 #tdw-map .tm-stage{position:relative}
-#tdw-map .tm-wrap{position:relative;width:min(100%,calc(82vh * .703));aspect-ratio:314.25/447;margin:0 auto;overflow:hidden;border-radius:12px;background:#2f6b45;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#tdw-map .tm-wrap{position:relative;width:min(100%,calc(86vh * 0.9190));aspect-ratio:314.25/341.95;margin:0 auto;overflow:hidden;border-radius:12px;background:#2f6b45;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 #tdw-map .tm-wrap.tm-zoomed{touch-action:none}
 #tdw-map .tm-wrap.tm-drag{cursor:grabbing}
-#tdw-map .tm-layer{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#tdw-map .tm-layer{position:absolute;left:0;top:0;width:100%;height:130.7190%;transform-origin:0 0;will-change:transform}
 #tdw-map .tm-layer img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 #tdw-map .tm-dot{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;margin:0;border:1px solid rgba(255,255,255,.55);background:transparent;cursor:pointer;box-shadow:none;transition:opacity .2s,box-shadow .2s}
 #tdw-map .tm-dot::before{content:"";position:absolute;inset:-35%;border-radius:50%}
@@ -996,7 +997,7 @@ boot();
 #tdw-map .tm-jaar{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(40,50,44,.45);cursor:help}
 #tdw-map .tm-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
 #tdw-map .tm-zoom button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.95);color:var(--fg);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-#tdw-map .tm-pinch{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(20,30,24,.75);color:#fff;font-size:.8rem;border-radius:999px;padding:4px 12px;pointer-events:none;white-space:nowrap}
+#tdw-map .tm-pinch{position:absolute;left:50%;top:auto;bottom:12px;transform:translateX(-50%);background:rgba(20,30,24,.75);color:#fff;font-size:.8rem;border-radius:999px;padding:4px 12px;pointer-events:none;white-space:nowrap}
 /* legenda: elk rondje is een uitsnede van de echte kaart met dezelfde stip-stijl erover */
 #tdw-map .tm-legend{margin:12px auto 0;max-width:720px;border:1px solid var(--bd);border-radius:12px;background:#fff}
 #tdw-map .tm-legend summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
@@ -1090,7 +1091,17 @@ boot();
 #tdw-map .tm-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;padding:0}
 #tdw-map .tm-err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.9rem}
 /* in de gecombineerde widget: zelfde breedte als het boekingsdeel, zonder eigen zoekbalk */
-#tdw-map{max-width:1040px;padding-top:0}
+#tdw-map{max-width:1180px;padding-top:0}
+@media(max-width:899px){#tdw-map .tm-wrap{width:calc(100% + 32px);max-width:none;margin:0 -16px;border-radius:0}}
+/* v6: plekvenster op desktop als pop-up boven de kaart; kaart krijgt de volle breedte */
+@media(min-width:900px){
+ #tdw-map .tm-main{grid-template-columns:minmax(0,1fr)}
+ #tdw-map .tm-panel{position:fixed;top:50%;left:50%;width:min(540px,calc(100vw - 48px));max-height:88vh;overflow:auto;z-index:9991;border:0;box-shadow:0 18px 50px rgba(0,0,0,.35);overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translate(-50%,-47%);transition:opacity .18s,transform .18s,visibility 0s linear .18s}
+ #tdw-map.tm-open .tm-panel{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .18s,transform .18s}
+ #tdw-map .tm-back{background:rgba(10,20,12,.55)}
+ #tdw-map.tm-open .tm-back{opacity:1;pointer-events:auto}
+ #tdw-map .tm-empty{display:none}
+}
 #tdw-map[hidden]{display:none}
 </style>
 <script>
@@ -1298,7 +1309,7 @@ function build(){
        '<div class="tm-pinch" id="tm-pinch">'+esc(T.pinch)+'</div></div>'+
        legendHtml(img)+'</div>'+
      '<ul class="tm-list" id="tm-list" hidden></ul>'+
-   '</div><div class="tm-back" id="tm-back"></div><aside class="tm-panel" id="tm-panel" aria-labelledby="tm-ph"><div class="tm-handle" id="tm-handle"></div><div id="tm-pbody"><p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p></div></aside></div>';
+   '</div><div class="tm-back" id="tm-back"></div><aside class="tm-panel" id="tm-panel" role="dialog" aria-labelledby="tm-ph"><div class="tm-handle" id="tm-handle"></div><div id="tm-pbody"><p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p></div></aside></div>';
   bind();if(window.tdwState)applyState(window.tdwState(),true);update();
   if(S.wantNr&&S.byNr[S.wantNr]&&(S.byNr[S.wantNr].boekbaar||isSoon(S.byNr[S.wantNr])))openPlace(S.byNr[S.wantNr],false);
   loadAvail()}
@@ -1396,11 +1407,11 @@ function renderPanel(){var p=S.sel,body=root.querySelector('#tm-pbody');if(!p||!
     (fire?'<div class="tm-tags tm-firetags">'+fire+'</div>':'')+
     (oms?'<p class="tm-oms">'+esc(oms)+'</p>':'')+
     (why?'<p class="tm-reason">'+esc(why)+'</p>':'')+btn}
-function openPlace(p,focus){if(window.tdwOnPick)window.tdwOnPick();S.lastFocus=document.activeElement;S.sel=p;loadMedia(p);renderPanel();root.classList.add('tm-open');update();
+function openPlace(p,focus){if(window.tdwOnPick)window.tdwOnPick();var af=document.activeElement;S.lastFocus=af&&af!==document.body&&root.contains(af)?af:root.querySelector('.tm-dot[data-nr="'+p.nr+'"]');S.sel=p;loadMedia(p);renderPanel();root.classList.add('tm-open');update();
   if(S.s>1)centerOn(p);
   if(focus!==false){var h=root.querySelector('#tm-ph');if(h)h.focus({preventScroll:true})}
-  if(window.innerWidth>=900){var pn=root.querySelector('#tm-panel');var r=pn.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight)pn.scrollIntoView({block:'nearest'})}}
-function closePanel(){root.classList.remove('tm-open');S.sel=null;root.querySelector('#tm-pbody').innerHTML='<p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p>';update();
+  root.querySelector('#tm-panel').setAttribute('aria-modal','true')}
+function closePanel(){root.classList.remove('tm-open');var pm=root.querySelector('#tm-panel');if(pm)pm.removeAttribute('aria-modal');S.sel=null;root.querySelector('#tm-pbody').innerHTML='<p class="tm-empty" id="tm-ph">'+esc(T.empty)+'</p>';update();
   if(S.lastFocus&&S.lastFocus.focus&&document.contains(S.lastFocus))S.lastFocus.focus({preventScroll:true})}
 
 /* ---------- lightbox ---------- */
@@ -1418,13 +1429,14 @@ function drawLb(){var d=root.querySelector('.tm-lb');if(!d)return;var L=S.lb,n=L
 function closeLb(){var d=root.querySelector('.tm-lb');if(d)d.remove();S.lb=null;var g=S.lbFrom&&document.contains(S.lbFrom)?S.lbFrom:root.querySelector('.tm-gal button');S.lbFrom=null;if(g)g.focus({preventScroll:true})}
 
 /* ---------- zoomen en slepen (zonder bibliotheek) ---------- */
+var KAART_TOP=0.235; // v6: deel van de kaart (bovenkant) dat niet getoond wordt
 function wrapEl(){return root.querySelector('#tm-wrap')}
 function apply(){var w=wrapEl();if(!w)return;var W=w.clientWidth,H=w.clientHeight;
   S.s=Math.max(1,Math.min(MAX_SCALE,S.s));S.tx=Math.min(0,Math.max(W*(1-S.s),S.tx));S.ty=Math.min(0,Math.max(H*(1-S.s),S.ty));
-  root.querySelector('#tm-layer').style.transform='translate('+S.tx+'px,'+S.ty+'px) scale('+S.s+')';
+  root.querySelector('#tm-layer').style.transform='translate('+S.tx+'px,'+(S.ty-KAART_TOP/(1-KAART_TOP)*H*S.s)+'px) scale('+S.s+')';
   w.classList.toggle('tm-zoomed',S.s>1.001);var pi=root.querySelector('#tm-pinch');if(pi)pi.style.display=S.s>1.001?'none':''}
 function zoomAt(f,cx,cy){var ns=Math.max(1,Math.min(MAX_SCALE,S.s*f)),k=ns/S.s;S.tx=cx-(cx-S.tx)*k;S.ty=cy-(cy-S.ty)*k;S.s=ns;apply()}
-function centerOn(p){var w=wrapEl();if(!w)return;S.tx=w.clientWidth/2-p.x*w.clientWidth*S.s;S.ty=w.clientHeight/2-p.y*w.clientHeight*S.s;apply()}
+function centerOn(p){var w=wrapEl();if(!w)return;S.tx=w.clientWidth/2-p.x*w.clientWidth*S.s;S.ty=w.clientHeight/2-(p.y-KAART_TOP)/(1-KAART_TOP)*w.clientHeight*S.s;apply()}
 function bindZoom(){var w=wrapEl(),pts={},start=null,moved=false;
   function rel(e){var r=w.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
   function snap(){var ids=Object.keys(pts);if(ids.length>=2){var a=pts[ids[0]],b=pts[ids[1]];return{n:2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,s:S.s,tx:S.tx,ty:S.ty}}
@@ -1454,17 +1466,20 @@ function bind(){
     if(t.hasAttribute('data-z')){var z=t.getAttribute('data-z'),w=wrapEl();if(z==='reset'){S.s=1;S.tx=0;S.ty=0;apply()}else zoomAt(z==='in'?1.6:1/1.6,w.clientWidth/2,w.clientHeight/2);return}
     if(t.getAttribute('data-act')==='vorm'){S.lbFrom=t;openLb(picsMet(S.sel).length-1);return}
     if(t.getAttribute('data-act')==='close'){closePanel();return}
-    if(t.getAttribute('data-act')==='book'){var bp=S.sel;if(window.innerWidth<900)closePanel();if(bp&&window.tdwBookPlace)window.tdwBookPlace(bp.ccId,bp.nr);return}
-    if(t.getAttribute('data-act')==='dates'){if(window.innerWidth<900)closePanel();if(window.tdwOpenDates)window.tdwOpenDates();return}
-    if(t.getAttribute('data-act')==='len'||t.getAttribute('data-act')==='equip'){var fid=t.getAttribute('data-act')==='len'?'tdw-len':'tdw-equip';if(window.innerWidth<900)closePanel();var fi=document.getElementById(fid);if(fi){fi.scrollIntoView({block:'center'});fi.focus()}return}
+    if(t.getAttribute('data-act')==='book'){var bp=S.sel;closePanel();if(bp&&window.tdwBookPlace)window.tdwBookPlace(bp.ccId,bp.nr);return}
+    if(t.getAttribute('data-act')==='dates'){closePanel();if(window.tdwOpenDates)window.tdwOpenDates();return}
+    if(t.getAttribute('data-act')==='len'||t.getAttribute('data-act')==='equip'){var fid=t.getAttribute('data-act')==='len'?'tdw-len':'tdw-equip';closePanel();var fi=document.getElementById(fid);if(fi){fi.scrollIntoView({block:'center'});fi.focus()}return}
     if(t.hasAttribute('data-lb')){var gal=t.closest('.tm-slits');
       // desktop: een smalle strook eerst openklappen; de open foto opent de lightbox
       if(gal&&window.innerWidth>=900&&!t.parentNode.classList.contains('tm-on')){gal.querySelectorAll('.tm-gi').forEach(function(x){var on=x===t.parentNode,b=x.querySelector('[data-lb]');x.classList.toggle('tm-on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});return}
       S.lbFrom=t;openLb(+t.getAttribute('data-lb'));return}
     if(t.hasAttribute('data-lbx')){closeLb();return}
     if(t.hasAttribute('data-lbs')){var L=S.lb,n=L.pics.length;L.i=(L.i+Number(t.getAttribute('data-lbs'))+n)%n;drawLb();return}});
-  root.querySelector('#tm-back').addEventListener('click',closePanel);
-  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){if(S.lb)closeLb();else if(S.sel)closePanel()}
+  (function(){var bk=root.querySelector('#tm-back'),q=null;bk.addEventListener('pointerdown',function(e){q={x:e.clientX,y:e.clientY}});
+    bk.addEventListener('pointerup',function(e){var a=q;q=null;if(a&&S.sel&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<10){closePanel();geenSpookklik()}});bk.addEventListener('pointercancel',function(){q=null})})();
+  document.addEventListener('keydown',function(ev){if(ev.key==='Tab'&&S.sel&&!S.lb&&root.classList.contains('tm-open')){var pn=root.querySelector('#tm-panel'),f=[].filter.call(pn.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"]),input,select,textarea'),function(x){return!x.disabled&&x.offsetParent!==null});
+      if(f.length){var a=f[0],z=f[f.length-1];if(!pn.contains(document.activeElement)){ev.preventDefault();a.focus()}else if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}}
+    if(ev.key==='Escape'){if(S.lb)closeLb();else if(S.sel)closePanel()}
     else if(S.lb&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')){var L=S.lb,n=L.pics.length;L.i=(L.i+(ev.key==='ArrowRight'?1:-1)+n)%n;drawLb()}});
   // bottom sheet naar beneden vegen om te sluiten
   var hd=root.querySelector('#tm-handle'),pn=root.querySelector('#tm-panel'),y0=null;
