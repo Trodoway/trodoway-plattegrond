@@ -1,6 +1,8 @@
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): versie "vuur" + plekschets in het plekvenster. Basis: klaar-voor-live/widget-plattegrond-boeken-2026-11-29-vuur.html =====
 <!-- ===== CONCEPT 30-11-2026 (NIET LIVE): label "Bewerkte foto" + uitleg op foto's die in Plekkenbeheer als AI-bewerkt gemarkeerd zijn (plekken.json fotos.bewerkt). =====
 <!-- Basis: concept/widget-plattegrond-boeken-schets.html (vuur + plekschets). -->
+<!-- ===== v8 1-12-2026: v7 + schaalbalk op lichte achtergrond + schets vult de galerijkaart (weg en beek tot de rand van de kaart). ===== -->
+<!-- ===== CONCEPT v7 1-12-2026: v6 + plekschets: weg en beek lopen door tot de rand van de tekening (alleen weergave). Niet live. ===== -->
 <!-- ===== CONCEPT v6 1-12-2026: v5 + kaart groter (desktop tot 1180 px breed, max. 86vh hoog; mobiel volle breedte) en bovenkant van de kaart weggesneden tot net boven de bovenste plekken (KAART_TOP 0.235). =====
 <!-- ===== CONCEPT v5 1-12-2026: v4 + tik naast de afbeelding sluit de lightbox, focus terug naar de opener. =====
 <!-- ===== CONCEPT v4 1-12-2026 (NIET LIVE): v3 + keuzekaders over het hele kader klikbaar. =====
@@ -25,13 +27,23 @@ function omtrek(s,px){var P=TDWSchets.pts(s.omtrek),c=TDWSchets.zwaartepunt(P),r
   var xs=P.map(function(q){return q[0]}),ys=P.map(function(q){return q[1]}),x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys),w=Math.max.apply(0,xs)-x0,h=Math.max.apply(0,ys)-y0,k=(px-4)/Math.max(w,h,.1),ox=(px-w*k)/2,oy=(px-h*k)/2;
   return'<svg viewBox="0 0 '+px+' '+px+'" width="'+px+'" height="'+px+'" aria-hidden="true" focusable="false"><path d="M'+P.map(function(q){return((q[0]-x0)*k+ox).toFixed(1)+' '+((q[1]-y0)*k+oy).toFixed(1)}).join('L')+'Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'}
 function knop(p,l,attr){var m=m2(p);return'<button type="button" class="tdw-vorm" '+attr+'>'+omtrek(p.schets,20)+'<span>'+esc(t(l,'knop'))+(m?' · '+esc(m):'')+'</span></button>'}
-function kaart(p,l,attr,cls){var m=m2(p);return'<div class="'+cls+' tdw-gs"><button type="button" '+attr+' aria-label="'+esc(t(l,'kaart')+(m?' ('+m+')':''))+'"><span class="tdw-gsv">'+TDWSchets.svg(p.schets,{lang:l,legenda:false})+'</span><span class="tdw-gcap">'+esc(t(l,'kaart'))+'</span></button></div>'}
+/* v8: de kaart tekent de schets op haar eigen maat (ResizeObserver), zodat hij de hele kaart vult en weg en beek tot de rand lopen.
+   Zonder ResizeObserver: vaste 4:3-tekening, bijgesneden tot de kaart (slice). Smalle dichte strookjes: midden van de tekening. */
+var REG={},nr=0,RO=null;
+function teken(el){var r=REG[el.getAttribute('data-tdwsk')];if(!r)return;var w=Math.round(el.clientWidth),h=Math.round(el.clientHeight);if(w<8||h<8)return;
+  var bw=Math.max(w,200),bh=Math.max(h,150),sl=bw+'x'+bh;if(el.getAttribute('data-tdwmaat')===sl)return;el.setAttribute('data-tdwmaat',sl);
+  el.innerHTML=TDWSchets.svg(r.s,{lang:r.l,legenda:false,breedte:bw,hoogte:bh,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}
+function volg(){if(RO||!window.ResizeObserver)return;var wacht=[],raf=0;RO=new ResizeObserver(function(es){es.forEach(function(e){if(wacht.indexOf(e.target)<0)wacht.push(e.target)});
+  if(!raf)raf=requestAnimationFrame(function(){raf=0;var l=wacht;wacht=[];l.forEach(function(el){if(document.contains(el))teken(el);else RO.unobserve(el)})})});
+  new MutationObserver(function(){document.querySelectorAll('.tdw-gsv[data-tdwsk]:not([data-tdwob])').forEach(function(el){el.setAttribute('data-tdwob','1');RO.observe(el)})}).observe(document.body,{childList:true,subtree:true})}
+function kaart(p,l,attr,cls){var m=m2(p),id='k'+(++nr);REG[id]={s:p.schets,l:l};if(nr>400){var oud='k'+(nr-400);delete REG[oud]}try{volg()}catch(e){}
+  return'<div class="'+cls+' tdw-gs"><button type="button" '+attr+' aria-label="'+esc(t(l,'kaart')+(m?' ('+m+')':''))+'"><span class="tdw-gsv" data-tdwsk="'+id+'">'+TDWSchets.svg(p.schets,{lang:l,legenda:false,breedte:400,hoogte:300,hoek:0}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')+'</span><span class="tdw-gcap">'+esc(t(l,'kaart'))+'</span></button></div>'}
 function groot(p,l,titel){return'<div class="tdw-lbs" role="img" aria-label="'+esc(t(l,'kaart'))+'">'+TDWSchets.svg(p.schets,{lang:l,titel:titel})+'</div>'}
 var css='.tdw-vorm{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 13px 6px 9px;border:1.5px solid #22693b;border-radius:999px;background:#e2efe4;color:#1d4d2c;font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;width:auto;height:auto;position:static}'+
  '.tdw-vorm:hover{background:#d2e7d6}.tdw-vorm:focus-visible{outline:2px solid #22693b;outline-offset:2px}.tdw-vorm svg{flex:none;display:block}'+
  '.tdw-gs{background:#f4f7f2!important;position:relative;cursor:zoom-in}'+
  '.tdw-gs>button{display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit;font:inherit;color:inherit}'+
- '.tdw-gsv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}.tdw-gsv svg{width:100%!important;height:100%!important;display:block}'+
+ '.tdw-gsv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}.tdw-gsv svg{width:100%!important;height:100%!important;display:block}'+
  '.tdw-gcap{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:#1d4d2c;border:1px solid #cfe0d3;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;white-space:nowrap;pointer-events:none}'+
  '@media(min-width:900px){#tdw-map .tm-slits .tm-gi:not(.tm-on) .tdw-gcap{display:none}#tdw-map .tm-slits .tm-gi.tdw-gs:not(.tm-on) .tdw-gsv{padding:0}}'+
  '@media(min-width:761px){#tdw-booking .tdw-slits .tdw-gi:not(.tdw-on) .tdw-gcap{display:none}#tdw-booking .tdw-slits .tdw-gi.tdw-gs:not(.tdw-on) .tdw-gsv{padding:0}}'+
@@ -112,6 +124,9 @@ return{heeft:heeft,m2:m2,knop:knop,kaart:kaart,groot:groot,t:t}})();
 /* TDWSchets - bovenaanzicht van een plek uit Plekschets-data (meters).
    Gedeeld door Plekkenbeheer (tool Plekschets) en de boekingswidget (plekvenster).
    Bron van waarheid: website/plattegrond/plekschets/schets.js; bouw.mjs plakt dit in beide pagina's.
+   v3 1-12-2026: weg en beek lopen in de tekening door tot de rand (alleen weergave, opgeslagen punten blijven gelijk).
+   v4 1-12-2026: schaalbalk op een lichte, half doorzichtige achtergrond; opties hoogte (vaste tekenhoogte, tekening
+   gecentreerd, voor de galerijkaart in de widget) en hoek (afronding, standaard 10).
    Data: {omtrek:[[x,y],..] m (y naar beneden), zijdes:[m], objecten:[{s,p:[[x,y],..],r?}], rotatie:graden, noord:graden|null, test:bool} */
 var TDWSchets=(function(){
 "use strict";
@@ -167,17 +182,35 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
   OB.forEach(function(x){if(!PUNT[x.s])return;var r=1;xs.push(Math.max(bx0,x.p[0][0]-r),Math.min(bx1,x.p[0][0]+r));ys.push(Math.max(by0,x.p[0][1]-r),Math.min(by1,x.p[0][1]+r))});
   if(OB.some(function(x){return!PUNT[x.s]})){xs.push(px0-Math.min(mg,2),px1+Math.min(mg,2));ys.push(py0-Math.min(mg,2),py1+Math.min(mg,2))}
   var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
-  var W=o.breedte||420,pad=30,top=s.test?26:6,maxH=o.maxHoogte||380;
+  var W=o.breedte||420,pad=30,top=s.test?26:6,vastH=o.hoogte>0?+o.hoogte:0,maxH=vastH?Math.max(2*pad+20,vastH-top):(o.maxHoogte||380);
   var k=Math.min((W-2*pad)/Math.max(1,x1-x0),(maxH-2*pad)/Math.max(1,y1-y0));
-  var bw=(x1-x0)*k,bh=(y1-y0)*k,ox=(W-bw)/2-x0*k,oy=top+pad-y0*k;
+  var bw=(x1-x0)*k,bh=(y1-y0)*k,ox=(W-bw)/2-x0*k,oy=top+pad-y0*k+(vastH?Math.max(0,(vastH-(top+bh+2*pad))/2):0);
   function X(p){return p[0]*k+ox}function Y(p){return p[1]*k+oy}
-  var H=top+bh+2*pad,out=[];
+  var H=vastH||top+bh+2*pad,out=[],rr=o.hoek!=null?Math.max(0,+o.hoek||0):10;
+  /* v3 (1-12-2026, Daniël): weg en beek lopen verder dan de plek, dus in de tekening door tot de rand.
+     Alleen weergave: eerste en laatste stuk van elke lijn worden in dezelfde richting verlengd en op de rand afgeknipt.
+     Richting = vanaf een punt ±2 m terug (stiftstreken bestaan uit veel kleine stapjes). Een verlenging stopt aan de plekrand.
+     Weg: stopt ook waar ze een andere weg raakt. Beek: een uiteinde waar de beek verderop al doorloopt (andere streek,
+     stuk weggegumd) wordt niet verlengd. Kader, schaal, m² en zijdes veranderen niet. */
+  var VER=Math.hypot(W,H)/k+1,wegB=Math.max(10,3*k)/k;
+  function br_(x){return x.s==='weg'?wegB:Math.max(3/k,x.b||1)}
+  function richting(p,eind){var n=p.length,a=eind?p[n-1]:p[0],tot=0,j,q=null;for(j=1;j<n;j++)tot+=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]);
+    var min=Math.min(2,0.3*tot);for(j=eind?n-2:1;j>=0&&j<n;j+=eind?-1:1){q=p[j];if(Math.hypot(a[0]-q[0],a[1]-q[1])>=min)break}
+    var d=q?Math.hypot(a[0]-q[0],a[1]-q[1]):0;return d>1e-6?[(a[0]-q[0])/d,(a[1]-q[1])/d]:null}
+  function raakt(x,a,u){var best=Infinity,bx=br_(x);OB.forEach(function(y){if(y===x||y.s!==x.s||PUNT[y.s])return;var tol=(bx+br_(y))/2,lo=Math.max(.3,bx/2);
+    for(var i=0;i<y.p.length;i++){var p=y.p[i],q=y.p[i+1]||p,n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/.25));
+      for(var j=0;j<=n;j++){var dx=p[0]+(q[0]-p[0])*j/n-a[0],dy=p[1]+(q[1]-p[1])*j/n-a[1],f=dx*u[0]+dy*u[1];if(f>lo&&f<best&&Math.abs(dx*u[1]-dy*u[0])<tol)best=f}}});return best}
+  function totPlek(a,u){var best=Infinity;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],ex=q[0]-p[0],ey=q[1]-p[1],den=u[0]*ey-u[1]*ex;if(Math.abs(den)<1e-9)continue;
+      var t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,s2=((p[0]-a[0])*u[1]-(p[1]-a[1])*u[0])/den;if(t>.05&&s2>=0&&s2<=1&&t<best)best=t}return best}
+  function verleng(x,eind){var p=x.p,a=eind?p[p.length-1]:p[0],u=richting(p,eind);if(!u)return null;
+    var r=raakt(x,a,u);if(x.s==='water'&&r<Infinity)return null;var L=Math.min(VER,r,totPlek(a,u));return L>.05?[a[0]+u[0]*L,a[1]+u[1]*L]:null}
+  OB.forEach(function(x){if(PUNT[x.s]||x.p.length<2)return;var b=verleng(x,false),e=verleng(x,true);x.d=(b?[b]:[]).concat(x.p,e?[e]:[])});
   // achtergrond
-  out.push('<rect x="0" y="0" width="'+W+'" height="__H__" rx="10" fill="'+C.bg+'"/>');
-  // clip zodat wegen/beken netjes binnen het kader blijven
-  var cid='tdws'+Math.random().toString(36).slice(2,8);
-  out.push('<clipPath id="'+cid+'"><rect x="4" y="'+(top+4)+'" width="'+(W-8)+'" height="'+(bh+2*pad-8)+'" rx="8"/></clipPath><g clip-path="url(#'+cid+')">');
-  function pad_(x){return x.p.length===1?'M'+X(x.p[0]).toFixed(1)+' '+Y(x.p[0]).toFixed(1)+'h0.1':'M'+x.p.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')}
+  out.push('<rect x="0" y="0" width="'+W+'" height="__H__" rx="'+rr+'" fill="'+C.bg+'"/>');
+  // clip: wegen/beken lopen tot de rand van de tekening (bovenhoeken rond; onderaan recht als de legenda eronder komt)
+  var cid='tdws'+Math.random().toString(36).slice(2,8),leg=o.legenda!==false;
+  out.push('<clipPath id="'+cid+'"><path d="M0 '+rr+'A'+rr+' '+rr+' 0 0 1 '+rr+' 0H'+(W-rr)+'A'+rr+' '+rr+' 0 0 1 '+W+' '+rr+(leg?'V'+H.toFixed(1)+'H0Z':'V'+(H-rr).toFixed(1)+'A'+rr+' '+rr+' 0 0 1 '+(W-rr)+' '+H.toFixed(1)+'H'+rr+'A'+rr+' '+rr+' 0 0 1 0 '+(H-rr).toFixed(1)+'Z')+'"/></clipPath><g clip-path="url(#'+cid+')">');
+  function pad_(x){var q=x.d||x.p;return q.length===1?'M'+X(q[0]).toFixed(1)+' '+Y(q[0]).toFixed(1)+'h0.1':'M'+q.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')}
   OB.filter(function(x){return x.s==='weg'&&x.p.length>1}).forEach(function(x){var d=pad_(x);
     lijnStijl('weg',k).forEach(function(st){out.push('<path d="'+d+'" fill="none" stroke="'+st.stroke+'" stroke-width="'+st.w.toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')})});
   // beek als stift: alle streken in één groep, zodat overlappen één egaal vlak geeft
@@ -185,11 +218,12 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
     W_.forEach(function(x){out.push('<path d="'+pad_(x)+'" fill="none" stroke="'+C.water+'" stroke-width="'+Math.max(3,x.b*k).toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round"/>')});
     out.push('</g><g opacity=".5">');W_.forEach(function(x){if(x.b*k>9)out.push('<path d="'+pad_(x)+'" fill="none" stroke="#cfe6f2" stroke-width="1.3" stroke-dasharray="5 7" stroke-linecap="round"/>')});out.push('</g>')}
   out.push('</g>');
+  if(leg&&OB.some(function(x){return x.d}))out.push('<path d="M0 '+H.toFixed(1)+'H'+W+'" stroke="#dbe3d8" stroke-width="1"/>');
   // plek
   out.push('<path d="M'+P.map(function(p){return X(p).toFixed(1)+' '+Y(p).toFixed(1)}).join('L')+'Z" fill="'+C.plek+'" stroke="'+C.rand+'" stroke-width="2.5" stroke-linejoin="round"/>');
   OB.filter(function(x){return x.s==='stroom'||x.s==='vuur'}).forEach(function(x){out.push(symbool(x.s,X(x.p[0]),Y(x.p[0])))});
   // obstakels (weg/beek en symbolen): staat een maat daarop, dan komt hij binnen de plek
-  var obst=[];OB.forEach(function(x){if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var i=0;i+1<x.p.length;i++){var a=[X(x.p[i]),Y(x.p[i])],b=[X(x.p[i+1]),Y(x.p[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
+  var obst=[];OB.forEach(function(x){if(PUNT[x.s]){obst.push([X(x.p[0]),Y(x.p[0]),24])}else for(var q_=x.d||x.p,i=0;i+1<q_.length;i++){var a=[X(q_[i]),Y(q_[i])],b=[X(q_[i+1]),Y(q_[i+1])],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);
     for(var j=0;j<=n;j++)obst.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,(x.s==='weg'?Math.max(10,3*k)/2:Math.max(3,(x.b||1)*k)/2)+8])}});
   function bots(x,y){return obst.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<o[2]})}
   // maten langs de zijdes
@@ -204,7 +238,8 @@ function svg(s,o){o=o||{};var lang=L[o.lang]?o.lang:'nl',T=L[lang];
   out.push('<text x="'+X(cc).toFixed(1)+'" y="'+Y(cc).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="'+C.rand+'" stroke="'+C.plek+'" stroke-width="4" paint-order="stroke" '+txt+'>± '+Math.round(A)+' m²</text>');
   // schaalbalk
   var stap=[1,2,5,10,20,50].filter(function(v){return v*k<=110}).pop()||1,sx=12,sy=top+18;
-  out.push('<g '+txt+' font-size="10.5" fill="'+C.mu+'"><path d="M'+sx+' '+(sy-4)+'v4h'+(stap*k).toFixed(1)+'v-4" fill="none" stroke="'+C.mu+'" stroke-width="1.5"/><text x="'+(sx+stap*k+5).toFixed(1)+'" y="'+sy+'" stroke="'+C.bg+'" stroke-width="3" paint-order="stroke">'+stap+' m</text></g>');
+  var sbw=stap*k+5+(String(stap).length+2)*6.2;
+  out.push('<g '+txt+' font-size="10.5" fill="'+C.mu+'"><rect x="'+(sx-6)+'" y="'+(sy-13)+'" width="'+(sbw+12).toFixed(1)+'" height="19" rx="5" fill="'+C.bg+'" fill-opacity=".82" stroke="#cfe0d3" stroke-opacity=".9" stroke-width="1"/><path d="M'+sx+' '+(sy-4)+'v4h'+(stap*k).toFixed(1)+'v-4" fill="none" stroke="'+C.mu+'" stroke-width="1.5"/><text x="'+(sx+stap*k+5).toFixed(1)+'" y="'+sy+'" stroke="'+C.bg+'" stroke-width="3" paint-order="stroke">'+stap+' m</text></g>');
   // noordpijl
   if(s.noord!=null&&isFinite(s.noord)){var na=(+s.noord+rot),nx0=W-22,ny0=top+24;
     out.push('<g transform="translate('+nx0+' '+ny0+') rotate('+na.toFixed(1)+')"><circle r="13" fill="#fff" fill-opacity=".85" stroke="'+C.mu+'" stroke-width="1"/><path d="M0-10 5 4 0 1-5 4z" fill="'+C.tekst+'"/></g><text x="'+nx0+'" y="'+(ny0+27)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+C.mu+'" '+txt+'>N</text>')}
