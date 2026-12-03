@@ -515,7 +515,7 @@ var PREF_PRODUCT=213755;
 var MAX_GUESTS={adults:6,children:4};             // per leeftijdscategorie, overige: 4
 var CAL_MONTHS=12, CAL_DAYS=[1,2,3,4,5,6,7];       // beschikbaarheid in de kalender
 /* ---------- uitleg bij extra's (optie-id uit camping.care, of herkenning op naam) ---------- */
-var TENT_IMG='https://camping-tro-do-way.odoo.com/web/image/2013-eed65f9f/IMG_0128.jpg';   // <- plak hier de link naar de foto van het bijzettentje (bv. uit de Odoo-mediabibliotheek)
+var TENT_IMG='https://www.trodoway.be/f/bijzettentje-1008.webp';   // <- plak hier de link naar de foto van het bijzettentje (bv. uit de Odoo-mediabibliotheek)
 var OPT_INFO={
   tent:{ids:[28523],re:/bijzettent|petite tente|small tent|extra tent/i,img:TENT_IMG},
   dog:{ids:[25128],re:/hond|chien|dog/i,list:['Akita Inu','American Staffordshire Terrier','Bandog(ge)','Bull Terrier','Dogue Argentin (Dogo Argentino)','Dogue de Bordeaux','Staffordshire Bull Terrier (English Terrier)','Mâtin Brésilien (Fila Brasileiro)','Mastiff (alle herkomsten)','Pit Bull Terrier','Rhodesian Ridgeback','Rottweiler','Tosa Inu']}};
@@ -818,6 +818,8 @@ function submit(){
   S.error='';S.busy=true;render();
   api('v21','POST','/reservations',undefined,body).then(function(r){
     if(!r||!r.id||!r.meta||!r.meta.hash)throw new Error(T.err);
+    // eigen cookieloze meting op de nieuwe site (alleen kanaal, land, regio; postcode wordt in de browser omgezet naar een regio en niet verstuurd)
+    try{if(window.tdwMeet)window.tdwMeet('booking-request',{type:S.equip,land:S.values.country,postcode:S.values.zipcode})}catch(e){}
     window.location.href=HOSTED+'/'+S.slug+'/reservations/'+r.id+'/'+r.meta.hash}).catch(fail)}
 
 /* ---------- weergave ---------- */
