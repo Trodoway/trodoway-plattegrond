@@ -21,7 +21,8 @@
 /* TDWVorm - plekschets als knop "Vorm en maten" + laatste galerijkaart + groot in de lightbox (concept v3 1-12-2026).
    Gedeeld door boekingsdeel en plattegrond. bouw-zonderthumb.mjs plakt dit in de widget. */
 var TDWVorm=(function(){
-var T={nl:{knop:'Vorm en maten',kaart:'Plattegrond van de plek'},fr:{knop:'Forme et dimensions',kaart:'Plan de l’emplacement'},en:{knop:'Shape and size',kaart:'Pitch layout'}};
+var T={nl:{knop:'Vorm en maten',kaart:'Plattegrond van de plek'},fr:{knop:'Forme et dimensions',kaart:'Plan de l’emplacement'},en:{knop:'Shape and size',kaart:'Pitch layout'},
+ de:{knop:'Form und Größe',kaart:'Form des Stellplatzes'}};
 function t(l,k){return(T[l]||T.en)[k]}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function heeft(p){return!!(p&&p.schets&&p.schets.omtrek&&window.TDWSchets&&TDWSchets.pts(p.schets.omtrek).length>2)}
@@ -478,12 +479,14 @@ var PLEK_DATA='https://trodoway.github.io/trodoway-plattegrond/';   // Plekkenbe
 var SHOW_PLACES=false;   // de plekkeuze gebeurt op de kaart
 var CH={nl:{noprefTxt:'Wij kiezen een mooie plek die bij je kampeermiddel past. Geen toeslag.',go:'Ga verder',self:'Zelf mijn plek kiezen',selfTxt:'+ {p} per verblijf. Tik hieronder op een groene plek op de kaart.',selfTxt0:'Tik hieronder op een groene plek op de kaart.',back:'← Terug naar de kaart',noHut:'De Tentes Légendaires (ingerichte huurtenten) zijn nog niet te boeken, ze komen binnenkort. Heb je zelf kampeermateriaal? Kies het dan hierboven.'},
   fr:{noprefTxt:'Nous choisissons un bel emplacement adapté à ton équipement. Sans supplément.',go:'Continuer',self:'Choisir moi-même mon emplacement',selfTxt:'+ {p} par séjour. Touche un emplacement vert sur le plan ci-dessous.',selfTxt0:'Touche un emplacement vert sur le plan ci-dessous.',back:'← Retour au plan',noHut:'Les Tentes Légendaires (tentes équipées à louer) ne sont pas encore réservables, elles arrivent bientôt. Tu as ton propre matériel? Choisis-le ci-dessus.'},
-  en:{noprefTxt:'We pick a nice pitch that suits your camping gear. No surcharge.',go:'Continue',self:'Choose my own pitch',selfTxt:'+ {p} per stay. Tap a green pitch on the map below.',selfTxt0:'Tap a green pitch on the map below.',back:'← Back to the map',noHut:'The Tentes Légendaires (furnished rental tents) are not bookable yet, they are coming soon. Have your own gear? Choose it above.'}};
+  en:{noprefTxt:'We pick a nice pitch that suits your camping gear. No surcharge.',go:'Continue',self:'Choose my own pitch',selfTxt:'+ {p} per stay. Tap a green pitch on the map below.',selfTxt0:'Tap a green pitch on the map below.',back:'← Back to the map',noHut:'The Tentes Légendaires (furnished rental tents) are not bookable yet, they are coming soon. Have your own gear? Choose it above.'},
+ de:{noprefTxt:'Wir suchen einen schönen Platz aus, der zu Ihrer Campingausrüstung passt. Ohne Aufpreis.',go:'Weiter',self:'Ich wähle meinen Platz selbst',selfTxt:'+ {p} pro Aufenthalt. Tippen Sie unten auf der Karte auf einen grünen Platz.',selfTxt0:'Tippen Sie unten auf der Karte auf einen grünen Platz.',back:'← Zurück zur Karte',noHut:'Die Tentes Légendaires (eingerichtete Mietzelte) sind noch nicht buchbar, sie kommen bald. Haben Sie eigene Ausrüstung? Wählen Sie sie oben aus.'}};
 function CHT(){return CH[lang]||CH.en}
 var PK={nl:{view:'Bekijk deze plek',pick:'Kies deze plek',picked:'Gekozen',soort:{kampeerplek:'Kampeerplek',tentplek:'Tentplek',hut:'Tente Légendaire',jaarplaats:'Jaarplaats'},photos:'Foto’s volgen binnenkort.',photo:'Foto {n} van {m}'},
   fr:{view:'Voir cet emplacement',pick:'Choisir cet emplacement',picked:'Choisi',soort:{kampeerplek:'Emplacement camping',tentplek:'Emplacement tente',hut:'Tente Légendaire',jaarplaats:'Emplacement à l’année'},photos:'Photos bientôt disponibles.',photo:'Photo {n} sur {m}'},
-  en:{view:'View this pitch',pick:'Choose this pitch',picked:'Chosen',soort:{kampeerplek:'Camping pitch',tentplek:'Tent pitch',hut:'Tente Légendaire',jaarplaats:'Seasonal pitch'},photos:'Photos coming soon.',photo:'Photo {n} of {m}'}};
-var LANGS=['nl','fr','en'];
+  en:{view:'View this pitch',pick:'Choose this pitch',picked:'Chosen',soort:{kampeerplek:'Camping pitch',tentplek:'Tent pitch',hut:'Tente Légendaire',jaarplaats:'Seasonal pitch'},photos:'Photos coming soon.',photo:'Photo {n} of {m}'},
+ de:{view:'Diesen Platz ansehen',pick:'Diesen Platz wählen',picked:'Gewählt',soort:{kampeerplek:'Stellplatz',tentplek:'Zeltplatz',hut:'Tente Légendaire',jaarplaats:'Dauerstellplatz'},photos:'Fotos folgen bald.',photo:'Foto {n} von {m}'}};
+var LANGS=['nl','fr','en','de'];
 var lang=(document.documentElement.lang||'nl').slice(0,2).toLowerCase();
 if(LANGS.indexOf(lang)<0)lang='en';
 
@@ -506,7 +509,8 @@ var WARN_TAGS={2956:1,2957:1};
 var FIRE_TAGS=['vuurplaats','vuurschaal'];
 var FIRE_T={nl:{vuurplaats:'vaste vuurplaats',vuurschaal:'vuurschaal te leen'},
  fr:{vuurplaats:'emplacement feu fixe',vuurschaal:'brasero à emprunter'},
- en:{vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'}};
+ en:{vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'},
+ de:{vuurplaats:'feste Feuerstelle',vuurschaal:'Feuerschale zum Ausleihen'}};
 function fireHtml(tags,chipCls){var L=FIRE_T[lang]||FIRE_T.en,t=(tags||[]).filter(function(x){return FIRE_TAGS.indexOf(x)>=0});if(!t.length)return'';
   return'<div class="'+chipCls+'s tdw-fire">'+FIRE_TAGS.filter(function(k){return t.indexOf(k)>=0}).map(function(k){return'<span class="'+chipCls+' tdw-firechip">'+esc(L[k])+'</span>'}).join('')+'</div>'}
 // Toeslag voorkeursplek: product 213755 in camping.care (€ 15, 1x per verblijf). Moet als optie aan de accommodaties gekoppeld zijn;
@@ -529,7 +533,10 @@ fr:{title:'Réserve ton emplacement',arr:'Arrivée',dep:'Départ',equip:'Équipe
   tag:{2952:'au bord du ruisseau',2953:'ombragé',2954:'ensoleillé',2955:'abrité',2956:'accès en pente raide',2957:'pas accessible en voiture',2958:'herbe',2959:'gravier',2960:'sol forestier',2:'électricité'}},
 en:{title:'Book your pitch',arr:'Arrival',dep:'Departure',equip:'Camping gear',len:'Length (m)',lenHint:'caravan incl. drawbar',search:'Search',choose:'Choose',none:'No free pitch fits your camping gear on these dates.',na:'Not available',nofit:'No suitable pitch free',fit1:'1 suitable pitch free',fit:'{n} suitable pitches free',nights:'{n} nights',night:'1 night',from:'from',back:'← Other dates or accommodation',place:'Choose your pitch',nopref:'No preference',noprefsub:'we pick a nice pitch for you',mustPick:'With a {e} you choose your own pitch, so we know for sure it fits.',pickPlace:'Please choose your pitch first.',pitch:'Pitch',maxLen:'max. {n} m',photos:'{n} photos',opts:'Extras',details:'Your details',sum:'Summary',total:'Total',book:'Send your request',bookNote:'You don’t pay anything yet. Next you’ll see the overview of your request at camping.care. We check that your camping gear fits the pitch and confirm your stay by e-mail as soon as possible. That e-mail contains the payment link.',req:'Please fill in all required fields.',dates:'Please choose an arrival and departure date first.',order:'The departure date must be after the arrival date.',chooseEquip:'Please choose your camping gear.',enterLen:'Please enter the length of your {e}.',tooLong:'Our campsite fits campervans and caravans up to {n} m.',err:'Something went wrong. Please try again.',host:'The booking module only works on www.trodoway.be.',load:'One moment…',yes:'Yes',no:'No',sel:'Choose…',incl:'Included',pn:'per night',close:'Close',more:'Read more',less:'Show less',calLoad:'Loading availability…',allOrigins:'(all origins)',info:{power:{"title":"Electricity on your pitch","text":"Every pitch has a 6 A electricity connection with a CEE plug, good for about 1300 watts. You can rent adapters and extension cables for €2 per day.","after":"3 kWh per night is included per pitch. We add this up over your whole stay, so for 4 nights you have 12 kWh. If you use more, we charge €0.60 per extra kWh. Because we’re off-grid, you can’t charge an electric car here.","line":"Our pitches include 3 kWh per night.","link":"More about electricity"},tent:{short:'Max. 1 small tent per pitch, no standing height.',link:'View photo',title:'Extra small tent',text:'You may put up one small extra tent on your pitch. It must be a low tent, without standing height.'},dog:{short:'Max. 2 per pitch. Note: some breeds only after consultation.',link:'Which breeds?',title:'Dogs',text:'Some dog breeds are only allowed on our campsite after consultation:',after:'Is your dog one of these breeds? Please contact us before booking.'}},
   e:{tent:'Tent',camper:'Campervan',caravan:'Caravan',rooftop:'Rooftop tent',folding:'Folding trailer',hammock:'Hammock',none:'None, I’m renting a tent'},
-  tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity'}}
+  tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity'}},
+ de:{title:'Buchen Sie Ihren Platz',arr:'Anreise',dep:'Abreise',equip:'Campingausrüstung',len:'Länge (m)',lenHint:'Wohnwagen inkl. Deichsel',search:'Suchen',choose:'Wählen',none:'An diesen Daten ist kein freier Platz für Ihre Campingausrüstung verfügbar.',na:'Nicht verfügbar',nofit:'Kein passender Platz frei',fit1:'1 passender Platz frei',fit:'{n} passende Plätze frei',nights:'{n} Nächte',night:'1 Nacht',from:'ab',back:'← Andere Daten oder Unterkunft',place:'Wählen Sie Ihren Platz',nopref:'Keine Vorliebe',noprefsub:'wir suchen einen schönen Platz für Sie aus',mustPick:'Mit Ihrer Ausrüstung ({e}) wählen Sie Ihren Platz selbst, damit wir sicher wissen, dass er passt.',pickPlace:'Bitte wählen Sie zuerst Ihren Platz.',pitch:'Platz',maxLen:'max. {n} m',photos:'{n} Fotos',opts:'Extras',details:'Ihre Angaben',sum:'Zusammenfassung',total:'Gesamt',book:'Anfrage senden',bookNote:'Sie bezahlen jetzt noch nichts. Als Nächstes sehen Sie die Übersicht Ihrer Anfrage bei camping.care. Wir prüfen, ob Ihre Campingausrüstung auf den Platz passt, und bestätigen Ihren Aufenthalt so schnell wie möglich per E-Mail. In dieser E-Mail steht der Zahlungslink.',req:'Bitte füllen Sie alle Pflichtfelder aus.',dates:'Bitte wählen Sie zuerst ein An- und Abreisedatum.',order:'Das Abreisedatum muss nach dem Anreisedatum liegen.',chooseEquip:'Bitte wählen Sie Ihre Campingausrüstung.',enterLen:'Bitte geben Sie die Länge ein ({e}).',tooLong:'Auf unseren Campingplatz passen Wohnmobile und Wohnwagen bis {n} m.',err:'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',host:'Das Buchungsmodul funktioniert nur auf www.trodoway.be.',load:'Einen Moment…',yes:'Ja',no:'Nein',sel:'Auswählen…',incl:'Inklusive',pn:'pro Nacht',close:'Schließen',more:'Mehr lesen',less:'Weniger anzeigen',calLoad:'Verfügbarkeit wird geladen…',allOrigins:'(alle Herkünfte)',info:{power:{"title":"Strom auf Ihrem Platz","text":"Jeder Platz hat einen Stromanschluss mit 6 A und CEE-Stecker, gut für etwa 1300 Watt. Adapter und Verlängerungskabel können Sie für 2 € pro Tag mieten.","after":"Pro Platz sind 3 kWh pro Nacht inbegriffen. Wir rechnen das über Ihren ganzen Aufenthalt zusammen, bei 4 Nächten haben Sie also 12 kWh. Verbrauchen Sie mehr, berechnen wir 0,60 € pro zusätzlicher kWh. Weil wir netzunabhängig sind, können Sie hier kein Elektroauto laden.","line":"Unsere Plätze enthalten 3 kWh pro Nacht.","link":"Mehr über Strom"},tent:{short:'Max. 1 kleines Zelt pro Platz, ohne Stehhöhe.',link:'Foto ansehen',title:'Beistellzelt',text:'Sie dürfen ein kleines zusätzliches Zelt auf Ihrem Platz aufstellen. Es muss ein niedriges Zelt sein, ohne Stehhöhe.'},dog:{short:'Max. 2 pro Platz. Achtung: einige Rassen nur nach Absprache.',link:'Welche Rassen?',title:'Hunde',text:'Einige Hunderassen sind auf unserem Campingplatz nur nach Absprache erlaubt:',after:'Gehört Ihr Hund zu diesen Rassen? Bitte nehmen Sie vor der Buchung Kontakt mit uns auf.'}},
+  e:{tent:'Zelt',camper:'Wohnmobil',caravan:'Wohnwagen',rooftop:'Dachzelt',folding:'Faltcaravan',hammock:'Hängematte',none:'Keine, ich miete ein Zelt'},
+  tag:{2952:'am Bach',2953:'Schatten',2954:'sonnig',2955:'geschützt',2956:'steile Zufahrt',2957:'nicht mit dem Auto erreichbar',2958:'Rasen',2959:'Kies',2960:'Waldboden',2:'Strom'}}
 }[lang];
 T.inclTax={nl:'incl. toeristenbelasting',fr:'taxe de séjour incluse',en:'incl. tourist tax'}[lang];
 T.wantNote={nl:'Je hebt plek {n} gekozen op de plattegrond. Vul hierboven aan wat nog ontbreekt, dan zoeken we meteen.',fr:'Tu as choisi l\u2019emplacement {n} sur le plan. Complète ce qui manque ci-dessus et nous cherchons tout de suite.',en:'You picked pitch {n} on the site map. Fill in what\u2019s still missing above and we\u2019ll search straight away.'}[lang];
@@ -557,7 +564,7 @@ function eName(k){return T.e[k]||k}
 var root=document.getElementById('tdw-booking');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function plain(s){var d=document.createElement('div');d.innerHTML=String(s||'');return(d.textContent||'').trim()}
-function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&o.translations[lang];return(x&&(x[f]||x.description||x.name))||''}
+function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&(o.translations[lang]||(lang==='de'&&o.translations.en));return(x&&(x[f]||x.description||x.name))||''}
 var money;function eur(v){if(!money)money=new Intl.NumberFormat(lang,{style:'currency',currency:S.currency||'EUR'});return money.format(Number(v)||0)}
 function htmlText(s){s=String(s||'');if(!/[<&]/.test(s))return s.trim();var d=document.createElement('div');d.innerHTML=s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h[1-6])>/gi,'\n');return(d.textContent||'').replace(/\n{3,}/g,'\n\n').trim()}
 function iso(d){return d.toISOString().slice(0,10)}
@@ -595,7 +602,7 @@ var S={adminId:null,adminUid:null,slug:null,currency:'EUR',ageTables:[],guests:{
     setTimeout(function(){if(S.jumping&&S.view==='search'){S.jumping=false;render()}},25000)}})();
 
 function ageParam(){return JSON.stringify(S.ageTables.map(function(a){return{id:a.id,count:S.guests[a.id]||0}}))}
-function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'}}[lang];n=(m&&m[n])||n;
+function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'},de:{Adults:'Erwachsene',Children:'Kinder'}}[lang];n=(m&&m[n])||n;
   var to=Number(a.age_to)||0;return n+' ('+(to?a.age_from+'–'+to:a.age_from+'+')+')'}
 
 /* ---------- plekken en tags ---------- */
@@ -729,7 +736,7 @@ function doSearch(){
   if(nightsBetween(S.arrival,S.departure)<1){S.error=T.order;return render()}
   if(!S.equip){S.error=T.chooseEquip;return render()}
   if(NEEDS_LEN[S.equip]){var L=guestLen();
-    if(!L){S.error=T.enterLen.replace('{e}',eName(S.equip).toLowerCase());return render()}
+    if(!L){S.error=T.enterLen.replace('{e}',(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase()));return render()}
     if(L>MAX_LEN+1e-9){S.error=t('tooLong',num(MAX_LEN));return render()}}
   var cats=S.ageTables.filter(function(a){return S.guests[a.id]>0}).map(function(a){return{id:a.category,count:String(S.guests[a.id])}});
   S.busy=true;S.results=null;S.avail={};render();
@@ -814,7 +821,7 @@ function submit(){
     else if(f.category==='system')mt[f.key]=v;else mt.meta[f.key]=v});
   if(missing){S.error=T.req;render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'});return}
   var body={main_traveler:mt,co_travelers:[],accommodation_id:S.acc.numeric_id,calculation_id:S.cart.calculation_id,calculation_draft_id:S.cart.calculation_draft_id,
-    place_id:S.placeId||null,status:'pending',source:'online',language:lang,license_plate:top.license_plate||null,note_guest:top.note_guest||null,meta:meta};
+    place_id:S.placeId||null,status:'pending',source:'online',language:lang==='de'?'en':lang,license_plate:top.license_plate||null,note_guest:top.note_guest||null,meta:meta};
   S.error='';S.busy=true;render();
   api('v21','POST','/reservations',undefined,body).then(function(r){
     if(!r||!r.id||!r.meta||!r.meta.hash)throw new Error(T.err);
@@ -912,7 +919,7 @@ function searchBar(){
   return h+'</div>'+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
 // wat ontbreekt nog om vanzelf te zoeken? (geen Zoek-knop meer, Daniël 29-11-2026)
 function need(){if(S.busy||S.results||S.error)return'';if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
-  if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',eName(S.equip).toLowerCase());return''}
+  if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase()));return''}
 
 function placeCard(p,on){
   var info=placeInfo(p),tags=tagsOf(p),m=plekPics(p),chips='';
@@ -982,7 +989,7 @@ function render(){
     h+='<p><button class="tdw-link" id="tdw-back">'+esc(CHT().back)+'</button></p><div class="tdw-grid"><div>';
     if(SHOW_PLACES&&S.places.length){
       h+='<h3>'+esc(T.place)+'</h3>';
-      if(!noprefOk)h+='<p class="tdw-note">'+esc(T.mustPick.replace('{e}',eName(S.equip).toLowerCase()))+'</p>';
+      if(!noprefOk)h+='<p class="tdw-note">'+esc(T.mustPick.replace('{e}',(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())))+'</p>';
       var po=prefOption(),fee=po&&Number(po.type_amount)?eur(po.type_amount):'';
       if(fee)h+='<p class="tdw-note">'+T.prefFee.replace('{p}',esc(fee))+'</p>';   // vaste tekst met <strong>, bedrag ge-escaped
       h+='<div class="tdw-places">';
@@ -1226,7 +1233,7 @@ var DATA_URL=(root.getAttribute('data-src')||'').replace(/\/?$/,'/');   // waar 
 var MOCK=root.getAttribute('data-mock')||'';                            // ALLEEN voor de lokale test: nep-beschikbaarheid
 var KEY='pub_bGl2ZS1hZG1fZmEwNWMyMjhmYmFlNDI4Zjg4ZjdjNWI1Yzc3OTMzZTctdXNyX29TV2JzM1dGN2lNYnpDOGRyYVhQeGlBRUNiZjEtb3I5YkZDWjhoU0pFaHFjTDVRZ2o4Wk5lRjY4b2VEUUEtYXBpX2M0ZjQzMjM3MTU1MTRjZGFhMjI3ZTI5NTdjZDY3ZDY1'; // openbare sleutel, alleen geldig op trodoway.be
 var API='https://api.camping.care';
-var LANGS=['nl','fr','en'];
+var LANGS=['nl','fr','en','de'];
 var lang=(document.documentElement.lang||'nl').slice(0,2).toLowerCase();if(LANGS.indexOf(lang)<0)lang='en';
 var MAX_SCALE=5;
 
@@ -1298,7 +1305,24 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
  suits:'Suitable for:',maxLen:'campervans and caravans up to {n} m',fee:'+ {p} per stay',equipFirst:'Choose your camping gear first',book:'Book this pitch',pickFirst:'Choose your dates first',lenFirst:'Enter the length of your {e} first',other:'Choose other dates',
  why:{equip:'This pitch is not suitable for a {e}.',car:'This pitch cannot be reached by car.',len:'Campervans and caravans up to {n} m fit here.',hut:'This is a furnished tent for rent. Choose “None, I’m renting a tent” as camping gear.',rent:'You are renting a tent: choose one of the Tentes Légendaires (tent icon).',rentSoon:'You want to rent a tent, but the Tentes Légendaires are not bookable yet. They are coming soon.',soon:'This Tente Légendaire is coming soon. Not bookable yet.',soonPlek:'This new pitch is coming soon. Not bookable yet.',later:'This pitch is bookable from {d}.',bezet:'This pitch is not free on your dates.'},
  e:{tent:'Tent',camper:'Campervan',caravan:'Caravan',rooftop:'Rooftop tent',folding:'Folding trailer',hammock:'Hammock',none:'None, I’m renting a tent'},
- tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity',vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'},dataErr:'The site map could not be loaded.'}
+ tag:{2952:'by the stream',2953:'shade',2954:'sunny',2955:'sheltered',2956:'steep access',2957:'no car access',2958:'grass',2959:'gravel',2960:'forest floor',2:'electricity',vuurplaats:'fixed fire pit',vuurschaal:'fire bowl to borrow'},dataErr:'The site map could not be loaded.'},
+ de:{title:'Lageplan',intro:'Tippen Sie auf einen Platz auf der Karte, um Fotos und Merkmale zu sehen.',arr:'Anreise',dep:'Abreise',equip:'Campingausrüstung',sel:'Auswählen…',len:'Länge (m)',lenHint:'Wohnwagen inkl. Deichsel',search:'Suchen',adults:'Erwachsene',children:'Kinder',
+ pickDates:'Wählen Sie Ihre Daten, um zu sehen, was frei ist.',loading:'Verfügbarkeit wird geladen…',nFree:'{n} Plätze frei',nFit:'{n} passende Plätze frei',oneFit:'1 passender Platz frei',noneFit:'An diesen Daten ist kein passender Platz frei.',
+ order:'Das Abreisedatum muss nach dem Anreisedatum liegen.',past:'Bitte wählen Sie ein Anreisedatum ab heute.',onlySite:'Die Verfügbarkeit wird nur auf www.trodoway.be angezeigt.',availErr:'Die Verfügbarkeit konnte nicht geladen werden. Bitte versuchen Sie es später erneut.',enterLen:'Geben Sie die Länge ein ({e}), um zu sehen, welche Plätze passen.',tooLong:'Auf unseren Campingplatz passen Wohnmobile und Wohnwagen bis {n} m.',
+ map:'Karte',list:'Liste',zin:'Vergrößern',zout:'Verkleinern',zreset:'Ganze Karte',pinch:'Mit zwei Fingern oder + vergrößern',
+ f:{beek:'Am Bach',gras:'Rasen',grind:'Kies',bos:'Waldboden',vuurplaats:'Feste Feuerstelle',vuurschaal:'Feuerschale zum Ausleihen',car:'Mit dem Auto erreichbar',nocar:'Nicht mit dem Auto erreichbar'},
+ st:{neutraal:'',vrij:'frei',bezet:'belegt',nofit:'passt nicht',later:'buchbar ab {d}',jaar:'Dauerstellplatz, nicht buchbar',onbekend:'Verfügbarkeit unbekannt',binnenkort:'bald verfügbar'},
+ lgTitle:'Was bedeuten die Farben?',
+ lg:{neutraal:['Noch keine Daten gewählt','So sehen alle Plätze aus, bis Sie An- und Abreise gewählt haben.'],vrij:['Frei','An Ihren Daten frei und passend für Ihre Campingausrüstung. Tippen Sie darauf, um zu buchen.'],bezet:['Belegt','An Ihren Daten schon gebucht. Ansehen können Sie ihn trotzdem.'],
+  nofit:['Passt nicht','Passt nicht zu Ihrer Campingausrüstung (Art, Länge oder Zufahrt mit dem Auto).'],later:['Später buchbar','Neuer Platz, buchbar ab {d}.'],jaar:['Dauerstellplatz','Für das ganze Jahr vermietet, nicht buchbar.'],
+  binnenkortPlek:['Neuer Platz (gestrichelt): bald verfügbar','Dieser Platz wird noch vorbereitet. Noch nicht buchbar.'],binnenkort:['Tente Légendaire (Zeltsymbol): bald verfügbar','Unsere eingerichteten Mietzelte sind unterwegs. Noch nicht buchbar.'],hut:['Tente Légendaire (Zeltsymbol)','Eingerichtetes Mietzelt. Wählen Sie als Campingausrüstung „Keine, ich miete ein Zelt“.']},
+ noHut:'Die Tentes Légendaires (eingerichtete Mietzelte) sind noch nicht buchbar, sie kommen bald. Haben Sie eigene Ausrüstung? Wählen Sie sie oben aus.',eSoon:' (bald verfügbar)',
+ soort:{kampeerplek:'Stellplatz',tentplek:'Zeltplatz',hut:'Tente Légendaire',jaarplaats:'Dauerstellplatz'},
+ pitch:'Platz',empty:'Tippen Sie auf einen Platz auf der Karte, um Fotos, Merkmale und den Buchungsknopf zu sehen.',close:'Schließen',photos:'Fotos folgen bald.',photo:'Foto {n} von {m}',prev:'Zurück',next:'Weiter',
+ suits:'Geeignet für:',maxLen:'Wohnmobile und Wohnwagen bis {n} m',fee:'+ {p} pro Aufenthalt',equipFirst:'Wählen Sie zuerst Ihre Campingausrüstung',book:'Diesen Platz buchen',pickFirst:'Wählen Sie zuerst Ihre Daten',lenFirst:'Geben Sie zuerst die Länge ein ({e})',other:'Andere Daten wählen',
+ why:{equip:'Dieser Platz ist nicht geeignet für: {e}.',car:'Dieser Platz ist nicht mit dem Auto erreichbar.',len:'Hier passen Wohnmobile und Wohnwagen bis {n} m.',hut:'Dies ist ein eingerichtetes Mietzelt. Wählen Sie als Campingausrüstung „Keine, ich miete ein Zelt“.',rent:'Sie mieten ein Zelt: Wählen Sie eines der Tentes Légendaires (Zeltsymbol).',rentSoon:'Sie möchten ein Zelt mieten, aber die Tentes Légendaires sind noch nicht buchbar. Sie kommen bald.',soon:'Dieses Tente Légendaire kommt bald. Noch nicht buchbar.',soonPlek:'Dieser neue Platz kommt bald. Noch nicht buchbar.',later:'Dieser Platz ist ab {d} buchbar.',bezet:'Dieser Platz ist an Ihren Daten nicht frei.'},
+ e:{tent:'Zelt',camper:'Wohnmobil',caravan:'Wohnwagen',rooftop:'Dachzelt',folding:'Faltcaravan',hammock:'Hängematte',none:'Keine, ich miete ein Zelt'},
+ tag:{2952:'am Bach',2953:'Schatten',2954:'sonnig',2955:'geschützt',2956:'steile Zufahrt',2957:'nicht mit dem Auto erreichbar',2958:'Rasen',2959:'Kies',2960:'Waldboden',2:'Strom',vuurplaats:'feste Feuerstelle',vuurschaal:'Feuerschale zum Ausleihen'},dataErr:'Der Lageplan konnte nicht geladen werden.'}
 }[lang];
 
 /* ---------- hulpjes ---------- */
@@ -1320,7 +1344,7 @@ function toQuery(p,prefix){var out=[];Object.keys(p).forEach(function(k){var v=p
 function api(path,params){var q=params?toQuery(params):'';
   return fetch(API+'/v21'+path+(q?'?'+q:''),{headers:{Accept:'application/json',Authorization:'Bearer '+KEY,'X-Admin-Id':String(S.admin),'X-Language':lang}})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
-function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&o.translations[lang];return(x&&(x[f]||x.description||x.name))||''}
+function tr(o,f){var x=o&&o.translations&&!Array.isArray(o.translations)&&(o.translations[lang]||(lang==='de'&&o.translations.en));return(x&&(x[f]||x.description||x.name))||''}
 function arr(d){return Array.isArray(d)?d:((d&&d.data)||[])}
 
 /* ---------- toestand ---------- */
@@ -1336,7 +1360,7 @@ var S={data:null,admin:4437,plekken:[],byNr:{},arrival:'',departure:'',equip:'',
   if(EQUIP_ORDER.indexOf(e)>=0)S.equip=e;if(parseFloat(l))S.len=String(parseFloat(l));S.wantNr=(Q.get('plek')||'').replace(/\D/g,'')})();
 /* ---------- personen (leeftijdsgroepen uit camping.care, zoals /boeken) ---------- */
 function maxGuests(a){return MAX_GUESTS[a.category]!=null?MAX_GUESTS[a.category]:4}
-function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'},en:{Adults:'Adults',Children:'Children'}}[lang];n=(m&&m[n])||n;
+function ageLabel(a){var n=tr(a,'description')||a.name;var m={nl:{Adults:'Volwassenen',Children:'Kinderen'},fr:{Adults:'Adultes',Children:'Enfants'},en:{Adults:'Adults',Children:'Children'},de:{Adults:'Erwachsene',Children:'Kinder'}}[lang];n=(m&&m[n])||n;
   var to=Number(a.age_to)||0;return n+' ('+(to?a.age_from+'–'+to:a.age_from+'+')+')'}
 function setAgeTables(list){var old=S.guests,byCat={};S.ageTables.forEach(function(a){byCat[a.category]=old[a.id]});
   S.ageTables=list.slice().sort(function(x,y){return(x.priority||9)-(y.priority||9)});S.guests={};
@@ -1367,9 +1391,9 @@ function misfit(p){
   if(!S.equip)return'';
   if(p.soort==='hut')return S.equip==='none'?'':fmt(T.why.hut);
   if(S.equip==='none')return hutOpen()?T.why.rent:T.why.rentSoon;
-  if(!hasTag(p,EQUIP[S.equip]))return fmt(T.why.equip,{e:eName(S.equip).toLowerCase()});
+  if(!hasTag(p,EQUIP[S.equip]))return fmt(T.why.equip,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())});
   if(VEHICLE[S.equip]&&hasTag(p,NO_CAR))return T.why.car;
-  if(NEEDS_LEN[S.equip]){var m=maxLen(p);if(!m)return fmt(T.why.equip,{e:eName(S.equip).toLowerCase()});if(guestLen()&&guestLen()>m+1e-9)return fmt(T.why.len,{n:num(m)})}
+  if(NEEDS_LEN[S.equip]){var m=maxLen(p);if(!m)return fmt(T.why.equip,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())});if(guestLen()&&guestLen()>m+1e-9)return fmt(T.why.len,{n:num(m)})}
   return''}
 function isLater(p){return p.vanaf&&(datesOk()?S.arrival<p.vanaf:false)}
 function status(p){
@@ -1464,7 +1488,7 @@ function update(){
   else if(S.availErr){msg=T.availErr;warn=true}
   else if(S.avail){var n=S.plekken.filter(function(p){return status(p)==='vrij'&&passesFilters(p)}).length;
     msg=S.equip?(n===1?T.oneFit:n?fmt(T.nFit,{n:n}):T.noneFit):fmt(T.nFree,{n:n});
-    if(NEEDS_LEN[S.equip]&&!guestLen())msg+=' '+fmt(T.enterLen,{e:eName(S.equip).toLowerCase()})}
+    if(NEEDS_LEN[S.equip]&&!guestLen())msg+=' '+fmt(T.enterLen,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())})}
   if(h){h.textContent=msg;h.className='tm-hint'+(warn?' tm-warn':'')}
   var lw=root.querySelector('.tm-len');if(lw)lw.hidden=!NEEDS_LEN[S.equip];
   var lh=root.querySelector('#tm-lh');if(lh)lh.hidden=S.equip!=='caravan';
@@ -1508,7 +1532,7 @@ function renderPanel(){var p=S.sel,body=root.querySelector('#tm-pbody');if(!p||!
     :(st==='nofit'||st==='later')?'<a class="tm-book" aria-disabled="true" role="link">'+esc(T.book)+'</a>'
     :!datesOk()?'<button type="button" class="tm-book" data-act="dates">'+esc(T.pickFirst)+'</button>'
     :!S.equip?'<button type="button" class="tm-book" data-act="equip">'+esc(T.equipFirst)+'</button>'
-    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button type="button" class="tm-book" data-act="len">'+esc(fmt(T.lenFirst,{e:eName(S.equip).toLowerCase()}))+'</button>'
+    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button type="button" class="tm-book" data-act="len">'+esc(fmt(T.lenFirst,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())}))+'</button>'
     :'<button type="button" class="tm-book" data-act="book">'+esc(T.book)+'</button>';
   body.innerHTML='<button type="button" class="tm-x" data-act="close" aria-label="'+esc(T.close)+'">×</button>'+
     '<div class="tm-head">'+'<div><h3 id="tm-ph" tabindex="-1">'+esc(nameOf(p)?nameOf(p)+' · ':'')+esc(T.pitch+' '+p.nr)+'</h3><p>'+esc(T.soort[p.soort]||'')+(!TDWVorm.heeft(p)&&p.maat?' · '+esc(maat(p.maat)):'')+'</p>'+(TDWVorm.heeft(p)?TDWVorm.knop(p,lang,'data-act="vorm"'):'')+'</div></div>'+

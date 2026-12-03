@@ -65,7 +65,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime plek aan het begin van de camping. Grotendeels steentjes, met een stukje gras. Dicht bij het sanitair."
+    "nl": "Ruime plek aan het begin van de camping. Grotendeels steentjes, met een stukje gras. Dicht bij het sanitair.",
+    "fr": "Emplacement spacieux à l'entrée du camping. Surtout des petits cailloux, avec un bout d'herbe. Près des sanitaires.",
+    "en": "Spacious pitch at the start of the campsite. Mostly gravel, with a patch of grass. Close to the toilet block.",
+    "de": "Geräumiger Platz am Anfang des Campingplatzes. Größtenteils Kies, mit einem Stück Rasen. In der Nähe der Sanitäranlagen."
    },
    "fotos": {
     "thumb": "fotos/p01-3-400.jpg",
@@ -128,7 +131,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Grote grasplek aan het begin van de camping, met makkelijke toegang tot de beek. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen. Dicht bij het sanitair."
+    "nl": "Grote grasplek aan het begin van de camping, met makkelijke toegang tot de beek. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen. Dicht bij het sanitair.",
+    "fr": "Grand emplacement en herbe à l'entrée du camping, avec un accès facile au ruisseau. En face, nos deux moutons broutent pendant la journée. Pas accessible en voiture: des brouettes t'attendent au parking pour tes affaires. Près des sanitaires.",
+    "en": "Large grass pitch at the start of the campsite, with easy access to the stream. Our two sheep graze on the other side during the day. No car access: there are wheelbarrows at the car park for your gear. Close to the toilet block.",
+    "de": "Großer Rasenplatz am Anfang des Campingplatzes, mit leichtem Zugang zum Bach. Gegenüber grasen tagsüber unsere zwei Schafe. Nicht mit dem Auto erreichbar: Am Parkplatz stehen Schubkarren für Ihr Gepäck. In der Nähe der Sanitäranlagen."
    },
    "fotos": {
     "thumb": "fotos/p02-3-400.jpg",
@@ -194,7 +200,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime, lange grasplek aan het begin van de camping, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen."
+    "nl": "Ruime, lange grasplek aan het begin van de camping, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen.",
+    "fr": "Emplacement en herbe spacieux et allongé à l'entrée du camping, directement au bord du ruisseau, avec un accès facile à l'eau. En face, nos deux moutons broutent pendant la journée. Pas accessible en voiture: des brouettes t'attendent au parking pour tes affaires.",
+    "en": "Spacious, long grass pitch at the start of the campsite, right by the stream with easy access to the water. Our two sheep graze on the other side during the day. No car access: there are wheelbarrows at the car park for your gear.",
+    "de": "Geräumiger, langer Rasenplatz am Anfang des Campingplatzes, direkt am Bach und mit leichtem Zugang zum Wasser. Gegenüber grasen tagsüber unsere zwei Schafe. Nicht mit dem Auto erreichbar: Am Parkplatz stehen Schubkarren für Ihr Gepäck."
    },
    "fotos": {
     "thumb": "fotos/p04-1-400.jpg",
@@ -256,7 +265,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime, lange grasplek aan het begin van de camping, aan de beek. De plek ligt wat hoger dan het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen."
+    "nl": "Ruime, lange grasplek aan het begin van de camping, aan de beek. De plek ligt wat hoger dan het water. Aan de overkant grazen overdag onze twee schapen. Niet bereikbaar met de auto: bij de parkeerplaats staan kruiwagens voor je spullen.",
+    "fr": "Emplacement en herbe spacieux et allongé à l'entrée du camping, au bord du ruisseau. L'emplacement est un peu plus haut que l'eau. En face, nos deux moutons broutent pendant la journée. Pas accessible en voiture: des brouettes t'attendent au parking pour tes affaires.",
+    "en": "Spacious, long grass pitch at the start of the campsite, by the stream. The pitch sits a little higher than the water. Our two sheep graze on the other side during the day. No car access: there are wheelbarrows at the car park for your gear.",
+    "de": "Geräumiger, langer Rasenplatz am Anfang des Campingplatzes, am Bach. Der Platz liegt etwas höher als das Wasser. Gegenüber grasen tagsüber unsere zwei Schafe. Nicht mit dem Auto erreichbar: Am Parkplatz stehen Schubkarren für Ihr Gepäck."
    },
    "fotos": {
     "thumb": "fotos/p06-4-400.jpg",
@@ -326,7 +338,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Grote plek met steentjes, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen."
+    "nl": "Grote plek met steentjes, direct aan de beek en met makkelijke toegang tot het water. Aan de overkant grazen overdag onze twee schapen.",
+    "fr": "Grand emplacement en petits cailloux, directement au bord du ruisseau, avec un accès facile à l'eau. En face, nos deux moutons broutent pendant la journée.",
+    "en": "Large gravel pitch, right by the stream with easy access to the water. Our two sheep graze on the other side during the day.",
+    "de": "Großer Kiesplatz, direkt am Bach und mit leichtem Zugang zum Wasser. Gegenüber grasen tagsüber unsere zwei Schafe."
    },
    "fotos": {
     "thumb": "fotos/p08-2-400.jpg",
@@ -379,7 +394,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Grote plek met steentjes, direct aan de bosrand."
+    "nl": "Grote plek met steentjes, direct aan de bosrand.",
+    "fr": "Grand emplacement en petits cailloux, directement à l'orée du bois.",
+    "en": "Large gravel pitch, right at the edge of the woods.",
+    "de": "Großer Kiesplatz, direkt am Waldrand."
    },
    "fotos": {
     "thumb": "fotos/p09-4-400.jpg",
@@ -446,7 +464,10 @@
     }
    },
    "oms": {
-    "nl": "Plek met een vrij steile oprit. Niet geschikt voor grote of zware campers."
+    "nl": "Plek met een vrij steile oprit. Niet geschikt voor grote of zware campers.",
+    "fr": "Emplacement avec une montée d'accès assez raide. Ne convient pas aux grands ou lourds camping-cars.",
+    "en": "Pitch with a fairly steep driveway. Not suitable for large or heavy campervans.",
+    "de": "Platz mit recht steiler Zufahrt. Nicht geeignet für große oder schwere Wohnmobile."
    },
    "fotos": {
     "thumb": "fotos/p10-2-400.jpg",
@@ -514,7 +535,10 @@
     }
    },
    "oms": {
-    "nl": "Plek die uit twee delen bestaat. Veel schaduw."
+    "nl": "Plek die uit twee delen bestaat. Veel schaduw.",
+    "fr": "Emplacement en deux parties. Beaucoup d'ombre.",
+    "en": "Pitch made up of two parts. Lots of shade.",
+    "de": "Platz aus zwei Teilen. Viel Schatten."
    },
    "fotos": {
     "thumb": "fotos/p11-1-400.jpg",
@@ -571,7 +595,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek boven op een plateau. Vlakke toegang; je rijdt de plek achteruit in."
+    "nl": "Zonnige plek boven op een plateau. Vlakke toegang; je rijdt de plek achteruit in.",
+    "fr": "Emplacement ensoleillé en haut d'un plateau. Accès plat; tu entres sur l'emplacement en marche arrière.",
+    "en": "Sunny pitch on top of a plateau. Level access; you reverse onto the pitch.",
+    "de": "Sonniger Platz oben auf einem Plateau. Ebene Zufahrt; Sie fahren rückwärts auf den Platz."
    },
    "fotos": {
     "thumb": "fotos/p13-2-400.jpg",
@@ -652,7 +679,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Ruime plek, omringd door groen, met makkelijke toegang. Tegenover Plan B (afwas) en dicht bij het sanitair."
+    "nl": "Ruime plek, omringd door groen, met makkelijke toegang. Tegenover Plan B (afwas) en dicht bij het sanitair.",
+    "fr": "Emplacement spacieux, entouré de verdure, avec un accès facile. En face du Plan B (vaisselle) et près des sanitaires.",
+    "en": "Spacious pitch surrounded by greenery, with easy access. Opposite Plan B (washing-up) and close to the toilet block.",
+    "de": "Geräumiger Platz, umgeben von Grün, mit leichtem Zugang. Gegenüber von Plan B (Abwasch) und in der Nähe der Sanitäranlagen."
    },
    "fotos": {
     "thumb": "fotos/p17-2-400.jpg",
@@ -725,7 +755,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. Naast Plan B (afwas) en dicht bij het sanitair."
+    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. Naast Plan B (afwas) en dicht bij het sanitair.",
+    "fr": "Emplacement ensoleillé le long du ruisseau; ici, l'eau est plus basse que l'emplacement. À côté du Plan B (vaisselle) et près des sanitaires.",
+    "en": "Sunny pitch along the stream; the water is lower than the pitch here. Next to Plan B (washing-up) and close to the toilet block.",
+    "de": "Sonniger Platz am Bach; das Wasser liegt hier tiefer als der Platz. Neben Plan B (Abwasch) und in der Nähe der Sanitäranlagen."
    },
    "fotos": {
     "thumb": "fotos/p19-1-400.jpg",
@@ -794,7 +827,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. De grote dennen zijn weggehaald, dus je hebt hier veel zon. Naast een van de twee sanitairgebouwen en dicht bij Plan B (afwas)."
+    "nl": "Zonnige plek langs de beek; het water ligt hier lager dan de plek. De grote dennen zijn weggehaald, dus je hebt hier veel zon. Naast een van de twee sanitairgebouwen en dicht bij Plan B (afwas).",
+    "fr": "Emplacement ensoleillé le long du ruisseau; ici, l'eau est plus basse que l'emplacement. Les grands pins ont été enlevés, tu as donc beaucoup de soleil. À côté de l'un des deux blocs sanitaires et près du Plan B (vaisselle).",
+    "en": "Sunny pitch along the stream; the water is lower than the pitch here. The big pine trees have been removed, so you get lots of sun. Next to one of the two toilet blocks and close to Plan B (washing-up).",
+    "de": "Sonniger Platz am Bach; das Wasser liegt hier tiefer als der Platz. Die großen Kiefern wurden entfernt, deshalb haben Sie hier viel Sonne. Neben einem der zwei Sanitärgebäude und in der Nähe von Plan B (Abwasch)."
    },
    "fotos": {
     "thumb": "fotos/p20-umx4eud0hlu6-400.jpg",
@@ -892,7 +928,10 @@
     }
    },
    "oms": {
-    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Naast een sanitairgebouw."
+    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Naast een sanitairgebouw.",
+    "fr": "Emplacement sur deux niveaux: le long du chemin, une partie en petits cailloux, et un peu plus bas une bande d'herbe directement au bord du ruisseau. Après de fortes pluies, cette bande est détrempée. À côté d'un bloc sanitaire.",
+    "en": "Pitch on two levels: a gravel section along the path, and a little lower a strip of grass right by the stream. After a lot of rain that strip gets soggy. Next to a toilet block.",
+    "de": "Platz auf zwei Ebenen: entlang des Weges ein Stück mit Kies und etwas tiefer ein Rasenstreifen direkt am Bach. Nach viel Regen ist dieser Streifen matschig. Neben einem Sanitärgebäude."
    },
    "fotos": {
     "thumb": "fotos/p22-7-400.jpg",
@@ -975,7 +1014,10 @@
     }
    },
    "oms": {
-    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Dicht bij een sanitairgebouw."
+    "nl": "Plek op twee niveaus: langs het pad een stuk met steentjes, en iets lager een grasstrook direct aan de beek. Na veel regen is die strook drassig. Dicht bij een sanitairgebouw.",
+    "fr": "Emplacement sur deux niveaux: le long du chemin, une partie en petits cailloux, et un peu plus bas une bande d'herbe directement au bord du ruisseau. Après de fortes pluies, cette bande est détrempée. Près d'un bloc sanitaire.",
+    "en": "Pitch on two levels: a gravel section along the path, and a little lower a strip of grass right by the stream. After a lot of rain that strip gets soggy. Close to a toilet block.",
+    "de": "Platz auf zwei Ebenen: entlang des Weges ein Stück mit Kies und etwas tiefer ein Rasenstreifen direkt am Bach. Nach viel Regen ist dieser Streifen matschig. In der Nähe eines Sanitärgebäudes."
    },
    "fotos": {
     "thumb": "fotos/p23-umx4evcpxswh-400.jpg",
@@ -1035,7 +1077,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Beschutte plek met steentjes, veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw."
+    "nl": "Beschutte plek met steentjes, veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw.",
+    "fr": "Emplacement abrité en petits cailloux, avec beaucoup d'ombre et de verdure autour. À côté, un petit sentier monte la colline vers la forêt. Près d'un bloc sanitaire.",
+    "en": "Sheltered gravel pitch with lots of shade and greenery around it. A narrow footpath runs alongside it up the hill into the woods. Close to a toilet block.",
+    "de": "Geschützter Kiesplatz mit viel Schatten und viel Grün ringsum. Neben dem Platz führt ein schmaler Wanderweg den Hügel hinauf in den Wald. In der Nähe eines Sanitärgebäudes."
    },
    "fotos": {
     "thumb": "fotos/p24-2-400.jpg",
@@ -1092,7 +1137,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Beschutte plek met veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw."
+    "nl": "Beschutte plek met veel schaduw en veel groen eromheen. Naast de plek loopt een smal wandelpad de heuvel op, het bos in. Dicht bij een sanitairgebouw.",
+    "fr": "Emplacement abrité avec beaucoup d'ombre et de verdure autour. À côté, un petit sentier monte la colline vers la forêt. Près d'un bloc sanitaire.",
+    "en": "Sheltered pitch with lots of shade and greenery around it. A narrow footpath runs alongside it up the hill into the woods. Close to a toilet block.",
+    "de": "Geschützter Platz mit viel Schatten und viel Grün ringsum. Neben dem Platz führt ein schmaler Wanderweg den Hügel hinauf in den Wald. In der Nähe eines Sanitärgebäudes."
    },
    "fotos": {
     "thumb": "fotos/p25-2-400.jpg",
@@ -1173,7 +1221,10 @@
     }
    },
    "oms": {
-    "nl": "De eerste plek op het autovrije deel. De plek heeft twee niveaus. Ernaast ligt de laad- en losplek voor de tentplekken, afgezet met een laag schapenhekje."
+    "nl": "De eerste plek op het autovrije deel. De plek heeft twee niveaus. Ernaast ligt de laad- en losplek voor de tentplekken, afgezet met een laag schapenhekje.",
+    "fr": "Le premier emplacement de la partie sans voitures. L'emplacement a deux niveaux. Juste à côté se trouve l'aire de chargement et de déchargement pour les emplacements tente, fermée par une petite barrière à moutons.",
+    "en": "The first pitch on the car-free part. The pitch has two levels. Next to it is the loading and unloading area for the tent pitches, closed off with a low sheep fence.",
+    "de": "Der erste Platz im autofreien Bereich. Der Platz hat zwei Ebenen. Daneben liegt der Be- und Entladeplatz für die Zeltplätze, abgegrenzt mit einem niedrigen Schafzaun."
    },
    "fotos": {
     "thumb": "fotos/p26-umx4ku0gkstx-400.jpg",
@@ -1230,7 +1281,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Op het autovrije deel."
+    "nl": "Op het autovrije deel.",
+    "fr": "Dans la partie sans voitures.",
+    "en": "On the car-free part.",
+    "de": "Im autofreien Bereich."
    },
    "fotos": {
     "thumb": "fotos/p27-7-400.jpg",
@@ -1291,7 +1345,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Emplacement ensoleillé dans la partie sans voitures, directement au bord du ruisseau. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "Sunny pitch on the car-free part, right by the stream. You can hang a hammock on the hill on the woodland side.",
+    "de": "Sonniger Platz im autofreien Bereich, direkt am Bach. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p28-2-400.jpg",
@@ -1348,7 +1405,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Emplacement ensoleillé dans la partie sans voitures, directement au bord du ruisseau. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "Sunny pitch on the car-free part, right by the stream. You can hang a hammock on the hill on the woodland side.",
+    "de": "Sonniger Platz im autofreien Bereich, direkt am Bach. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p29-2-400.jpg",
@@ -1409,7 +1469,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "Zonnige plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Emplacement ensoleillé dans la partie sans voitures, directement au bord du ruisseau. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "Sunny pitch on the car-free part, right by the stream. You can hang a hammock on the hill on the woodland side.",
+    "de": "Sonniger Platz im autofreien Bereich, direkt am Bach. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p30-1-400.jpg",
@@ -1465,7 +1528,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek op het autovrije deel, direct aan de beek. Aan één kant scheidt een heg je van de buren. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "Plek op het autovrije deel, direct aan de beek. Aan één kant scheidt een heg je van de buren. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Emplacement dans la partie sans voitures, directement au bord du ruisseau. D'un côté, une haie te sépare des voisins. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "Pitch on the car-free part, right by the stream. On one side a hedge separates you from your neighbours. You can hang a hammock on the hill on the woodland side.",
+    "de": "Platz im autofreien Bereich, direkt am Bach. Auf einer Seite trennt Sie eine Hecke von den Nachbarn. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p31-3-400.jpg",
@@ -1526,7 +1592,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek op het autovrije deel, direct aan de beek."
+    "nl": "Plek op het autovrije deel, direct aan de beek.",
+    "fr": "Emplacement dans la partie sans voitures, directement au bord du ruisseau.",
+    "en": "Pitch on the car-free part, right by the stream.",
+    "de": "Platz im autofreien Bereich, direkt am Bach."
    },
    "fotos": {
     "thumb": "fotos/p32-5-400.jpg",
@@ -1588,7 +1657,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Voorlaatste plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "Voorlaatste plek op het autovrije deel, direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Avant-dernier emplacement de la partie sans voitures, directement au bord du ruisseau. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "Second-to-last pitch on the car-free part, right by the stream. You can hang a hammock on the hill on the woodland side.",
+    "de": "Vorletzter Platz im autofreien Bereich, direkt am Bach. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p33-2-400.jpg",
@@ -1649,7 +1721,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "De laatste plek van de camping, op het autovrije deel en direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen."
+    "nl": "De laatste plek van de camping, op het autovrije deel en direct aan de beek. Op de heuvel aan de boskant kun je een hangmat ophangen.",
+    "fr": "Le dernier emplacement du camping, dans la partie sans voitures et directement au bord du ruisseau. Sur la colline, côté forêt, tu peux accrocher un hamac.",
+    "en": "The last pitch on the campsite, on the car-free part and right by the stream. You can hang a hammock on the hill on the woodland side.",
+    "de": "Der letzte Platz des Campingplatzes, im autofreien Bereich und direkt am Bach. Auf dem Hügel an der Waldseite können Sie eine Hängematte aufhängen."
    },
    "fotos": {
     "thumb": "fotos/p34-6-400.jpg",
@@ -1789,7 +1864,10 @@
     }
    },
    "oms": {
-    "nl": "Schaduwrijke plek in twee delen: een stuk bosgrond met steentjes van 6,5 x 6,5 m en een kleiner stuk bosgrond met gras van 5 x 5 m. Met je camper of caravan kun je niet op het grasdeel."
+    "nl": "Schaduwrijke plek in twee delen: een stuk bosgrond met steentjes van 6,5 x 6,5 m en een kleiner stuk bosgrond met gras van 5 x 5 m. Met je camper of caravan kun je niet op het grasdeel.",
+    "fr": "Emplacement ombragé en deux parties: une partie en sol forestier avec petits cailloux de 6,5 x 6,5 m et une plus petite partie en sol forestier avec herbe de 5 x 5 m. Ton camping-car ou ta caravane ne peut pas aller sur la partie en herbe.",
+    "en": "Shady pitch in two parts: a section of forest floor with gravel of 6.5 x 6.5 m and a smaller section of forest floor with grass of 5 x 5 m. Campervans and caravans can't go on the grass section.",
+    "de": "Schattiger Platz in zwei Teilen: ein Stück Waldboden mit Kies von 6,5 x 6,5 m und ein kleineres Stück Waldboden mit Rasen von 5 x 5 m. Mit Wohnmobil oder Wohnwagen können Sie nicht auf den Rasenteil."
    },
    "fotos": {
     "thumb": "fotos/p37-1-400.jpg",
@@ -1872,7 +1950,10 @@
     ]
    },
    "oms": {
-    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras."
+    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras.",
+    "fr": "Emplacement ombragé avec une partie en petits cailloux pour ta voiture ou ton camping-car et une partie en herbe.",
+    "en": "Shady pitch with a gravel section for your car or campervan and a grass section.",
+    "de": "Schattiger Platz mit einem Kiesstück für Ihr Auto oder Wohnmobil und einem Stück Rasen."
    },
    "fotos": {
     "thumb": "fotos/p38-3-400.jpg",
@@ -1956,7 +2037,10 @@
     ]
    },
    "oms": {
-    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras."
+    "nl": "Schaduwrijke plek met een stuk steentjes voor je auto of camper en een stuk gras.",
+    "fr": "Emplacement ombragé avec une partie en petits cailloux pour ta voiture ou ton camping-car et une partie en herbe.",
+    "en": "Shady pitch with a gravel section for your car or campervan and a grass section.",
+    "de": "Schattiger Platz mit einem Kiesstück für Ihr Auto oder Wohnmobil und einem Stück Rasen."
    },
    "fotos": {
     "thumb": "fotos/p39-1-400.jpg",
@@ -2017,7 +2101,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek op bosgrond met steentjes, met veel schaduw en aan beide kanten een heg."
+    "nl": "Plek op bosgrond met steentjes, met veel schaduw en aan beide kanten een heg.",
+    "fr": "Emplacement en sol forestier avec petits cailloux, beaucoup d'ombre et une haie de chaque côté.",
+    "en": "Pitch on forest floor with gravel, lots of shade and a hedge on both sides.",
+    "de": "Platz auf Waldboden mit Kies, viel Schatten und einer Hecke auf beiden Seiten."
    },
    "fotos": {
     "thumb": "fotos/p40-5-400.jpg",
@@ -2086,7 +2173,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek op bosgrond met gras, aan beide kanten een heg."
+    "nl": "Plek op bosgrond met gras, aan beide kanten een heg.",
+    "fr": "Emplacement en sol forestier avec herbe, une haie de chaque côté.",
+    "en": "Pitch on forest floor with grass, a hedge on both sides.",
+    "de": "Platz auf Waldboden mit Rasen, auf beiden Seiten eine Hecke."
    },
    "fotos": {
     "thumb": "fotos/p42-1-400.jpg",
@@ -2146,7 +2236,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek met steentjes en aan beide kanten een heg."
+    "nl": "Plek met steentjes en aan beide kanten een heg.",
+    "fr": "Emplacement en petits cailloux avec une haie de chaque côté.",
+    "en": "Gravel pitch with a hedge on both sides.",
+    "de": "Kiesplatz mit einer Hecke auf beiden Seiten."
    },
    "fotos": {
     "thumb": "fotos/p43-1-400.jpg",
@@ -2203,7 +2296,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek met steentjes en aan beide kanten groen tussen jou en de buren."
+    "nl": "Plek met steentjes en aan beide kanten groen tussen jou en de buren.",
+    "fr": "Emplacement en petits cailloux, avec de la verdure de chaque côté entre toi et les voisins.",
+    "en": "Gravel pitch with greenery on both sides between you and your neighbours.",
+    "de": "Kiesplatz mit Grün auf beiden Seiten zwischen Ihnen und den Nachbarn."
    },
    "fotos": {
     "thumb": "fotos/p44-9-400.jpg",
@@ -2264,7 +2360,10 @@
     "noord": null
    },
    "oms": {
-    "nl": "Plek met steentjes; de laatste plek die je met de auto kunt bereiken."
+    "nl": "Plek met steentjes; de laatste plek die je met de auto kunt bereiken.",
+    "fr": "Emplacement en petits cailloux; le dernier emplacement accessible en voiture.",
+    "en": "Gravel pitch; the last pitch you can reach by car.",
+    "de": "Kiesplatz; der letzte Platz, den Sie mit dem Auto erreichen."
    },
    "fotos": {
     "thumb": "fotos/p45-1-400.jpg",
