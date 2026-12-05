@@ -555,8 +555,10 @@ T.noFee={nl:'geen toeslag',fr:'sans supplément',en:'no surcharge'}[lang];
   en:{suits:'Suitable for:',freeTags:'Features of the free pitches',agree:'I accept the {terms} and the {rules}.',terms:'terms and conditions',rules:'house rules',agreeHint:'Please tick the box above to be able to send your request.',newWin:'(opens in a new window)'},
   de:{suits:'Geeignet für:',freeTags:'Merkmale der freien Stellplätze',agree:'Ich akzeptiere die {terms} und die {rules}.',terms:'Allgemeinen Geschäftsbedingungen',rules:'Hausordnung',agreeHint:'Bitte setze zuerst oben das Häkchen, um deine Anfrage senden zu können.',newWin:'(öffnet in einem neuen Fenster)'}}[lang]||{};
   Object.keys(X).forEach(function(k){T[k]=X[k]})})();
-// taalversie van een sitepagina: nl = /terms, fr = /fr/terms, en = /en/terms
-function sitePath(p){return(lang==='nl'?'':'/'+lang)+p}
+// taalversie van een sitepagina: nl = /terms, fr = /fr/conditions, en = /en/terms, de = /de/agb (tabel SITE_SLUG)
+// adressen per taal (gelijk met src/data/adressen.mjs van de site, 5-12-2026): /terms -> /fr/conditions, /boeken -> /de/buchen
+var SITE_SLUG={fr:{boeken:'reserver',kamperen:'camping',etendrinken:'manger-boire',avonturen:'aventures',routes:'randonnee-vtt',privacy:'confidentialite',terms:'conditions','cookie-policy':'cookies'},en:{boeken:'book',kamperen:'camping',etendrinken:'food-drink',avonturen:'adventures',agenda:'events',routes:'hiking-mtb','cookie-policy':'cookies'},de:{boeken:'buchen',kamperen:'camping',etendrinken:'essen-trinken',avonturen:'abenteuer',agenda:'termine',routes:'wandern-mtb',privacy:'datenschutz',terms:'agb','cookie-policy':'cookies'}};
+function sitePath(p){if(lang==='nl')return p;var m=String(p).match(/^\/([^\/?#]+)(.*)$/),s=m&&SITE_SLUG[lang]&&SITE_SLUG[lang][m[1]];return '/'+lang+(s?'/'+s+m[2]:p)}
 function t(k,n){return String(T[k]).replace('{n}',n)}
 function eName(k){return T.e[k]||k}
 
@@ -1330,7 +1332,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function fmt(s,o){return String(s).replace(/\{(\w)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
-function sitePath(p){return(lang==='nl'?'':'/'+lang)+p}
+// adressen per taal (gelijk met src/data/adressen.mjs van de site, 5-12-2026): /terms -> /fr/conditions, /boeken -> /de/buchen
+var SITE_SLUG={fr:{boeken:'reserver',kamperen:'camping',etendrinken:'manger-boire',avonturen:'aventures',routes:'randonnee-vtt',privacy:'confidentialite',terms:'conditions','cookie-policy':'cookies'},en:{boeken:'book',kamperen:'camping',etendrinken:'food-drink',avonturen:'adventures',agenda:'events',routes:'hiking-mtb','cookie-policy':'cookies'},de:{boeken:'buchen',kamperen:'camping',etendrinken:'essen-trinken',avonturen:'abenteuer',agenda:'termine',routes:'wandern-mtb',privacy:'datenschutz',terms:'agb','cookie-policy':'cookies'}};
+function sitePath(p){if(lang==='nl')return p;var m=String(p).match(/^\/([^\/?#]+)(.*)$/),s=m&&SITE_SLUG[lang]&&SITE_SLUG[lang][m[1]];return '/'+lang+(s?'/'+s+m[2]:p)}
 function monthName(iso){try{return new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(new Date(iso+'T12:00:00Z'))}catch(e){return iso}}
 function num(v){return Number(v).toLocaleString(lang,{maximumFractionDigits:1})}
 function eName(k){return T.e[k]||k}
