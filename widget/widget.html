@@ -418,6 +418,9 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-mcard h3{margin:0 36px 10px 0}
 #tdw-booking .tdw-count{margin:16px 2px 8px;font-weight:600}
 #tdw-booking .tdw-none{margin:16px 2px 0;font-weight:600}
+.tdw-group{background:#fff8e6;border-left:4px solid #d9a21b;border-radius:8px;padding:12px 14px;margin:12px 0 0;font-size:.92rem}
+.tdw-group p{margin:0 0 6px}.tdw-group-h{font-weight:700;font-size:1rem}
+.tdw-group ul{margin:4px 0 8px;padding-left:20px}.tdw-group li{margin:4px 0}.tdw-group a{font-weight:600}
 #tdw-booking .tdw-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #tdw-booking .tdw-ch{border:2px solid #d5ded7;border-radius:12px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 #tdw-booking .tdw-ch.tdw-on{border-color:#22693b;background:#eaf4ec}
@@ -547,6 +550,35 @@ T.prefFee={nl:'<strong>Let op:</strong> kies je hieronder zelf een plek, dan bet
   en:'<strong>Please note:</strong> if you choose your own pitch below, you pay a surcharge of <strong>{p}</strong> (once per stay). Choose <strong>No preference</strong> and you pay nothing extra; we’ll pick a nice pitch for you that suits your camping gear.'}[lang];
 T.prefPlus={nl:'+ {p} toeslag',fr:'+ {p} de supplément',en:'+ {p} surcharge'}[lang];
 T.noFee={nl:'geen toeslag',fr:'sans supplément',en:'no surcharge'}[lang];
+/* v15 personen */
+// Duits ontbrak bij deze teksten sinds v13: T.placeNA/T.prefFee waren undefined in /de/buchen (TypeError)
+if(lang==='de'){T.inclTax='inkl. Kurtaxe';
+  T.wantNote='Sie haben Platz {n} auf dem Lageplan gewählt. Ergänzen Sie oben, was noch fehlt, dann suchen wir sofort.';
+  T.placeNA='Platz {n} ist an diesen Daten nicht frei oder passt nicht zu Ihrer Campingausrüstung. Bitte wählen Sie unten einen anderen Platz.';
+  T.onMap='auf der Karte';
+  T.prefFee='<strong>Bitte beachten:</strong> Wenn Sie unten selbst einen Platz wählen, zahlen Sie einen Aufpreis von <strong>{p}</strong> (einmalig pro Aufenthalt). Mit <strong>Keine Vorliebe</strong> zahlen Sie nichts extra und wir suchen für Sie einen schönen Platz, der zu Ihrer Campingausrüstung passt.';
+  T.prefPlus='+ {p} Aufpreis';T.noFee='kein Aufpreis'}
+// maximum aantal personen per plek: het getal komt uit camping.care (persons_max van de accommodatie), nooit uit de code
+var MAIL='info@trodoway.be';
+var G_ALL={
+  nl:{max:'Max. {n} personen per plek, kinderen en baby’s tellen mee.',h:'Met {t} personen pas je niet op één plek',p:'Op een plek mogen maximaal {n} personen verblijven, kinderen en baby’s meegeteld. Zo kun je toch komen:',
+    a1h:'Boek {k} plekken.',a1:'Maak per plek een aparte reservering (elk max. {n} personen) en zet in de notitie bij wie je in de buurt wil staan.',
+    a2h:'Liever eerst overleggen?',a2:'Kom je met een groep of twijfel je? Mail ons op {mail}, dan kijken we samen wat kan.',fix:'Aantal personen aanpassen',subj:'Aanvraag voor {t} personen',
+    err:'Met {t} personen pas je niet op één plek: er mogen maximaal {n} personen op een plek verblijven. Pas het aantal personen aan of boek {k} plekken.',err0:'Met {t} personen pas je niet op één plek. Pas het aantal personen aan of boek meerdere plekken.'},
+  fr:{max:'Max. {n} personnes par emplacement, enfants et bébés compris.',h:'À {t} personnes, un seul emplacement ne suffit pas',p:'Un emplacement accueille au maximum {n} personnes, enfants et bébés compris. Voici comment venir quand même:',
+    a1h:'Réserve {k} emplacements.',a1:'Fais une réservation séparée par emplacement (max. {n} personnes chacune) et indique dans la note près de qui tu veux être.',
+    a2h:'Tu préfères en parler d’abord?',a2:'Tu viens en groupe ou tu hésites? Écris-nous à {mail}, nous regardons ensemble ce qui est possible.',fix:'Modifier le nombre de personnes',subj:'Demande pour {t} personnes',
+    err:'À {t} personnes, un seul emplacement ne suffit pas: un emplacement accueille au maximum {n} personnes. Modifie le nombre de personnes ou réserve {k} emplacements.',err0:'À {t} personnes, un seul emplacement ne suffit pas. Modifie le nombre de personnes ou réserve plusieurs emplacements.'},
+  en:{max:'Max. {n} people per pitch, children and babies included.',h:'With {t} people, one pitch isn’t enough',p:'A pitch takes up to {n} people, children and babies included. Here’s how you can still come:',
+    a1h:'Book {k} pitches.',a1:'Make a separate booking for each pitch (max. {n} people each) and add a note saying who you’d like to be near.',
+    a2h:'Rather talk to us first?',a2:'Coming as a group or not sure? Email us at {mail} and we’ll look at what’s possible together.',fix:'Change the number of people',subj:'Request for {t} people',
+    err:'With {t} people, one pitch isn’t enough: a pitch takes up to {n} people. Change the number of people or book {k} pitches.',err0:'With {t} people, one pitch isn’t enough. Change the number of people or book more than one pitch.'},
+  de:{max:'Max. {n} Personen pro Platz, Kinder und Babys zählen mit.',h:'Mit {t} Personen reicht ein Platz nicht aus',p:'Auf einem Platz dürfen höchstens {n} Personen übernachten, Kinder und Babys mitgezählt. So können Sie trotzdem kommen:',
+    a1h:'Buchen Sie {k} Plätze.',a1:'Machen Sie für jeden Platz eine eigene Buchung (je max. {n} Personen) und schreiben Sie in die Notiz, neben wem Sie stehen möchten.',
+    a2h:'Lieber vorher sprechen?',a2:'Kommen Sie als Gruppe oder sind Sie unsicher? Schreiben Sie uns an {mail}, dann schauen wir gemeinsam, was möglich ist.',fix:'Personenzahl ändern',subj:'Anfrage für {t} Personen',
+    err:'Mit {t} Personen reicht ein Platz nicht aus: Auf einem Platz dürfen höchstens {n} Personen übernachten. Bitte ändern Sie die Personenzahl oder buchen Sie {k} Plätze.',err0:'Mit {t} Personen reicht ein Platz nicht aus. Bitte ändern Sie die Personenzahl oder buchen Sie mehrere Plätze.'}};
+var G=G_ALL[lang]||G_ALL.en;
+function gf(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 /* ---------- nieuw: kenmerken en akkoord met voorwaarden (nl/fr/en, de staat klaar voor als de site Duits krijgt) ---------- */
 // (de wordt pas gebruikt als 'de' in LANGS staat én de rest van de widget ook Duitse teksten krijgt; tot dan valt een Duitse pagina terug op Engels)
 (function(){var X={
@@ -589,7 +621,7 @@ function today(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.ge
 
 /* ---------- toestand ---------- */
 var S={adminId:null,adminUid:null,slug:null,currency:'EUR',ageTables:[],guests:{},arrival:'',departure:'',equip:'',len:'',
-  rental:{},accIds:[],accDetail:{},cal:{},calGen:0,picker:null,nativeDates:false,expanded:{},avail:{},prefillKey:'',results:null,acc:null,cart:null,places:[],placeId:null,media:{},lightbox:null,info:null,form:null,values:{},error:'',busy:false,view:'search',agree:false};
+  rental:{},accIds:[],accDetail:{},cal:{},calGen:0,picker:null,nativeDates:false,expanded:{},avail:{},prefillKey:'',results:null,acc:null,cart:null,places:[],placeId:null,media:{},lightbox:null,info:null,form:null,values:{},error:'',busy:false,view:'search',agree:false,accMax:{}};
 
 /* ---------- komt de gast van de plattegrond? (aankomst, vertrek, kampeermiddel, lengte, plek, plek_id in de link) ---------- */
 (function(){var Q;try{Q=new URLSearchParams(location.search)}catch(e){return}
@@ -668,7 +700,8 @@ function boot(){
     return api('v21','GET','/accommodations',{limit:100}).then(function(d){
       var accs=arr(d).filter(function(a){return a.status==='active'});S.accIds=accs.map(function(a){return a.id});
       return Promise.all(accs.map(function(acc){
-        api('v21','GET','/accommodations/'+acc.id,{get_media:1,get_translations:1}).then(function(x){
+        api('v21','GET','/accommodations/'+acc.id,{get_media:1,get_translations:1,get_meta:1}).then(function(x){
+          if(x&&x.meta&&x.meta.persons_max!=null){S.accMax[acc.id]=Number(x.meta.persons_max)||0;pushAvail();if(S.view==='search')render()}
           var trd=x.translations&&!Array.isArray(x.translations)&&x.translations[lang];
           S.accDetail[acc.id]={media:arr(x.media).map(function(m){return{thumb:m.thumb,full:(m.data&&m.data.public_url)||m.thumb}}).filter(function(m){return m.thumb}),
             desc:htmlText((trd&&trd.description)||x.description)};
@@ -678,7 +711,23 @@ function boot(){
           S.rental[acc.id]=act.length>0&&!act.some(function(p){return tagsOf(p).some(function(x){return x>=2943&&x<=2948})})
         }).catch(function(){})}))}).then(function(){loadCalendar();if(S.arrival&&S.departure&&S.equip)autoSearch()}).catch(function(){})
   }).catch(function(e){if(!/(^|\.)trodoway\.be$/.test(location.hostname)){root.innerHTML='<div class="tdw-err">'+esc(T.host)+'</div>';return}fail(e)})}
-function fail(e){S.busy=false;S.jumping=false;S.error=(e&&e.message)||T.err;render()}
+function fail(e){S.busy=false;S.jumping=false;S.error=isPersErr(e)?persMsg():((e&&e.message)||T.err);render()}
+/* ---------- maximum aantal personen per plek (v15) ---------- */
+function guestTotal(){var n=0;S.ageTables.forEach(function(a){n+=S.guests[a.id]||0});return n}
+// hoogste maximum van de accommodaties die bij het kampeermiddel horen; 0 = onbekend of geen grens (dan houden we niemand tegen)
+function persMax(){var ids=groupAccs().filter(bookableAcc),m=0,open=!ids.length;
+  ids.forEach(function(id){var x=S.accMax[id];if(x===undefined||!x)open=true;else if(x>m)m=x});return open?0:m}
+function tooMany(){var m=persMax();return m>0&&guestTotal()>m}
+function persVars(){var m=persMax(),t=guestTotal();return{t:t,n:m,k:m?Math.ceil(t/m):2,mail:MAIL}}
+// foutmelding van camping.care over het aantal personen ("Het geselecteerde aantal personen is te groot ...")
+function isPersErr(e){var s=String((e&&e.message)||'');return /person|personne/i.test(s)&&/groot|large|many|élevé|trop|viel|zu |hoch|exceed|max/i.test(s)}
+function persMsg(){var v=persVars();return v.n?gf(G.err,v):gf(G.err0,v)}
+function groupHtml(){var v=persVars(),subj=gf(G.subj,v)+(S.arrival&&S.departure?' ('+S.arrival+' – '+S.departure+')':'');
+  var link='<a href="mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'">'+MAIL+'</a>';
+  return'<div class="tdw-group" role="status"><p class="tdw-group-h">'+esc(gf(G.h,v))+'</p><p>'+esc(gf(G.p,v))+'</p><ul>'+
+    '<li><strong>'+esc(gf(G.a1h,v))+'</strong> '+esc(gf(G.a1,v))+'</li>'+
+    '<li><strong>'+esc(G.a2h)+'</strong> '+esc(G.a2).replace('{mail}',link)+'</li></ul>'+
+    '<button type="button" class="tdw-link" id="tdw-fixg">'+esc(G.fix)+'</button></div>'}
 
 /* ---------- datumkiezer met beschikbaarheid ---------- */
 function groupAccs(){return S.accIds.filter(function(id){var r=!!S.rental[id];return !S.equip?true:S.equip==='none'?r:!r})}
@@ -699,7 +748,7 @@ function loadCalendar(){
 function pushAvail(){
   if(!S.picker)return;
   if(!S.accIds.length){S.picker.availability={};return}
-  var accs=groupAccs(),start=today(),end=addDays(start,CAL_MONTHS*31),night={},arrive={},out={};
+  var accs=groupAccs(),start=today(),end=addDays(start,CAL_MONTHS*31),night={},arrive={},out={},noPrice=tooMany();   // camping.care geeft ook bij te veel personen prijzen (met alleen een melding)
   accs.forEach(function(id){var c=S.cal[id]||{};Object.keys(c).forEach(function(a){var byLen=c[a];if(!byLen||Array.isArray(byLen))return;
     Object.keys(byLen).forEach(function(L){var e=byLen[L],n=Number(L);if(!e||!n)return;
       for(var i=0;i<n;i++)night[addDays(a,i)]=1;
@@ -709,7 +758,7 @@ function pushAvail(){
   for(var d=start;d<=end;d=addDays(d,1)){
     if(d>=S.calEnd){out[d]={available:false};continue}
     if(!night[d]){out[d]={available:false};continue}
-    out[d]=arrive[d]?{price:Math.round(arrive[d].price*100)/100,minStay:arrive[d].min}:{minStay:31}}
+    out[d]=arrive[d]?(noPrice?{minStay:arrive[d].min}:{price:Math.round(arrive[d].price*100)/100,minStay:arrive[d].min}):{minStay:31}}
   S.picker.availability=out}
 function initPicker(){
   var tries=0;(function wait(){
@@ -734,6 +783,7 @@ function autoSearch(){clearTimeout(S.autoTimer);S.autoTimer=setTimeout(function(
   doSearch()},300)}
 function doSearch(){
   S.error='';
+  if(tooMany()){S.results=null;S.busy=false;S.jumping=false;S.wantPlace=null;return render()}
   if(!S.arrival||!S.departure){S.error=T.dates;return render()}
   if(nightsBetween(S.arrival,S.departure)<1){S.error=T.order;return render()}
   if(!S.equip){S.error=T.chooseEquip;return render()}
@@ -744,6 +794,7 @@ function doSearch(){
   S.busy=true;S.results=null;S.avail={};render();
   api('v3','GET','/accommodations/search',{arrival:S.arrival,departure:S.departure,age_table_categories:JSON.stringify(cats),
     sorts:[{column:'available_stock',order:'desc'},{column:'rank',order:'desc'}],offset:1,limit:20}).then(function(d){
+    arr(d).forEach(function(a){if(a.persons_max!=null)S.accMax[a.numeric_id]=Number(a.persons_max)||0});
     var list=arr(d).filter(function(a){return(S.equip==='none')===!!S.rental[a.numeric_id]});
     return Promise.all(list.map(function(a){
       if(a.closed||!(Number(a.available_stock)>0)){a._fit=0;return null}
@@ -755,12 +806,16 @@ function doSearch(){
         if(a._fit>0)return api('v21','GET','/price_calculation',calcParams(a.numeric_id)).then(function(c){if(c&&c.total!=null)a.price_total=c.total;var po=((c&&c.available_option_rows)||[]).filter(function(o){return String(o.product_id)===String(PREF_PRODUCT)})[0];if(po&&Number(po.type_amount))S.prefAmt=Number(po.type_amount)}).catch(function(){})
       }).catch(function(){a._fit=0})
     })).then(function(){
+      if(persMax()||list.some(function(a){return a._fit>0})||guestTotal()<2)return;var g=groupAccs()[0];if(!g)return;
+      return api('v21','GET','/price_calculation',calcParams(g)).then(function(){},function(e){if(isPersErr(e))S.persErr=true})
+    }).then(function(){
       list.sort(function(x,y){return(y._fit>0)-(x._fit>0)});
       S.results=list;
       if(S.wantPlace){var wp=S.wantPlace,hit=null;S.wantPlace=null;
         list.forEach(function(a){if(!hit&&(S.avail[a.numeric_id]||[]).some(function(p){return String(p.id)===wp}))hit=a});
         if(hit){S.jumping=true;choose(hit,wp);return}
-        S.error=T.placeNA.replace('{n}',S.wantNum||'')}
+        S.error=S.persErr?persMsg():T.placeNA.replace('{n}',S.wantNum||'')}
+      if(S.persErr&&!S.error)S.error=persMsg();S.persErr=false;
       S.jumping=false;S.busy=false;render()})
   }).catch(fail)}
 
@@ -918,9 +973,10 @@ function searchBar(){
     EQUIP_ORDER.map(function(k){return'<option value="'+k+'"'+(S.equip===k?' selected':'')+'>'+esc(eName(k))+'</option>'}).join('')+'</select></div>';
   if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"><label for="tdw-len">'+esc(T.len)+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" value="'+esc(S.len)+'">'+
     (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+'</div>';
-  return h+'</div>'+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
+  var pm=persMax(),pt=guestTotal();
+  return h+'</div>'+(tooMany()?groupHtml():pm&&pt===pm?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(gf(G.max,{n:pm}))+'</p>':'')+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
 // wat ontbreekt nog om vanzelf te zoeken? (geen Zoek-knop meer, Daniël 29-11-2026)
-function need(){if(S.busy||S.results||S.error)return'';if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
+function need(){if(S.busy||S.results||S.error||tooMany())return'';if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
   if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase()));return''}
 
 function placeCard(p,on){
@@ -953,7 +1009,7 @@ function cands(){return(S.results||[]).filter(function(a){return a._fit>0&&booka
 function choiceHtml(){var L=CHT();
   if(S.equip==='none'&&!hutOpen())return'<p class="tdw-note" style="margin-top:14px">'+esc(L.noHut)+'</p>';
   var n=cands().reduce(function(s,a){return s+a._fit},0);
-  if(!n)return'<p class="tdw-none">'+esc(T.none)+'</p>';
+  if(!n)return S.error?'':'<p class="tdw-none">'+esc(T.none)+'</p>';
   var fee=feeStr(),self=S.mode==='self';
   return'<p class="tdw-count">'+esc(n===1?T.fit1:t('fit',n))+'</p><div class="tdw-choice">'+
     '<div class="tdw-ch'+(self?'':' tdw-on')+'"><button type="button" class="tdw-chh" data-mode="nopref" aria-pressed="'+!self+'"><strong>'+esc(T.nopref)+'</strong><span>'+esc(L.noprefTxt)+'</span></button>'+
@@ -964,17 +1020,19 @@ function chooseNopref(){var c=cands().slice().sort(function(x,y){return(Number(x
 function mapEl(){return document.getElementById('tdw-map')}
 // de kaart volgt de zoekbalk; in de stappen na de kaart is ze verborgen
 function syncMap(){var m=mapEl();if(m)m.hidden=S.view!=='search'||!!(S.jumping&&!S.error);if(window.tdwMap)window.tdwMap.set(window.tdwState())}
-window.tdwState=function(){return{arrival:S.arrival,departure:S.departure,equip:S.equip,len:S.len,adults:guestCat('adults'),children:guestCat('children'),fee:feeStr()}};
+window.tdwState=function(){return{arrival:S.arrival,departure:S.departure,equip:S.equip,len:S.len,adults:guestCat('adults'),children:guestCat('children'),fee:feeStr(),maxPers:persMaxMap()}};
 window.tdwOnPick=function(){if(S.mode!=='self'&&S.view==='search'){S.mode='self';render()}};
 window.tdwOpenDates=function(){var sl=root.querySelector('#tdw-dates-slot')||root.querySelector('#tdw-arr');if(!sl)return;sl.scrollIntoView({block:'center'});
   var f=S.picker&&S.picker.shadowRoot&&S.picker.shadowRoot.querySelector('.field');if(f)f.click();else if(sl.focus)sl.focus()};
 // plek gekozen op de kaart: meteen naar de volgende stap, met die plek
 window.tdwBookPlace=function(id,nr){if(S.view!=='search')return;S.mode='self';id=String(id);
+  if(tooMany()){render();root.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(need()&&!S.busy){render();root.scrollIntoView({behavior:'smooth',block:'start'});return}
   var hit=(S.results||[]).filter(function(a){return(S.avail[a.numeric_id]||[]).some(function(p){return String(p.id)===id})})[0];
   if(hit){choose(hit,id);return}
   if(S.busy||!S.results){S.wantPlace=id;S.wantNum=String(nr||'');S.jumping=true;render();if(!S.busy)autoSearch();return}
   S.error=T.placeNA.replace('{n}',nr||'');render();root.scrollIntoView({behavior:'smooth',block:'start'})};
+function persMaxMap(){var o={};Object.keys(S.accMax).forEach(function(k){o[k]=S.accMax[k]});return o}
 function render(){
   var h='<h2>'+esc(T.title)+'</h2>';
   if(S.error&&S.view!=='search')h+='<div class="tdw-err">'+esc(S.error)+'</div>';
@@ -1022,7 +1080,8 @@ root.addEventListener('change',function(e){var el=e.target;
   else if(el.id==='tdw-dep'){S.departure=el.value;autoSearch()}
   else if(el.id==='tdw-equip'){S.equip=el.value;S.results=null;S.error='';if(!NEEDS_LEN[S.equip])S.len='';render();pushAvail();autoSearch()}
   else if(el.id==='tdw-len')S.len=el.value;
-  else if(el.dataset.g){S.guests[el.dataset.g]=Number(el.value);clearTimeout(S.calTimer);S.calTimer=setTimeout(loadCalendar,500);if(S.results||S.arrival)autoSearch()}
+  else if(el.dataset.g){var gid=el.dataset.g;S.guests[gid]=Number(el.value);clearTimeout(S.calTimer);S.calTimer=setTimeout(loadCalendar,500);
+    if(S.error&&S.view==='search')S.error='';pushAvail();if(tooMany()){S.results=null;S.busy=false}render();var gs=root.querySelector('select[data-g="'+gid+'"]');if(gs)gs.focus();if(!tooMany()&&(S.results||S.arrival))autoSearch()}
   else if(el.id==='tdw-agree'){S.agree=!!el.checked;updateAgree()}
   else if(el.name==='tdw-place')setPlace(el.value||null);
   else if(el.dataset.o)setOption(el.dataset.o,el.value);
@@ -1035,6 +1094,7 @@ root.addEventListener('input',function(e){var el=e.target;
 root.addEventListener('click',function(e){var el=e.target;
   var md=el.closest&&el.closest('[data-mode]');if(md){S.mode=md.dataset.mode;render();if(S.mode==='self'){var m=mapEl();if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(el.closest&&el.closest('#tdw-nopref')){chooseNopref();return}
+  if(el.id==='tdw-fixg'){var g0=root.querySelector('select[data-g]');if(g0){g0.scrollIntoView({block:'center'});g0.focus()}return}
   var pk=el.closest&&el.closest('[data-pk]');if(pk){e.preventDefault();S.plek=pk.dataset.pk;render();var mc=root.querySelector('#tdw-pkmodal .tdw-mx');if(mc)mc.focus();return}
   if(el.closest&&el.closest('[data-pkvorm]')){e.preventDefault();S.lbSel=selVan(el.closest('[data-pkvorm]'));S.lightbox={id:'plek'+S.plek,i:(S.media['plek'+S.plek]||[]).length-1};render();return}
   var pf=el.closest&&el.closest('[data-pkfoto]');if(pf){e.preventDefault();var g=pf.closest('.tdw-slits');
@@ -1330,6 +1390,13 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
 /* ---------- hulpjes ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s,o){return String(s).replace(/\{(\w)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
+/* v15: teksten voor max. personen per plek (getal uit camping.care) */
+(function(){var X={
+  nl:{w:'Hier mogen maximaal {n} personen verblijven. Met {t} personen boek je {k} plekken (per plek een reservering) of mail je ons op info@trodoway.be.',h:'Met {t} personen pas je niet op één plek (max. {n}). Boek {k} plekken of mail ons op info@trodoway.be.'},
+  fr:{w:'Maximum {n} personnes sur cet emplacement. À {t}, réserve {k} emplacements (une réservation par emplacement) ou écris-nous à info@trodoway.be.',h:'À {t} personnes, un seul emplacement ne suffit pas (max. {n}). Réserve {k} emplacements ou écris-nous à info@trodoway.be.'},
+  en:{w:'This pitch takes up to {n} people. With {t} people, book {k} pitches (one booking per pitch) or email us at info@trodoway.be.',h:'With {t} people, one pitch isn’t enough (max. {n}). Book {k} pitches or email us at info@trodoway.be.'},
+  de:{w:'Auf diesem Platz dürfen höchstens {n} Personen übernachten. Mit {t} Personen buchen Sie {k} Plätze (eine Buchung pro Platz) oder schreiben Sie uns an info@trodoway.be.',h:'Mit {t} Personen reicht ein Platz nicht aus (max. {n}). Buchen Sie {k} Plätze oder schreiben Sie uns an info@trodoway.be.'}}[lang]||{};
+  T.why.pers=X.w||'';T.persHint=X.h||''})();
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 // adressen per taal (gelijk met src/data/adressen.mjs van de site, 5-12-2026): /terms -> /fr/conditions, /boeken -> /de/buchen
@@ -1391,7 +1458,10 @@ function isSoon(p){return !!p.binnenkort}
 function bookable(p){return !!p.boekbaar&&!isSoon(p)}
 // is er minstens één huurtent (hut) nu te boeken? Zo niet, dan is "Geen, ik huur een tent" (nog) niet mogelijk.
 function hutOpen(){return S.plekken.some(function(p){return p.soort==='hut'&&bookable(p)})}
+function persFit(p){var mx=S.pmax&&Number(S.pmax[p.acc]);if(mx&&S.ptot>mx)return fmt(T.why.pers,{n:mx,t:S.ptot,k:Math.ceil(S.ptot/mx)});return''}
+function persTooMany(){var mx=0,acc=S.pmax||{};S.plekken.forEach(function(p){if(bookable(p)&&p.soort!=='hut'){var x=Number(acc[p.acc]);if(!x){mx=-1}else if(mx>=0&&x>mx)mx=x}});return mx>0&&S.ptot>mx?mx:0}
 function misfit(p){
+  var pf=p.soort!=='hut'&&persFit(p);if(pf)return pf;
   if(!S.equip)return'';
   if(p.soort==='hut')return S.equip==='none'?'':fmt(T.why.hut);
   if(S.equip==='none')return hutOpen()?T.why.rent:T.why.rentSoon;
@@ -1486,6 +1556,7 @@ function update(){
   else if(S.arrival&&S.arrival<today()){msg=T.past;warn=true}
   else if(NEEDS_LEN[S.equip]&&guestLen()>MAX_LEN+1e-9){msg=fmt(T.tooLong,{n:num(MAX_LEN)});warn=true}
   else if(S.equip==='none'&&!hutOpen()){msg=T.noHut;warn=true}
+  else if(persTooMany()){var pmx=persTooMany();msg=fmt(T.persHint,{n:pmx,t:S.ptot,k:Math.ceil(S.ptot/pmx)});warn=true}
   else if(!datesOk())msg=T.pickDates;
   else if(S.onlySite&&!S.avail)msg=T.onlySite;
   else if(S.loading)msg=T.loading;
@@ -1629,7 +1700,7 @@ function bind(){
 
 /* ---------- koppeling met het boekingsdeel (#tdw-booking) ---------- */
 function applyState(o,quiet){if(!o)return;var ch=o.arrival!==S.arrival||o.departure!==S.departure;
-  S.arrival=o.arrival||'';S.departure=o.departure||'';S.equip=o.equip||'';S.len=o.len||'';S.gc={adults:o.adults,children:o.children};S.fee=o.fee||'';
+  S.arrival=o.arrival||'';S.departure=o.departure||'';S.equip=o.equip||'';S.len=o.len||'';S.gc={adults:o.adults,children:o.children};S.fee=o.fee||'';S.pmax=o.maxPers||{};S.ptot=(Number(o.adults)||0)+(Number(o.children)||0);
   if(quiet||!S.data||!root.querySelector('#tm-wrap'))return;if(ch)loadAvail();else update()}
 window.tdwMap={set:function(o){applyState(o)}};
 
