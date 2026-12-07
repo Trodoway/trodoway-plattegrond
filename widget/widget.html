@@ -409,6 +409,11 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-lb .tdw-next{right:16px;top:50%}
 #tdw-booking .tdw-optinfo{font-size:.8rem;color:#66736a;margin-top:2px}
 #tdw-booking .tdw-optinfo .tdw-link{font-size:.8rem}
+#tdw-booking .tdw-opt-no strong{font-weight:600}
+#tdw-booking .tdw-noicon{width:90px;display:flex;justify-content:center;color:#b3261e;flex:none}
+#tdw-booking .tdw-nat{background:#eef5ef;border-left:4px solid #22693b;border-radius:8px;padding:10px 14px;margin:12px 0 0;font-size:.9rem;text-align:left}
+#tdw-booking .tdw-nat p{margin:0}
+#tdw-booking .tdw-group-nat{border-top:1px solid #ecd9a6;padding-top:8px;margin-top:8px}
 #tdw-booking .tdw-power{margin:12px 2px 0;font-size:.92rem;text-align:center}
 #tdw-booking .tdw-power .tdw-link{font-size:inherit}
 
@@ -581,6 +586,25 @@ var G_ALL={
     a2h:'Lieber vorher sprechen?',a2:'Kommen Sie als Gruppe oder sind Sie unsicher? Schreiben Sie uns an {mail}, dann schauen wir gemeinsam, was möglich ist.',fix:'Personenzahl ändern',subj:'Anfrage für {t} Personen',
     err:'Mit {t} Personen reicht ein Platz nicht aus: Auf einem Platz dürfen höchstens {n} Personen übernachten. Bitte ändern Sie die Personenzahl oder buchen Sie {k} Plätze.',err0:'Mit {t} Personen reicht ein Platz nicht aus. Bitte ändern Sie die Personenzahl oder buchen Sie mehrere Plätze.'}};
 var G=G_ALL[lang]||G_ALL.en;
+/* v17 natuur */
+// vanaf NAT_MIN volwassenen (alleen de leeftijdscategorie 'adults' uit camping.care, kinderen tellen niet mee) een tekst over de natuurcamping;
+// partytenten: vast infovakje bij de extra's (geen keuze, gaat niet naar camping.care, geen prijs)
+var NAT_MIN=5;
+var NAT_ALL={
+  nl:{t:'Verder nog even dit over onze camping: we zijn een natuurcamping. Muziek en partytenten zijn niet toegestaan, en vanaf 23:00 uur is het overal op de camping rustig. Nog gezellig rond een vuurtje zitten mag natuurlijk gewoon, zolang jullie het stemvolume zo houden dat andere gasten er geen last van hebben.',
+    pt:'Partytenten zijn niet toegestaan',ps:'Huisregel, geen keuze: we zijn een natuurcamping. Een tarp spannen mag wel.'},
+  fr:{t:'Bon à savoir: nous sommes un camping nature. La musique et les tentes de réception (barnums) ne sont pas autorisées, et à partir de 23h00, le calme règne partout sur le camping. Se retrouver autour d’un petit feu reste bien sûr possible, tant que les voix restent assez basses pour ne pas déranger les autres campeurs.',
+    pt:'Les tentes de réception (barnums) ne sont pas autorisées',ps:'Règle de la maison, pas une option: nous sommes un camping nature. Tendre un tarp est permis.'},
+  en:{t:'Good to know: we’re a nature campsite. Music and party tents aren’t allowed, and from 23:00 it’s quiet everywhere on the campsite. Sitting around a campfire together is of course still fine, as long as you keep your voices down so other guests aren’t disturbed.',
+    pt:'Party tents (gazebos) are not allowed',ps:'House rule, not an option: we’re a nature campsite. Putting up a tarp is fine.'},
+  de:{t:'Gut zu wissen: Wir sind ein Naturcampingplatz. Musik und Partyzelte sind nicht erlaubt, und ab 23:00 Uhr ist überall auf dem Campingplatz Ruhe. Gemütlich am Lagerfeuer sitzen dürfen Sie natürlich trotzdem, solange Sie so leise sprechen, dass andere Gäste nicht gestört werden.',
+    pt:'Partyzelte und Pavillons sind nicht erlaubt',ps:'Hausregel, keine Auswahl: Wir sind ein Naturcampingplatz. Ein Tarp dürfen Sie gerne spannen.'}};
+var NAT=NAT_ALL[lang]||NAT_ALL.en;
+function natOn(){return guestCat('adults')>=NAT_MIN}
+function natHtml(){return'<div class="tdw-nat" role="note"><p>'+esc(NAT.t)+'</p></div>'}
+// geen <input>: niets om aan te vinken, niets dat focus krijgt; schermlezers lezen gewoon de tekst
+function noPartyHtml(){return'<div class="tdw-opt tdw-opt-no"><div><strong>'+esc(NAT.pt)+'</strong><div class="tdw-optinfo">'+esc(NAT.ps)+'</div></div>'+
+  '<span class="tdw-noicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19L19 5" stroke="currentColor" stroke-width="2.4"/></svg></span></div>'}
 function gf(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 /* ---------- nieuw: kenmerken en akkoord met voorwaarden (nl/fr/en, de staat klaar voor als de site Duits krijgt) ---------- */
 // (de wordt pas gebruikt als 'de' in LANGS staat én de rest van de widget ook Duitse teksten krijgt; tot dan valt een Duitse pagina terug op Engels)
@@ -730,7 +754,7 @@ function groupHtml(){var v=persVars(),subj=gf(G.subj,v)+(S.arrival&&S.departure?
   return'<div class="tdw-group" role="status"><p class="tdw-group-h">'+esc(gf(G.h,v))+'</p><p>'+esc(gf(G.p,v))+'</p><ul>'+
     '<li><strong>'+esc(gf(G.a1h,v))+'</strong> '+esc(gf(G.a1,v))+'</li>'+
     '<li><strong>'+esc(G.a2h)+'</strong> '+esc(G.a2).replace('{mail}',link)+'</li></ul>'+
-    '<button type="button" class="tdw-link" id="tdw-fixg">'+esc(G.fix)+'</button></div>'}
+    (natOn()?'<p class="tdw-group-nat">'+esc(NAT.t)+'</p>':'')+'<button type="button" class="tdw-link" id="tdw-fixg">'+esc(G.fix)+'</button></div>'}
 
 /* ---------- datumkiezer met beschikbaarheid ---------- */
 function groupAccs(){return S.accIds.filter(function(id){var r=!!S.rental[id];return !S.equip?true:S.equip==='none'?r:!r})}
@@ -978,7 +1002,7 @@ function searchBar(){
   if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"><label for="tdw-len">'+esc(T.len)+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" value="'+esc(S.len)+'">'+
     (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+'</div>';
   var pm=persMax(),pt=guestTotal();
-  return h+'</div>'+(tooMany()?groupHtml():pm&&pt===pm?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(gf(G.max,{n:pm}))+'</p>':'')+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
+  return h+'</div>'+(tooMany()?groupHtml():pm&&pt===pm?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(gf(G.max,{n:pm}))+'</p>':'')+(!tooMany()&&natOn()?natHtml():'')+(NEEDS_LEN[S.equip]&&S.error!==t('tooLong',num(MAX_LEN))?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>':'')+(need()?'<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(need())+'</p>':'')}
 // wat ontbreekt nog om vanzelf te zoeken? (geen Zoek-knop meer, Daniël 29-11-2026)
 function need(){if(S.busy||S.results||S.error||tooMany())return'';if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
   if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase()));return''}
@@ -1060,7 +1084,8 @@ function render(){
       if(noprefOk)h+='<label class="tdw-place'+(S.placeId?'':' tdw-on')+'"><span class="tdw-ph"><input type="radio" name="tdw-place" value=""'+(S.placeId?'':' checked')+'><span><strong>'+esc(T.nopref)+'</strong><br><span class="tdw-muted">'+esc(T.noprefsub)+'</span>'+(fee?'<br><strong>'+esc(T.noFee)+'</strong>':'')+'</span></span></label>';
       h+=S.places.map(function(p){return placeCard(p,String(S.placeId)===String(p.id))}).join('')+'</div>'}
     var opts=(c.available_option_rows||[]).filter(function(o){return String(o.product_id)!==String(PREF_PRODUCT)}); // toeslag voorkeursplek gaat automatisch
-    if(opts.length)h+='<h3>'+esc(T.opts)+'</h3>'+opts.map(optionHtml).join('');
+    h+='<h3>'+esc(T.opts)+'</h3>'+opts.map(optionHtml).join('')+noPartyHtml();   // v17: partytentvakje altijd, ook zonder opties
+    if(natOn())h+=natHtml();
     h+='<h3>'+esc(T.details)+'</h3><div class="tdw-form">'+sortFields(S.form.main_traveler||[]).map(fieldHtml).join('')+'</div>';
     var pl=S.placeId&&S.places.filter(function(p){return String(p.id)===String(S.placeId)})[0];
     h+='</div><aside class="tdw-sum"><strong>'+esc(T.sum)+'</strong><div class="tdw-muted" style="margin:4px 0 10px">'+esc(a.name)+(pl?' · '+esc(placeInfo(pl).title):'')+'<br>'+esc(S.arrival)+' → '+esc(S.departure)+' · '+esc(nn===1?T.night:t('nights',nn))+'<br>'+esc(eName(S.equip))+(NEEDS_LEN[S.equip]&&guestLen()?' · '+esc(num(guestLen()))+' m':'')+'</div>';
