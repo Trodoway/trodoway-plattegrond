@@ -1,6 +1,6 @@
 {
  "versie": 1,
- "bijgewerkt": "2026-12-02T17:02:29.587Z",
+ "bijgewerkt": "2026-12-08T17:33:27.424Z",
  "kaart": {
   "bestand": "plattegrond-2027.svg",
   "breedte": 314.25,
@@ -8,7 +8,6 @@
  },
  "instellingen": {
   "boeken": "/boeken",
-  "toeslag": "€ 15",
   "toeslagProduct": 213755,
   "admin": 4437
  },
@@ -1795,6 +1794,13 @@
     ],
     "rotatie": 16,
     "noord": null
+   },
+   "fotos": {
+    "thumb": "fotos/p36-1-400.jpg",
+    "site": [
+     "fotos/p36-1.jpg",
+     "fotos/p36-2.jpg"
+    ]
    }
   },
   {
