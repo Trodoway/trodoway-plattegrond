@@ -710,6 +710,62 @@ var EX={
   klaarH:'Vielen Dank, Ihre Anfrage {n} wurde gesendet.',klaarT:'Das ist noch keine feste Buchung. Wir melden uns so schnell wie möglich, ob wir einen passenden Platz haben; danach erhalten Sie einen Zahlungslink per E-Mail.',bekijk:'Anfrage ansehen',
   mijn:'Sie sind über Meine Aufenthalte angemeldet: Wir haben Ihre Angaben bereits eingetragen.',weg:'Dieser Platz ist inzwischen nicht mehr frei. Wählen Sie einen anderen Platz oder lassen Sie uns wählen.',nietOnline:'Nicht verfügbar',kiesAantal:'Bitte wählen…'}};
 var X=EX[lang]||EX.en;
+/* ---------- servermeldingen in de taal van de gast (livegang stap 3, 10-12-2026) ----------
+   /boek/api geeft naast de Nederlandse tekst (fout/fouten) een code mee: melding {code,...} en meldingen [{code,...}] (worker/src/meldingen.js).
+   {n} aantal, {d} datum, {p} plek, {pl} lengte van de plek, {l} lengte van het kampeermiddel. FR = tu, DE = Sie. Nooit een spatie voor ! ? : ; */
+var MELD={
+ nl:{min_verblijf:'Bij aankomst op {d} is het minimumverblijf {n} nachten.',max_verblijf:'Je kunt hier hooguit {n} nachten blijven.',gesloten:'De camping is gesloten op {d}.',
+  niet_open:'Op {d} is de camping niet open voor online boekingen.',geen_prijs:'Op {d} kun je nog niet online boeken.',geen_aankomst:'Aankomen op {d} kan niet.',geen_vertrek:'Vertrekken op {d} kan niet.',
+  min_vooraf:'Boek minstens {n} dagen vooraf.',max_vooraf:'Je kunt hooguit {n} dagen vooraf boeken.',personen_max:'Op één plek kunnen hooguit {n} personen.',personen_min:'Minstens {n} personen.',
+  personen_geen:'Kies minstens 1 persoon.',max_honden:'Hooguit {n} honden per plek.',optie_max:'Deze extra kan hooguit {n} keer.',geen_plek_vrij:'Er is in deze periode geen plek meer vrij.',
+  plek_vanaf:'Plek {p} kun je pas boeken vanaf {d}.',plek_tot:'Plek {p} kun je alleen boeken tot {d}.',plek_niet_online:'Deze plek kun je niet online boeken.',
+  middel_type:'Dit type plek past niet bij je kampeermiddel.',middel_plek:'Plek {p} is niet geschikt voor een camper of caravan.',
+  plek_te_kort:'Plek {p} is {pl} m lang, je kampeermiddel {l} m. Kies een andere plek.',periode_ongeldig:'Kies een geldige aankomst- en vertrekdatum.',
+  te_lang:'Online kun je hooguit {n} nachten boeken. Mail ons voor een langer verblijf.',naam_ontbreekt:'Vul je voor- en achternaam in.',email_ongeldig:'Dit e-mailadres klopt niet.',
+  akkoord_nodig:'Ga akkoord met de voorwaarden en de privacyverklaring.',land_ontbreekt:'Kies je land.',accommodatie_niet_online:'Dit type plek kun je niet online boeken.',
+  te_vaak:'Even te veel pogingen. Probeer het over een kwartier opnieuw.',voucher_verlopen:'Deze code is verlopen.',voucher_op:'Deze code is al helemaal gebruikt.',voucher_nog_niet:'Deze code is nog niet geldig.'},
+ fr:{min_verblijf:'Pour une arrivée le {d}, le séjour minimum est de {n} nuits.',max_verblijf:'Tu peux rester au maximum {n} nuits.',gesloten:'Le camping est fermé le {d}.',
+  niet_open:'Le {d}, le camping n’est pas ouvert aux réservations en ligne.',geen_prijs:'Le {d}, la réservation en ligne n’est pas encore possible.',geen_aankomst:'Arrivée impossible le {d}.',geen_vertrek:'Départ impossible le {d}.',
+  min_vooraf:'Réserve au moins {n} jours à l’avance.',max_vooraf:'Tu peux réserver au maximum {n} jours à l’avance.',personen_max:'Maximum {n} personnes par emplacement.',personen_min:'Minimum {n} personnes.',
+  personen_geen:'Choisis au moins 1 personne.',max_honden:'Maximum {n} chiens par emplacement.',optie_max:'Cette option est limitée à {n}.',geen_plek_vrij:'Il n’y a plus d’emplacement libre pour ces dates.',
+  plek_vanaf:'L’emplacement {p} est réservable à partir du {d}.',plek_tot:'L’emplacement {p} est réservable seulement jusqu’au {d}.',plek_niet_online:'Cet emplacement n’est pas réservable en ligne.',
+  middel_type:'Ce type d’emplacement ne convient pas à ton équipement.',middel_plek:'L’emplacement {p} ne convient pas à un camping-car ou une caravane.',
+  plek_te_kort:'L’emplacement {p} mesure {pl} m, ton équipement {l} m. Choisis un autre emplacement.',periode_ongeldig:'Choisis une date d’arrivée et de départ valables.',
+  te_lang:'En ligne, tu peux réserver au maximum {n} nuits. Écris-nous pour un séjour plus long.',naam_ontbreekt:'Indique ton prénom et ton nom.',email_ongeldig:'Cette adresse e-mail n’est pas correcte.',
+  akkoord_nodig:'Accepte les conditions et la déclaration de confidentialité.',land_ontbreekt:'Choisis ton pays.',accommodatie_niet_online:'Ce type d’emplacement n’est pas réservable en ligne.',
+  te_vaak:'Trop de tentatives. Réessaie dans un quart d’heure.',voucher_verlopen:'Ce code a expiré.',voucher_op:'Ce code a déjà été entièrement utilisé.',voucher_nog_niet:'Ce code n’est pas encore valable.'},
+ en:{min_verblijf:'Arriving on {d}, the minimum stay is {n} nights.',max_verblijf:'You can stay at most {n} nights.',gesloten:'The campsite is closed on {d}.',
+  niet_open:'On {d} the campsite is not open for online bookings.',geen_prijs:'Online booking is not yet possible on {d}.',geen_aankomst:'Arrival is not possible on {d}.',geen_vertrek:'Departure is not possible on {d}.',
+  min_vooraf:'Please book at least {n} days in advance.',max_vooraf:'You can book at most {n} days in advance.',personen_max:'A pitch takes at most {n} people.',personen_min:'At least {n} people.',
+  personen_geen:'Choose at least 1 person.',max_honden:'At most {n} dogs per pitch.',optie_max:'This extra is limited to {n}.',geen_plek_vrij:'There are no pitches left for these dates.',
+  plek_vanaf:'Pitch {p} can be booked from {d}.',plek_tot:'Pitch {p} can only be booked until {d}.',plek_niet_online:'This pitch cannot be booked online.',
+  middel_type:'This type of pitch does not suit your camping gear.',middel_plek:'Pitch {p} is not suitable for a motorhome or caravan.',
+  plek_te_kort:'Pitch {p} is {pl} m long, your camping gear {l} m. Please choose another pitch.',periode_ongeldig:'Please choose a valid arrival and departure date.',
+  te_lang:'Online you can book at most {n} nights. Email us for a longer stay.',naam_ontbreekt:'Please enter your first and last name.',email_ongeldig:'This email address is not correct.',
+  akkoord_nodig:'Please accept the terms and the privacy statement.',land_ontbreekt:'Please choose your country.',accommodatie_niet_online:'This type of pitch cannot be booked online.',
+  te_vaak:'Too many attempts. Please try again in fifteen minutes.',voucher_verlopen:'This code has expired.',voucher_op:'This code has been fully used.',voucher_nog_niet:'This code is not valid yet.'},
+ de:{min_verblijf:'Bei Anreise am {d} beträgt der Mindestaufenthalt {n} Nächte.',max_verblijf:'Sie können höchstens {n} Nächte bleiben.',gesloten:'Der Campingplatz ist am {d} geschlossen.',
+  niet_open:'Am {d} ist der Campingplatz nicht für Online-Buchungen geöffnet.',geen_prijs:'Am {d} ist eine Online-Buchung noch nicht möglich.',geen_aankomst:'Eine Anreise am {d} ist nicht möglich.',geen_vertrek:'Eine Abreise am {d} ist nicht möglich.',
+  min_vooraf:'Bitte buchen Sie mindestens {n} Tage im Voraus.',max_vooraf:'Sie können höchstens {n} Tage im Voraus buchen.',personen_max:'Pro Platz höchstens {n} Personen.',personen_min:'Mindestens {n} Personen.',
+  personen_geen:'Bitte wählen Sie mindestens 1 Person.',max_honden:'Höchstens {n} Hunde pro Platz.',optie_max:'Dieses Extra ist auf {n} begrenzt.',geen_plek_vrij:'In diesem Zeitraum ist kein Platz mehr frei.',
+  plek_vanaf:'Platz {p} ist ab dem {d} buchbar.',plek_tot:'Platz {p} ist nur bis zum {d} buchbar.',plek_niet_online:'Dieser Platz ist online nicht buchbar.',
+  middel_type:'Diese Platzart passt nicht zu Ihrer Campingausrüstung.',middel_plek:'Platz {p} ist nicht für ein Wohnmobil oder einen Wohnwagen geeignet.',
+  plek_te_kort:'Platz {p} ist {pl} m lang, Ihre Ausrüstung {l} m. Bitte wählen Sie einen anderen Platz.',periode_ongeldig:'Bitte wählen Sie ein gültiges An- und Abreisedatum.',
+  te_lang:'Online können Sie höchstens {n} Nächte buchen. Schreiben Sie uns für einen längeren Aufenthalt.',naam_ontbreekt:'Bitte geben Sie Vor- und Nachnamen ein.',email_ongeldig:'Diese E-Mail-Adresse ist nicht korrekt.',
+  akkoord_nodig:'Bitte akzeptieren Sie die Bedingungen und die Datenschutzerklärung.',land_ontbreekt:'Bitte wählen Sie Ihr Land.',accommodatie_niet_online:'Diese Platzart ist online nicht buchbar.',
+  te_vaak:'Zu viele Versuche. Bitte versuchen Sie es in einer Viertelstunde erneut.',voucher_verlopen:'Dieser Code ist abgelaufen.',voucher_op:'Dieser Code wurde bereits vollständig eingelöst.',voucher_nog_niet:'Dieser Code ist noch nicht gültig.'}};
+var MT=MELD[lang]||MELD.en;
+// één melding {code,...} -> tekst in de taal van de gast; null = onbekend (dan de oude weergave)
+function meldTekst(m){if(!m||!m.code)return null;var c=m.code;
+  if(c==='personen_volw')return X.fVolw;if(c==='personen_kind')return X.fKind;if(c==='vol')return X.vol;if(c==='plek_net_bezet')return X.weg;
+  if(c==='accommodatie_onbekend')c='accommodatie_niet_online';if(/^voucher_(onbekend|ongeldig)$/.test(c))return X.vfout;if(c==='ongeldige_aanvraag')return T.err;
+  var s=MT[c];if(!s)return null;
+  var d=m.datum||(m.datums&&m.datums.map(datum).join(', '));
+  return s.replace('{n}',m.nachten!=null?m.nachten:m.dagen!=null?m.dagen:m.aantal!=null?m.aantal:'').replace('{d}',m.datum?datum(m.datum):d||'')
+    .replace('{pl}',m.plek_lengte!=null?num(m.plek_lengte):'').replace('{l}',m.lengte!=null?num(m.lengte):'').replace('{p}',m.plek||'')}
+// lijst meldingen -> unieke teksten (zonder 'vol'); null als er één niet herkend is (dan de oude weergave)
+function meldTeksten(lijst,zonderVol){if(!lijst||!lijst.length)return null;var uit=[];
+  for(var i=0;i<lijst.length;i++){if(zonderVol&&lijst[i].code==='vol')continue;var s=meldTekst(lijst[i]);if(s==null)return null;if(uit.indexOf(s)<0)uit.push(s)}return uit}
 
 /* ---------- hulpjes ---------- */
 var root=document.getElementById('tdw-booking');
@@ -725,8 +781,9 @@ function num(v){return Number(v).toLocaleString(lang,{maximumFractionDigits:1})}
 function eLow(k){return lang==='de'?eName(k):eName(k).toLowerCase()}
 function post(pad,body){return fetch(BOEK_API+pad,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok&&!(j&&j.fouten)){var e=new Error(foutTekst(j,r.status));e.soort=j&&j.soort;e.status=r.status;throw e}return j})})}
-// foutcodes van de server (soort) in de taal van de gast; andere servermeldingen zijn Nederlands -> alleen in nl tonen
+// servermelding in de taal van de gast: eerst de code (melding), dan soort; onbekende NL-tekst alleen in nl tonen
 function foutTekst(j,st){var s=j&&j.soort;
+  var mt=j&&meldTekst(j.melding);if(mt)return mt;
   if(s==='personen_volw')return X.fVolw;if(s==='personen_kind')return X.fKind;if(s==='middel_type'||s==='middel_plek')return T.none;
   if(st===409)return X.weg;if(st===429)return T.err;
   return lang==='nl'&&j&&j.fout?T.err+' ('+j.fout+')':T.err}
@@ -824,7 +881,9 @@ function searchBar(){
   var n=need();if(n)h+='<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(n)+'</p>';
   return h}
 function choiceHtml(){
-  var n=fitCount();if(!n){var rg=[];(S.results.accommodaties||[]).filter(accFits).forEach(function(a){(a.fouten||[]).forEach(function(f){if(f!=='vol'&&rg.indexOf(f)<0)rg.push(f)})});
+  var n=fitCount();if(!n){var rg=[],mt=[],mok=true;(S.results.accommodaties||[]).filter(accFits).forEach(function(a){(a.fouten||[]).forEach(function(f){if(f!=='vol'&&rg.indexOf(f)<0)rg.push(f)});
+      var x=meldTeksten(a.meldingen,true);if(x==null){if((a.fouten||[]).some(function(f){return f!=='vol'}))mok=false}else x.forEach(function(s){if(mt.indexOf(s)<0)mt.push(s)})});
+    if(rg.length&&mok&&mt.length)return'<div class="tdw-err" style="margin-top:14px">'+esc(X.regel)+'<br>'+mt.map(esc).join('<br>')+'</div>';
     return rg.length?'<div class="tdw-err" style="margin-top:14px">'+esc(lang==='nl'?X.regel+' ('+rg.join('; ')+')':X.regel)+'</div>':'<p class="tdw-none">'+esc(T.none)+'</p>'}
   var fee=feeStr(),self=S.mode==='self',L=CHT();
   return'<p class="tdw-count">'+esc(n===1?T.fit1:t('fit',n))+'</p><div class="tdw-choice">'+
@@ -838,7 +897,7 @@ function typeHtml(){
   return'<h3>'+esc(X.typeH)+'</h3><p class="tdw-muted" style="margin:0 0 8px">'+esc(X.kiesType)+'</p><div class="tdw-choice">'+l.map(function(a){var on=S.acc&&S.acc.id===a.id,ok=a.ok&&a.plekken.some(function(p){return fitsPlek(p.id)});
     return'<div class="tdw-ch'+(on?' tdw-on':'')+(ok?'':' tdw-off')+'"><button type="button" class="tdw-chh" data-type="'+a.id+'" aria-pressed="'+on+'"'+(ok?'':' disabled')+'><strong>'+esc(typeNaam(a))+'</strong>'+
       '<span><ul style="margin:4px 0 0;padding-left:18px">'+(X['uitleg_'+a.type]||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></span>'+
-      '<span>'+(ok?'<strong>'+esc(eur(a.totaal))+'</strong>':esc(a.fouten&&a.fouten.indexOf('vol')>=0?X.vol:X.nietOnline))+'</span></button></div>'}).join('')+'</div>'}
+      '<span>'+(ok?'<strong>'+esc(eur(a.totaal))+'</strong>':esc(a.fouten&&a.fouten.indexOf('vol')>=0?X.vol:((meldTeksten(a.meldingen,true)||[])[0]||X.nietOnline)))+'</span></button></div>'}).join('')+'</div>'}
 function plekBlok(){
   var h='<h3>'+esc(X.plekH)+'</h3>';
   if(S.placeId){var p=S.pk&&S.pk[String(S.placeId)];h+='<div class="tdw-place tdw-on" style="cursor:default"><span><strong>'+esc(gf(X.plekNr,{n:S.placeNr||(p&&p.nr)||''}))+'</strong> · '+esc(typeNaam(S.acc))+'</span>'+
@@ -878,7 +937,7 @@ function formHtml(){
   h+='<input class="tdw-sr" id="tdw-website" tabindex="-1" autocomplete="off" aria-hidden="true" value="">';
   return h}
 function rowsHtml(){var p=S.price;if(S.priceBusy&&!p)return'<p class="tdw-muted">'+esc(T.load)+'</p>';if(!p)return'';
-  if(!p.ok)return'<div class="tdw-err">'+esc(lang==='nl'?(p.fouten||[]).join('; '):X.nietOnline)+'</div>';
+  if(!p.ok){var pm=meldTeksten(p.meldingen);return'<div class="tdw-err">'+(pm&&pm.length?pm.map(esc).join('<br>'):esc(lang==='nl'?(p.fouten||[]).join('; '):X.nietOnline))+'</div>'}
   var h=(p.regels||[]).filter(function(r){return Number(r.totaal)}).map(function(r){return'<div class="tdw-row"><span>'+esc((r.namen&&r.namen[lang])||r.omschrijving)+(Number(r.aantal)>1?' × '+esc(r.aantal):'')+'</span><span>'+esc(eur(r.totaal))+'</span></div>'}).join('');
   h+='<div class="tdw-row tdw-total"><span>'+esc(T.total)+'</span><span>'+esc(eur(p.totaal))+'</span></div>';
   var a=p.aanbetaling||{};if(direct())return h;
@@ -950,7 +1009,7 @@ function submit(){
     if(e.status===409){S.placeId=null;S.placeNr='';loadPrice()}
     render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'})})}
 function checkVoucher(){var c=String(S.values.vouchercode||'').trim();if(!c)return;
-  post('/voucher',{code:c}).then(function(j){S.voucherMsg=gf(X.vok,{b:eur(j.saldo),d:j.geldig_tot||''});render()}).catch(function(){S.voucherMsg=X.vfout;render()})}
+  post('/voucher',{code:c}).then(function(j){S.voucherMsg=gf(X.vok,{b:eur(j.saldo),d:j.geldig_tot||''});render()}).catch(function(e){S.voucherMsg=e&&e.message&&e.message!==T.err?e.message:X.vfout;render()})}
 
 /* ---------- kaart ---------- */
 function mapEl(){return document.getElementById('tdw-map')}

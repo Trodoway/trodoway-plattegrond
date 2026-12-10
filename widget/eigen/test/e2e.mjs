@@ -140,6 +140,18 @@ async function kaartPlek() {
   await js(`window.tdwBookPlace(200529,'51')`);
   await tot('!!document.querySelector(".tdw-err")');
   check(/51/.test(await tekst('.tdw-err')), 'plek 51 in mei 2027 niet te boeken: ' + (await tekst('.tdw-err')));
+  // livegang stap 3: servermeldingen in de taal van de gast (code uit /boek/api)
+  for (const [pad, re, wat] of [['/fr/reserver', /séjour minimum est de 3 nuits/, 'FR'], ['/en/book', /minimum stay is 3 nights/, 'EN'], ['/de/buchen', /Mindestaufenthalt 3 Nächte/, 'DE']]) {
+    await ga(`${BASIS}${pad}?aankomst=2027-05-14&vertrek=2027-05-16`);
+    await tot('!!document.querySelector("#tdw-volw")');
+    await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+    await tot('!!document.querySelector(".tdw-err")');
+    const t = await tekst('.tdw-err');
+    check(re.test(t) && !/minimumverblijf/.test(t), `Hemelvaart ${wat}: minimumverblijf in de eigen taal (${t.replace(/\s+/g, ' ').slice(-140)})`);
+  }
+  // server: voorkeursplek 51 in mei = melding plek_vanaf met plek en datum (de widget toont die in de taal van de gast)
+  const m51 = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accommodatie_id:200558,plek_id:200529,voorkeursplek:true,aankomst:'2027-05-24',vertrek:'2027-05-26',volwassenen:2,kinderen:0,kampeermiddel:'tent',voornaam:'E2e',achternaam:'Test',email:'e2e@example.com',land:'BE',taal:'de',akkoord_voorwaarden:true,akkoord_privacy:true})}).then(r=>r.json())`);
+  check(m51.melding && m51.melding.code === 'plek_vanaf' && m51.melding.plek === '51' && m51.melding.datum === '2027-06-01' && /vanaf/.test(m51.fout), 'server: melding plek_vanaf (51, 2027-06-01) naast de NL-tekst');
   const vrij = await js(`window.tdwAvail('2027-05-24','2027-05-26').then(o=>Object.keys(o['200558']||{}))`);
   check(!vrij.includes('200529'), 'plek 51 niet vrij volgens /boek/api in mei');
   const juni = await js(`window.tdwAvail('2027-06-14','2027-06-16').then(o=>Object.keys(o['200558']||{}))`);
