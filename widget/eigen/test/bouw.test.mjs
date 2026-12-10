@@ -1,0 +1,40 @@
+// node --test widget/eigen/test/   (snelle controles zonder browser; de browsertest is e2e.mjs)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { bouw } from '../bouw.mjs';
+
+const p = (x) => fileURLToPath(new URL(x, import.meta.url));
+const widget = fs.readFileSync(p('../../widget.html'), 'utf8');
+const kern = fs.readFileSync(p('../boeking-kern.js'), 'utf8');
+const eigen = fs.readFileSync(p('../../eigen.html'), 'utf8');
+const scripts = (h) => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+
+test('eigen.html is up-to-date met widget.html + boeking-kern.js', () => assert.equal(eigen, bouw(widget, kern)));
+test('geen camping.care-sleutel, -reservering of -betaalpagina in eigen.html', () => {
+  assert.doesNotMatch(eigen, /pub_[A-Za-z0-9]{20,}/);
+  assert.doesNotMatch(eigen, /booking\.camping\.care|api\.camping\.care\/v21\/reservations|'\/reservations'/);
+});
+test('alle scripts in eigen.html zijn geldige JavaScript', () => { for (const s of scripts(eigen)) assert.doesNotThrow(() => new Function(s)); });
+test('de kaart vraagt beschikbaarheid aan Het grote boek en geen foto\'s aan camping.care', () => {
+  assert.match(eigen, /window\.tdwAvail&&!MOCK\)\?window\.tdwAvail\(S\.arrival,S\.departure\)/);
+  assert.match(eigen, /function loadMedia\(p\)\{if\(window\.TDW_EIGEN\|\|/);
+  assert.match(eigen, /var BOEK_API=String\(window\.TDW_BOEK_API\|\|''\)/);
+});
+test('stijlen, plattegrond en datumkiezer van widget.html blijven gelijk', () => {
+  for (const stuk of [/<style>[\s\S]*?<\/style>/g]) { const a = widget.match(stuk), b = eigen.match(stuk); assert.deepEqual(b, a); }
+  assert.ok(eigen.includes('<div id="tdw-map" data-src="https://trodoway.github.io/trodoway-plattegrond/"></div>'));
+  assert.ok(eigen.includes('cc-date-range-picker.js"></script>'));
+});
+test('widget.html (camping.care) zelf is niet veranderd door de bouw', () => assert.match(widget, /var KEY='pub_/));
+test('versie.json: motor staat nog op camping.care', () => {
+  const v = JSON.parse(fs.readFileSync(p('../../versie.json'), 'utf8'));
+  assert.equal(v.motor, 'cc');
+  assert.notEqual(v.extras, true);
+});
+test('verplichte aantallen zonder standaard, kampeermiddelen zoals Het grote boek', () => {
+  assert.match(kern, /adults:null,children:null/);
+  assert.match(kern, /MIDDEL=\{tent:'tent',camper:'camper',caravan:'caravan',rooftop:'daktent',folding:'vouwwagen'\}/);
+  for (const taal of ['nl', 'fr', 'en', 'de']) assert.match(kern, new RegExp(` ${taal}:\\{pers:`));
+});
