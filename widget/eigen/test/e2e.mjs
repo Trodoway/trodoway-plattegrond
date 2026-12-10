@@ -87,6 +87,8 @@ async function boekFlow(taal, mobiel, nrGast) {
   await tot('/TDW-\\d+/.test(document.querySelector("#tdw-booking").innerText)');
   const t = await tekst('#tdw-booking');
   check(/TDW-\d+/.test(t), 'aanvraag gemaakt: ' + (t.match(/TDW-\d+/) || [''])[0]);
+  // betaalflow (besluit Daniël 10-12-2026, gecorrigeerd): aanvraag, na bevestiging een betaallink per e-mail
+  check(({ nl: /krijg je een betaallink per e-mail/, fr: /un lien de paiement par e-mail/, en: /a payment link by e-mail/, de: /einen Zahlungslink per E-Mail/ })[taal].test(t), 'bedanktekst: betaallink na bevestiging (' + taal + ')');
   check(await js('(window.tdwMetingen||[]).some(function(m){return m[0]==="booking-request"})'), 'meting booking-request');
   check(await js('document.getElementById("tdw-map").hidden'), 'kaart verborgen na de aanvraag');
   await scherm(`5-aanvraag-verstuurd-${sfx}`, mobiel);
