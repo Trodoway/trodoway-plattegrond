@@ -59,6 +59,9 @@ async function boekFlow(taal, mobiel, nrGast) {
   check(await js('document.querySelector("#tdw-volw").value===""&&document.querySelector("#tdw-kind").value===""'), 'aantallen zonder standaard');
   check(/\S/.test(await tekst('#tdw-booking [role=status]')), 'hint wat nog ontbreekt');
   check(await js('!/camping\\.care/i.test(document.querySelector("#tdw-booking").innerText)'), 'geen camping.care in de tekst');
+  await tot('!!customElements.get("cc-date-range-input")', 10000).catch(() => {});
+  check(await js('!!customElements.get("cc-date-range-input")&&!!document.querySelector("#tdw-booking cc-date-range-input")'), 'datumkiezer geladen (zelf gehost)');
+  check(await js('(function(){var r=performance.getEntriesByType("resource").map(function(e){return e.name});return r.some(function(n){return /\\/widget\\/vendor\\/cc-date-range-picker\\.js/.test(n)})&&r.some(function(n){return /\\/widget\\/vendor\\/lit-3\\.2\\.0\\.js/.test(n)})&&!r.some(function(n){return /jsdelivr|unpkg|githubusercontent/.test(n)})})()'), 'datumkiezer + Lit uit widget/vendor, niets van jsDelivr');
   await scherm(`1-start-${sfx}`, mobiel);
   await zet('#tdw-volw', 2); await zet('#tdw-kind', 1);
   check(!(await js('!!document.querySelector(".tdw-count")')), 'zonder kampeermiddel nog niet zoeken');

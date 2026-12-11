@@ -38,3 +38,16 @@ test('verplichte aantallen zonder standaard, kampeermiddelen zoals Het grote boe
   assert.match(kern, /MIDDEL=\{tent:'tent',camper:'camper',caravan:'caravan',rooftop:'daktent',folding:'vouwwagen'\}/);
   for (const taal of ['nl', 'fr', 'en', 'de']) assert.match(kern, new RegExp(` ${taal}:\\{pers:`));
 });
+test('datumkiezer zelf gehost: eigen.html laadt widget/vendor, geen CDN; vendor laadt niets van buiten', () => {
+  assert.ok(eigen.includes('<script type="module" src="https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js"></script>'));
+  assert.doesNotMatch(eigen, /cdn\.jsdelivr\.net|unpkg\.com|raw\.githubusercontent\.com/);
+  const picker = fs.readFileSync(p('../../vendor/cc-date-range-picker.js'), 'utf8');
+  const lit = fs.readFileSync(p('../../vendor/lit-3.2.0.js'), 'utf8');
+  assert.match(picker, /\} from '\.\/lit-3\.2\.0\.js';/);
+  for (const js of [picker, lit]) {
+    const imports = [...js.matchAll(/^\s*(?:import|export)[^;'"]*?(?:from\s*)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+    for (const i of imports) assert.ok(i.startsWith('./'), 'externe import: ' + i);
+    assert.doesNotMatch(js, /import\(\s*['"]https?:|@import|fonts\.googleapis/);
+  }
+  for (const f of ['LICENSE-Apache-2.0.txt', 'NOTICE-camping-care.txt', 'LICENSE-lit-BSD-3-Clause.txt']) assert.ok(fs.existsSync(p('../../vendor/' + f)), f);
+});

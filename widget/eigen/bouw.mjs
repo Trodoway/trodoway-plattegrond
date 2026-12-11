@@ -33,6 +33,10 @@ export function bouw(html, kernJs) {
   vervang('if(!MOCK&&!isSite()){S.onlySite=true;update();return}', 'if(!MOCK&&!window.tdwAvail&&!isSite()){S.onlySite=true;update();return}');
   vervang('var job=MOCK?fetch(MOCK', "var job=(window.tdwAvail&&!MOCK)?window.tdwAvail(S.arrival,S.departure).then(function(m){accs.forEach(function(a){res[a]=m[a]||{}})}):MOCK?fetch(MOCK");
   vervang('function loadMedia(p){if(S.media[p.ccId]||', 'function loadMedia(p){if(window.TDW_EIGEN||S.media[p.ccId]||');
+  // datumkiezer zelf gehost (11-12-2026, regel Daniël: zo weinig mogelijk externe diensten): widget/vendor/ i.p.v. jsDelivr/GitHub van CampingCare
+  vervang('https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js',
+    'https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js');
+  if (/cdn\.jsdelivr\.net|raw\.githubusercontent\.com|unpkg\.com/.test(uit)) fout('er staat nog een CDN-adres in (jsDelivr/unpkg/GitHub raw)');
   if (/pub_[A-Za-z0-9]{20,}/.test(uit)) fout('er staat nog een camping.care-sleutel in');
   if (/api\.camping\.care\/v21\/reservations|'\/reservations'/.test(uit)) fout('er staat nog een camping.care-reservering in');
   const kop = '<!-- ===== Tro Do Way - boekingswidget EIGEN SYSTEEM (Het grote boek, /boek/api), concept A5 10-12-2026, NIET LIVE.\n' +

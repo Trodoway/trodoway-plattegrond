@@ -1,0 +1,35 @@
+Camping.care public Claude skills
+Copyright 2026 Camping.care B.V.
+
+This product includes software and documentation developed by Camping.care B.V.
+(https://camping.care).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file for the
+full terms. If you redistribute this work, in whole or in part, you must keep
+this NOTICE file with it (Apache-2.0 section 4(d)).
+
+TRADEMARKS
+----------
+"Camping.care", "Hotel.care", "Starfish" and the Camping.care logo are
+trademarks of Camping.care B.V. The Apache-2.0 license grants you rights to the
+copyrighted material in this repository; it does NOT grant permission to use
+these names or logos to name, brand, endorse or promote your own product or
+service. You may of course use them factually — for example "integrates with
+Camping.care".
+
+USE OF THE CAMPING.CARE API
+---------------------------
+Several skills describe how to call Camping.care APIs (api.camping.care,
+accounts.camping.care, agents.starfish.care). This license covers the
+documentation and example code only. Access to and use of those APIs is
+governed separately by your Camping.care agreement and the terms at
+https://camping.care — and requires credentials issued by Camping.care.
+
+THIRD-PARTY COMPONENTS
+----------------------
+No third-party code is redistributed in this repository.
+
+skills/starfish-date-range-picker/assets/cc-date-range-picker.js imports Lit
+(https://lit.dev) from a CDN at runtime. Lit is Copyright Google LLC and is
+licensed under BSD-3-Clause; it is a dependency of that component, not part of
+this distribution.
