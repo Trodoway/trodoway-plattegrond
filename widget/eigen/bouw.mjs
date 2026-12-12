@@ -36,6 +36,12 @@ export function bouw(html, kernJs) {
   // datumkiezer zelf gehost (11-12-2026, regel Daniël: zo weinig mogelijk externe diensten): widget/vendor/ i.p.v. jsDelivr/GitHub van CampingCare
   vervang('https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js',
     'https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js');
+  // geen maximum aantal personen per plek op de site en geen "boek 2 plekken" (Daniël 1-12 en 7-12-2026, kennisbank-lily.md): ongebruikte
+  // teksten van de camping.care-widget (G_ALL en het v15-blok van de kaart) niet meenemen; de kaart krijgt van de kern ook geen maxPers
+  const knip = (van, tot, nieuwTekst) => { const a = uit.indexOf(van), b = uit.indexOf(tot, a); if (a < 0 || b < 0 || uit.indexOf(van, a + 1) >= 0) fout('personentekst niet (precies 1x) gevonden: ' + van.slice(0, 40)); uit = uit.slice(0, a) + nieuwTekst + uit.slice(b + tot.length); };
+  if (/[^_A-Za-z0-9.]G\.[a-z]/.test(kernJs)) fout('de kern gebruikt G (personenteksten van camping.care)');
+  knip('// maximum aantal personen per plek: het getal komt uit camping.care', 'var G=G_ALL[lang]||G_ALL.en;\n', "var MAIL='info@trodoway.be';\n");
+  knip('/* v15: teksten voor max. personen per plek (getal uit camping.care) */', "T.why.pers=X.w||'';T.persHint=X.h||''})();\n", "T.why.pers='';T.persHint='';\n");
   if (/cdn\.jsdelivr\.net|raw\.githubusercontent\.com|unpkg\.com/.test(uit)) fout('er staat nog een CDN-adres in (jsDelivr/unpkg/GitHub raw)');
   if (/pub_[A-Za-z0-9]{20,}/.test(uit)) fout('er staat nog een camping.care-sleutel in');
   if (/api\.camping\.care\/v21\/reservations|'\/reservations'/.test(uit)) fout('er staat nog een camping.care-reservering in');

@@ -25,7 +25,7 @@ async function verbind() {
   for (let i = 0; i < 50; i++) { try { const l = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); const p = l.find((x) => x.type === 'page'); if (p) return p.webSocketDebuggerUrl; } catch {} await wacht(200); }
   throw new Error('Chrome start niet');
 }
-let nr = 0; const wachtend = new Map();
+const verzoeken = []; let nr = 0; const wachtend = new Map();
 function cdp(method, params = {}) { const id = ++nr; ws.send(JSON.stringify({ id, method, params })); return new Promise((ok, nok) => wachtend.set(id, { ok, nok })); }
 async function js(expr) { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; }
 async function tot(expr, ms = 15000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await js(expr)) return true; } catch {} await wacht(150); } throw new Error('wacht te lang op: ' + expr); }
@@ -61,7 +61,7 @@ async function boekFlow(taal, mobiel, nrGast) {
   check(await js('!/camping\\.care/i.test(document.querySelector("#tdw-booking").innerText)'), 'geen camping.care in de tekst');
   await tot('!!customElements.get("cc-date-range-input")', 10000).catch(() => {});
   check(await js('!!customElements.get("cc-date-range-input")&&!!document.querySelector("#tdw-booking cc-date-range-input")'), 'datumkiezer geladen (zelf gehost)');
-  check(await js('(function(){var r=performance.getEntriesByType("resource").map(function(e){return e.name});return r.some(function(n){return /\\/widget\\/vendor\\/cc-date-range-picker\\.js/.test(n)})&&r.some(function(n){return /\\/widget\\/vendor\\/lit-3\\.2\\.0\\.js/.test(n)})&&!r.some(function(n){return /jsdelivr|unpkg|githubusercontent/.test(n)})})()'), 'datumkiezer + Lit uit widget/vendor, niets van jsDelivr');
+  check(await js('(function(){var r=performance.getEntriesByType("resource").map(function(e){return e.name});return r.some(function(n){return /\\/widget(-test)?\\/vendor\\/cc-date-range-picker\\.js/.test(n)})&&r.some(function(n){return /\\/widget(-test)?\\/vendor\\/lit-3\\.2\\.0\\.js/.test(n)})&&!r.some(function(n){return /jsdelivr|unpkg|githubusercontent/.test(n)})})()'), 'datumkiezer + Lit uit widget/vendor, niets van jsDelivr');
   await scherm(`1-start-${sfx}`, mobiel);
   await zet('#tdw-volw', 2); await zet('#tdw-kind', 1);
   check(!(await js('!!document.querySelector(".tdw-count")')), 'zonder kampeermiddel nog niet zoeken');
@@ -196,17 +196,39 @@ async function mijn() {
   await js(`fetch('/mijn/api/uit',{method:'POST',credentials:'same-origin',headers:{'X-TDW':'1'}}).then(r=>r.status)`);
 }
 
+/** Te veel personen voor één plek: geen aantal en geen "boek 2 plekken" in beeld (Daniël 1-12 en 7-12-2026), wel mail ons. */
+async function teVeel() {
+  console.log('\n== 7 personen (4 + 3): neutrale melding');
+  for (const taal of ['nl', 'fr', 'en', 'de']) {
+    await venster(taal === 'nl');
+    await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}`);
+    await tot('!!document.querySelector("#tdw-volw")');
+    await zet('#tdw-volw', 4); await zet('#tdw-kind', 3); await zet('#tdw-equip', 'tent');
+    await tot('/info@trodoway/.test(document.querySelector("#tdw-booking").innerText)', 8000).catch(() => {});
+    const x = await tekst('#tdw-booking'), k = await tekst('#tdw-map');
+    check(/info@trodoway/.test(x), `${taal}: melding met mailadres`);
+    check(!/\b6\b[^.]{0,12}(pers|people)/i.test(x + k), `${taal}: geen maximum van 6 in beeld`);
+    check(!(await js('!!document.querySelector("#tdw-book")&&!document.querySelector("#tdw-book").disabled')), `${taal}: niet te versturen`);
+    await scherm(`9-zeven-personen-${taal}`, taal === 'nl');
+  }
+}
+
 try {
   ws = new WebSocket(await verbind());
   await new Promise((r) => ws.addEventListener('open', r, { once: true }));
-  ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && wachtend.has(m.id)) { const w = wachtend.get(m.id); wachtend.delete(m.id); m.error ? w.nok(new Error(m.error.message)) : w.ok(m.result); } });
-  await cdp('Page.enable'); await cdp('Runtime.enable');
+  ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.method === 'Network.requestWillBeSent') verzoeken.push(m.params.request.url); if (m.id && wachtend.has(m.id)) { const w = wachtend.get(m.id); wachtend.delete(m.id); m.error ? w.nok(new Error(m.error.message)) : w.ok(m.result); } });
+  await cdp('Network.enable'); await cdp('Page.enable'); await cdp('Runtime.enable');
   const stempel = Date.now().toString(36);
   for (const taal of ['nl', 'fr', 'en', 'de']) await boekFlow(taal, false, stempel);
   for (const taal of ['nl', 'de']) await boekFlow(taal, true, stempel + 'm');
   await caravan();
   await kaartPlek();
   await mijn();
+  await teVeel();
+  console.log('\n== netwerk');
+  const extern = [...new Set(verzoeken.map((u) => { try { return new URL(u).origin; } catch { return ''; } }).filter((x) => /^https?:/.test(x) && x !== new URL(BASIS).origin))];
+  check(!verzoeken.some((u) => /camping\.care|anthropic|claude\.ai|jsdelivr|unpkg/i.test(u)), 'geen verzoek naar camping.care, Claude of een CDN');
+  console.log('  andere adressen:', extern.join(', ') || 'geen');
 } catch (e) { fouten++; console.log('  FOUT', e.message); }
 finally {
   console.log(`\n${ok} ok, ${fouten} fout`);

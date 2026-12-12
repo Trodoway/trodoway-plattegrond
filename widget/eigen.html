@@ -572,26 +572,7 @@ if(CH.nl)CH.nl.selfTxtN='Met toeslag per verblijf, het bedrag zie je in het tota
 if(CH.fr)CH.fr.selfTxtN='Avec un supplément par séjour, tu vois le montant dans le total. Touche un emplacement vert sur le plan ci-dessous.';
 if(CH.en)CH.en.selfTxtN='With a surcharge per stay; you’ll see the amount in the total. Tap a green pitch on the map below.';
 if(CH.de)CH.de.selfTxtN='Mit Aufpreis pro Aufenthalt, den Betrag sehen Sie in der Gesamtsumme. Tippen Sie unten auf der Karte auf einen grünen Platz.';
-// maximum aantal personen per plek: het getal komt uit camping.care (persons_max van de accommodatie), nooit uit de code
 var MAIL='info@trodoway.be';
-var G_ALL={
-  nl:{max:'Max. {n} personen per plek, kinderen en baby’s tellen mee.',h:'Met {t} personen pas je niet op één plek',p:'Op een plek mogen maximaal {n} personen verblijven, kinderen en baby’s meegeteld. Zo kun je toch komen:',
-    a1h:'Boek {k} plekken.',a1:'Maak per plek een aparte reservering (elk max. {n} personen) en zet in de notitie bij wie je in de buurt wil staan.',
-    a2h:'Liever eerst overleggen?',a2:'Kom je met een groep of twijfel je? Mail ons op {mail}, dan kijken we samen wat kan.',fix:'Aantal personen aanpassen',subj:'Aanvraag voor {t} personen',
-    err:'Met {t} personen pas je niet op één plek: er mogen maximaal {n} personen op een plek verblijven. Pas het aantal personen aan of boek {k} plekken.',err0:'Met {t} personen pas je niet op één plek. Pas het aantal personen aan of boek meerdere plekken.'},
-  fr:{max:'Max. {n} personnes par emplacement, enfants et bébés compris.',h:'À {t} personnes, un seul emplacement ne suffit pas',p:'Un emplacement accueille au maximum {n} personnes, enfants et bébés compris. Voici comment venir quand même:',
-    a1h:'Réserve {k} emplacements.',a1:'Fais une réservation séparée par emplacement (max. {n} personnes chacune) et indique dans la note près de qui tu veux être.',
-    a2h:'Tu préfères en parler d’abord?',a2:'Tu viens en groupe ou tu hésites? Écris-nous à {mail}, nous regardons ensemble ce qui est possible.',fix:'Modifier le nombre de personnes',subj:'Demande pour {t} personnes',
-    err:'À {t} personnes, un seul emplacement ne suffit pas: un emplacement accueille au maximum {n} personnes. Modifie le nombre de personnes ou réserve {k} emplacements.',err0:'À {t} personnes, un seul emplacement ne suffit pas. Modifie le nombre de personnes ou réserve plusieurs emplacements.'},
-  en:{max:'Max. {n} people per pitch, children and babies included.',h:'With {t} people, one pitch isn’t enough',p:'A pitch takes up to {n} people, children and babies included. Here’s how you can still come:',
-    a1h:'Book {k} pitches.',a1:'Make a separate booking for each pitch (max. {n} people each) and add a note saying who you’d like to be near.',
-    a2h:'Rather talk to us first?',a2:'Coming as a group or not sure? Email us at {mail} and we’ll look at what’s possible together.',fix:'Change the number of people',subj:'Request for {t} people',
-    err:'With {t} people, one pitch isn’t enough: a pitch takes up to {n} people. Change the number of people or book {k} pitches.',err0:'With {t} people, one pitch isn’t enough. Change the number of people or book more than one pitch.'},
-  de:{max:'Max. {n} Personen pro Platz, Kinder und Babys zählen mit.',h:'Mit {t} Personen reicht ein Platz nicht aus',p:'Auf einem Platz dürfen höchstens {n} Personen übernachten, Kinder und Babys mitgezählt. So können Sie trotzdem kommen:',
-    a1h:'Buchen Sie {k} Plätze.',a1:'Machen Sie für jeden Platz eine eigene Buchung (je max. {n} Personen) und schreiben Sie in die Notiz, neben wem Sie stehen möchten.',
-    a2h:'Lieber vorher sprechen?',a2:'Kommen Sie als Gruppe oder sind Sie unsicher? Schreiben Sie uns an {mail}, dann schauen wir gemeinsam, was möglich ist.',fix:'Personenzahl ändern',subj:'Anfrage für {t} Personen',
-    err:'Mit {t} Personen reicht ein Platz nicht aus: Auf einem Platz dürfen höchstens {n} Personen übernachten. Bitte ändern Sie die Personenzahl oder buchen Sie {k} Plätze.',err0:'Mit {t} Personen reicht ein Platz nicht aus. Bitte ändern Sie die Personenzahl oder buchen Sie mehrere Plätze.'}};
-var G=G_ALL[lang]||G_ALL.en;
 /* v17 natuur */
 // vanaf NAT_MIN volwassenen (alleen de leeftijdscategorie 'adults' uit camping.care, kinderen tellen niet mee) een tekst over de natuurcamping;
 // partytenten: vast infovakje bij de extra's (geen keuze, gaat niet naar camping.care, geen prijs)
@@ -716,7 +697,7 @@ var X=EX[lang]||EX.en;
 var MELD={
  nl:{min_verblijf:'Bij aankomst op {d} is het minimumverblijf {n} nachten.',max_verblijf:'Je kunt hier hooguit {n} nachten blijven.',gesloten:'De camping is gesloten op {d}.',
   niet_open:'Op {d} is de camping niet open voor online boekingen.',geen_prijs:'Op {d} kun je nog niet online boeken.',geen_aankomst:'Aankomen op {d} kan niet.',geen_vertrek:'Vertrekken op {d} kan niet.',
-  min_vooraf:'Boek minstens {n} dagen vooraf.',max_vooraf:'Je kunt hooguit {n} dagen vooraf boeken.',personen_max:'Op één plek kunnen hooguit {n} personen.',personen_min:'Minstens {n} personen.',
+  min_vooraf:'Boek minstens {n} dagen vooraf.',max_vooraf:'Je kunt hooguit {n} dagen vooraf boeken.',personen_max:'Met dit aantal personen kun je niet online op één plek boeken. Pas het aantal aan of mail ons op info@trodoway.be.',personen_min:'Minstens {n} personen.',
   personen_geen:'Kies minstens 1 persoon.',max_honden:'Hooguit {n} honden per plek.',optie_max:'Deze extra kan hooguit {n} keer.',geen_plek_vrij:'Er is in deze periode geen plek meer vrij.',
   plek_vanaf:'Plek {p} kun je pas boeken vanaf {d}.',plek_tot:'Plek {p} kun je alleen boeken tot {d}.',plek_niet_online:'Deze plek kun je niet online boeken.',
   middel_type:'Dit type plek past niet bij je kampeermiddel.',middel_plek:'Plek {p} is niet geschikt voor een camper of caravan.',
@@ -726,7 +707,7 @@ var MELD={
   te_vaak:'Even te veel pogingen. Probeer het over een kwartier opnieuw.',voucher_verlopen:'Deze code is verlopen.',voucher_op:'Deze code is al helemaal gebruikt.',voucher_nog_niet:'Deze code is nog niet geldig.'},
  fr:{min_verblijf:'Pour une arrivée le {d}, le séjour minimum est de {n} nuits.',max_verblijf:'Tu peux rester au maximum {n} nuits.',gesloten:'Le camping est fermé le {d}.',
   niet_open:'Le {d}, le camping n’est pas ouvert aux réservations en ligne.',geen_prijs:'Le {d}, la réservation en ligne n’est pas encore possible.',geen_aankomst:'Arrivée impossible le {d}.',geen_vertrek:'Départ impossible le {d}.',
-  min_vooraf:'Réserve au moins {n} jours à l’avance.',max_vooraf:'Tu peux réserver au maximum {n} jours à l’avance.',personen_max:'Maximum {n} personnes par emplacement.',personen_min:'Minimum {n} personnes.',
+  min_vooraf:'Réserve au moins {n} jours à l’avance.',max_vooraf:'Tu peux réserver au maximum {n} jours à l’avance.',personen_max:'Avec ce nombre de personnes, tu ne peux pas réserver un seul emplacement en ligne. Modifie le nombre ou écris-nous à info@trodoway.be.',personen_min:'Minimum {n} personnes.',
   personen_geen:'Choisis au moins 1 personne.',max_honden:'Maximum {n} chiens par emplacement.',optie_max:'Cette option est limitée à {n}.',geen_plek_vrij:'Il n’y a plus d’emplacement libre pour ces dates.',
   plek_vanaf:'L’emplacement {p} est réservable à partir du {d}.',plek_tot:'L’emplacement {p} est réservable seulement jusqu’au {d}.',plek_niet_online:'Cet emplacement n’est pas réservable en ligne.',
   middel_type:'Ce type d’emplacement ne convient pas à ton équipement.',middel_plek:'L’emplacement {p} ne convient pas à un camping-car ou une caravane.',
@@ -736,7 +717,7 @@ var MELD={
   te_vaak:'Trop de tentatives. Réessaie dans un quart d’heure.',voucher_verlopen:'Ce code a expiré.',voucher_op:'Ce code a déjà été entièrement utilisé.',voucher_nog_niet:'Ce code n’est pas encore valable.'},
  en:{min_verblijf:'Arriving on {d}, the minimum stay is {n} nights.',max_verblijf:'You can stay at most {n} nights.',gesloten:'The campsite is closed on {d}.',
   niet_open:'On {d} the campsite is not open for online bookings.',geen_prijs:'Online booking is not yet possible on {d}.',geen_aankomst:'Arrival is not possible on {d}.',geen_vertrek:'Departure is not possible on {d}.',
-  min_vooraf:'Please book at least {n} days in advance.',max_vooraf:'You can book at most {n} days in advance.',personen_max:'A pitch takes at most {n} people.',personen_min:'At least {n} people.',
+  min_vooraf:'Please book at least {n} days in advance.',max_vooraf:'You can book at most {n} days in advance.',personen_max:'With this number of people, you can’t book a single pitch online. Change the number or email us at info@trodoway.be.',personen_min:'At least {n} people.',
   personen_geen:'Choose at least 1 person.',max_honden:'At most {n} dogs per pitch.',optie_max:'This extra is limited to {n}.',geen_plek_vrij:'There are no pitches left for these dates.',
   plek_vanaf:'Pitch {p} can be booked from {d}.',plek_tot:'Pitch {p} can only be booked until {d}.',plek_niet_online:'This pitch cannot be booked online.',
   middel_type:'This type of pitch does not suit your camping gear.',middel_plek:'Pitch {p} is not suitable for a motorhome or caravan.',
@@ -746,7 +727,7 @@ var MELD={
   te_vaak:'Too many attempts. Please try again in fifteen minutes.',voucher_verlopen:'This code has expired.',voucher_op:'This code has been fully used.',voucher_nog_niet:'This code is not valid yet.'},
  de:{min_verblijf:'Bei Anreise am {d} beträgt der Mindestaufenthalt {n} Nächte.',max_verblijf:'Sie können höchstens {n} Nächte bleiben.',gesloten:'Der Campingplatz ist am {d} geschlossen.',
   niet_open:'Am {d} ist der Campingplatz nicht für Online-Buchungen geöffnet.',geen_prijs:'Am {d} ist eine Online-Buchung noch nicht möglich.',geen_aankomst:'Eine Anreise am {d} ist nicht möglich.',geen_vertrek:'Eine Abreise am {d} ist nicht möglich.',
-  min_vooraf:'Bitte buchen Sie mindestens {n} Tage im Voraus.',max_vooraf:'Sie können höchstens {n} Tage im Voraus buchen.',personen_max:'Pro Platz höchstens {n} Personen.',personen_min:'Mindestens {n} Personen.',
+  min_vooraf:'Bitte buchen Sie mindestens {n} Tage im Voraus.',max_vooraf:'Sie können höchstens {n} Tage im Voraus buchen.',personen_max:'Mit dieser Personenzahl können Sie online nicht einen einzelnen Platz buchen. Ändern Sie die Anzahl oder schreiben Sie uns an info@trodoway.be.',personen_min:'Mindestens {n} Personen.',
   personen_geen:'Bitte wählen Sie mindestens 1 Person.',max_honden:'Höchstens {n} Hunde pro Platz.',optie_max:'Dieses Extra ist auf {n} begrenzt.',geen_plek_vrij:'In diesem Zeitraum ist kein Platz mehr frei.',
   plek_vanaf:'Platz {p} ist ab dem {d} buchbar.',plek_tot:'Platz {p} ist nur bis zum {d} buchbar.',plek_niet_online:'Dieser Platz ist online nicht buchbar.',
   middel_type:'Diese Platzart passt nicht zu Ihrer Campingausrüstung.',middel_plek:'Platz {p} ist nicht für ein Wohnmobil oder einen Wohnwagen geeignet.',
@@ -1338,13 +1319,7 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
 /* ---------- hulpjes ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s,o){return String(s).replace(/\{(\w)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
-/* v15: teksten voor max. personen per plek (getal uit camping.care) */
-(function(){var X={
-  nl:{w:'Hier mogen maximaal {n} personen verblijven. Met {t} personen boek je {k} plekken (per plek een reservering) of mail je ons op info@trodoway.be.',h:'Met {t} personen pas je niet op één plek (max. {n}). Boek {k} plekken of mail ons op info@trodoway.be.'},
-  fr:{w:'Maximum {n} personnes sur cet emplacement. À {t}, réserve {k} emplacements (une réservation par emplacement) ou écris-nous à info@trodoway.be.',h:'À {t} personnes, un seul emplacement ne suffit pas (max. {n}). Réserve {k} emplacements ou écris-nous à info@trodoway.be.'},
-  en:{w:'This pitch takes up to {n} people. With {t} people, book {k} pitches (one booking per pitch) or email us at info@trodoway.be.',h:'With {t} people, one pitch isn’t enough (max. {n}). Book {k} pitches or email us at info@trodoway.be.'},
-  de:{w:'Auf diesem Platz dürfen höchstens {n} Personen übernachten. Mit {t} Personen buchen Sie {k} Plätze (eine Buchung pro Platz) oder schreiben Sie uns an info@trodoway.be.',h:'Mit {t} Personen reicht ein Platz nicht aus (max. {n}). Buchen Sie {k} Plätze oder schreiben Sie uns an info@trodoway.be.'}}[lang]||{};
-  T.why.pers=X.w||'';T.persHint=X.h||''})();
+T.why.pers='';T.persHint='';
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 // adressen per taal (gelijk met src/data/adressen.mjs van de site, 5-12-2026): /terms -> /fr/conditions, /boeken -> /de/buchen

@@ -51,3 +51,10 @@ test('datumkiezer zelf gehost: eigen.html laadt widget/vendor, geen CDN; vendor 
   }
   for (const f of ['LICENSE-Apache-2.0.txt', 'NOTICE-camping-care.txt', 'LICENSE-lit-BSD-3-Clause.txt']) assert.ok(fs.existsSync(p('../../vendor/' + f)), f);
 });
+
+test('geen maximum aantal personen per plek in de widget, geen uitnodiging om meerdere plekken te boeken (Daniël 1-12 en 7-12-2026)', () => {
+  const t = fs.readFileSync(new URL('../../eigen.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(t, /(hooguit|maximaal|max\.|maximum|at most|up to|höchstens) \{n\} (personen|personnes|people|persons)/i);
+  assert.doesNotMatch(t, /(boek|réserve|book|buchen Sie) \{k\}/i);
+  assert.doesNotMatch(t, /G_ALL/);
+});

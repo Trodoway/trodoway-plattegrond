@@ -45,5 +45,5 @@ test('onbekende code: null (de widget valt terug op de oude weergave)', () => {
   const { meldTekst, meldTeksten } = maak('nl');
   assert.equal(meldTekst({ code: 'onbekend' }), null);
   assert.equal(meldTeksten([{ code: 'min_verblijf', nachten: 2, datum: '2027-07-10' }, { code: 'onbekend' }]), null);
-  assert.deepEqual(meldTeksten([{ code: 'vol' }, { code: 'personen_max', aantal: 6 }], true), ['Op één plek kunnen hooguit 6 personen.']);
+  assert.deepEqual(meldTeksten([{ code: 'vol' }, { code: 'personen_max', aantal: 6 }], true), ['Met dit aantal personen kun je niet online op één plek boeken. Pas het aantal aan of mail ons op info@trodoway.be.']);
 });
