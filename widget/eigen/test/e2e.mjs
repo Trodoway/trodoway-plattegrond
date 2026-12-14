@@ -56,7 +56,7 @@ async function boekFlow(taal, mobiel, nrGast) {
   await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}`);
   await tot('!!document.querySelector("#tdw-volw")');
   await tot('!!document.querySelector("#tdw-map .tm-wrap, #tdw-map #tm-wrap")', 20000);
-  check(await js('document.querySelector("#tdw-volw").value===""&&document.querySelector("#tdw-kind").value===""'), 'aantallen zonder standaard');
+  check(await js('document.querySelector(\'#tdw-volw\').value===""&&document.querySelector(\'#tdw-kind\').value==="0"'), 'volwassenen zelf kiezen, kinderen standaard 0');
   check(/\S/.test(await tekst('#tdw-booking [role=status]')), 'hint wat nog ontbreekt');
   check(await js('!/camping\\.care/i.test(document.querySelector("#tdw-booking").innerText)'), 'geen camping.care in de tekst');
   await tot('!!customElements.get("cc-date-range-input")', 10000).catch(() => {});
