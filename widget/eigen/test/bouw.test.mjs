@@ -33,8 +33,8 @@ test('versie.json: motor is het eigen systeem (live sinds 14-12-2026)', () => {
   assert.equal(v.motor, 'eigen');
   assert.notEqual(v.extras, true);
 });
-test('verplichte aantallen zonder standaard, kampeermiddelen zoals Het grote boek', () => {
-  assert.match(kern, /adults:null,children:null/);
+test('volwassenen verplicht te kiezen, kinderen standaard 0 (Daniël 14-12-2026), kampeermiddelen zoals Het grote boek', () => {
+  assert.match(kern, /adults:null,children:0/);
   assert.match(kern, /MIDDEL=\{tent:'tent',camper:'camper',caravan:'caravan',rooftop:'daktent',folding:'vouwwagen'\}/);
   for (const taal of ['nl', 'fr', 'en', 'de']) assert.match(kern, new RegExp(` ${taal}:\\{pers:`));
 });

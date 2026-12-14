@@ -770,7 +770,7 @@ function foutTekst(j,st){var s=j&&j.soort;
   return lang==='nl'&&j&&j.fout?T.err+' ('+j.fout+')':T.err}
 
 /* ---------- toestand ---------- */
-var S={view:'search',arrival:'',departure:'',adults:null,children:null,equip:'',len:'',picker:null,nativeDates:false,
+var S={view:'search',arrival:'',departure:'',adults:null,children:0,equip:'',len:'',picker:null,nativeDates:false,
   results:null,busy:false,error:'',mode:'nopref',acc:null,placeId:null,placeNr:'',wantPlace:null,wantNum:'',jumping:false,
   dogs:0,xtent:0,opties:{},extras:null,price:null,priceBusy:false,
   values:{voornaam:'',achternaam:'',email:'',telefoon:'',land:'',kenteken:'',opmerking:'',vouchercode:'',website:''},
@@ -858,7 +858,7 @@ function opts(n,min,sel,leeg){var s=leeg?'<option value=""'+(sel==null?' selecte
 function searchBar(){
   var h='<div class="tdw-bar">';
   h+='<div class="tdw-f"><label for="tdw-volw">'+esc(X.adults)+'</label><select id="tdw-volw" required aria-required="true">'+opts(MAX_VOLW,1,S.adults,true)+'</select></div>';
-  h+='<div class="tdw-f"><label for="tdw-kind">'+esc(X.children)+'</label><select id="tdw-kind" required aria-required="true">'+opts(MAX_KIND,0,S.children,true)+'</select></div>';
+  h+='<div class="tdw-f"><label for="tdw-kind">'+esc(X.children)+'</label><select id="tdw-kind" required aria-required="true">'+opts(MAX_KIND,0,S.children,false)+'</select></div>';
   if(S.nativeDates||!S.picker)h+='<div class="tdw-f"><label for="tdw-arr">'+esc(T.arr)+'</label><input id="tdw-arr" type="date" min="'+today()+'" value="'+esc(S.arrival)+'"></div>'+
     '<div class="tdw-f"><label for="tdw-dep">'+esc(T.dep)+'</label><input id="tdw-dep" type="date" min="'+esc(S.arrival?addDays(S.arrival,1):today(1))+'" value="'+esc(S.departure)+'"></div>';
   else h+='<div class="tdw-f tdw-f-dates" id="tdw-dates-slot"></div>';
