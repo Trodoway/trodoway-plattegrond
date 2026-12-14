@@ -827,19 +827,29 @@ function loadExtras(){if(!EXTRAS_AAN||S.extras)return;
   fetch(BOEK_API+'/extras?taal='+lang+(S.acc?'&accommodatie='+S.acc.id:''),{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(j){
     S.extras=j&&j.ok?(j.extras||[]).filter(function(x){return x.product_id!==PROD.hond&&x.product_id!==PROD.bijzettentje&&x.product_id!==PROD.voorkeursplek}):[];render()}).catch(function(){S.extras=[]})}
 
-/* ---------- datumkiezer (zelfde component als nu, zonder prijzen: die komen uit /boek/api/zoek) ---------- */
+/* ---------- datumkiezer (zelfde component als vroeger); open dagen, minimumverblijf en prijs per nacht uit /boek/api/kalender (14-12-2026).
+   Zonder antwoord blijft elke dag te kiezen, dan zegt /boek/api/zoek of het kan. ---------- */
+function loadCal(){if(!S.picker||typeof fetch!=='function')return;
+  var v=S.adults==null?2:S.adults,k=S.children==null?0:S.children,u='volwassenen='+v+'&kinderen='+k+(S.equip?'&kampeermiddel='+encodeURIComponent(MIDDEL[S.equip]||S.equip):'');
+  if(u===S.calKey)return;S.calKey=u;
+  fetch(BOEK_API+'/kalender?'+u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(S.calKey!==u||!j||!j.ok||!j.dagen)return;var uit={};
+    for(var i=0,d=j.van;i<800;i++,d=addDays(d,1)){var x=j.dagen[d];
+      uit[d]=x===undefined?{available:false}:x?(x[0]==null?{minStay:x[1]}:{price:x[0],minStay:x[1]}):{minStay:61}}
+    S.picker.availability=uit}).catch(function(){if(S.calKey===u)S.calKey=''})}
+function calStraks(){clearTimeout(S.calTimer);S.calTimer=setTimeout(loadCal,250)}
 function initPicker(){var tries=0;(function wait(){
   if(window.customElements&&customElements.get('cc-date-range-input')){
     var p=document.createElement('cc-date-range-input');
-    p.setAttribute('variant','split');p.setAttribute('locale',lang);p.setAttribute('currency','EUR');p.setAttribute('months','2');p.setAttribute('show-prices','false');
+    p.setAttribute('variant','split');p.setAttribute('locale',lang);p.setAttribute('currency','EUR');p.setAttribute('months','2');
     if(S.arrival&&S.departure){p.setAttribute('start-date',S.arrival);p.setAttribute('check-in',S.arrival);p.setAttribute('check-out',S.departure)}
     p.addEventListener('range-change',function(e){var a=e.detail.checkIn||'',d=e.detail.checkOut||'',ch=a!==S.arrival||d!==S.departure;S.arrival=a;S.departure=d;
       if(ch){S.results=null;S.error='';if(a&&d)autoSearch();else syncMap()}});
     p.accommodationOptions=[{id:'all',icon:'tent',nl:'Camping',en:'Campsite',fr:'Camping',de:'Camping'}];p.accommodations=['all'];
     var patch=function(){setTimeout(function(){var inner=p.shadowRoot&&p.shadowRoot.querySelector('cc-date-range-picker');
-      if(inner&&inner.shadowRoot&&!inner.shadowRoot.querySelector('style[data-tdw]')){var st=document.createElement('style');st.setAttribute('data-tdw','');st.textContent='.tabs{display:none!important}';inner.shadowRoot.appendChild(st)}},60)};
+      if(inner&&inner.shadowRoot&&!inner.shadowRoot.querySelector('style[data-tdw]')){var st=document.createElement('style');st.setAttribute('data-tdw','');st.textContent='.tabs,.summary-line .dot,.summary-line .dot+span{display:none!important}';inner.shadowRoot.appendChild(st)}},60)};
     p.addEventListener('click',patch);p.addEventListener('focusin',patch);
-    S.picker=p;if(S.view==='search')render();return}
+    S.picker=p;loadCal();if(S.view==='search')render();return}
   if(++tries>40){S.nativeDates=true;if(S.view==='search')render();return}
   setTimeout(wait,200)})()}
 
@@ -1016,11 +1026,11 @@ window.tdwBookPlace=function(id,nr){if(S.view!=='search')return;S.mode='self';id
 /* ---------- gebeurtenissen ---------- */
 function opnieuw(){S.results=null;S.error='';S.acc=null;S.placeId=null;S.price=null}
 root.addEventListener('change',function(e){var el=e.target;
-  if(el.id==='tdw-volw'){S.adults=el.value===''?null:Number(el.value);opnieuw();autoSearch();focusNa('#tdw-volw')}
-  else if(el.id==='tdw-kind'){S.children=el.value===''?null:Number(el.value);opnieuw();autoSearch();focusNa('#tdw-kind')}
+  if(el.id==='tdw-volw'){S.adults=el.value===''?null:Number(el.value);calStraks();opnieuw();autoSearch();focusNa('#tdw-volw')}
+  else if(el.id==='tdw-kind'){S.children=el.value===''?null:Number(el.value);calStraks();opnieuw();autoSearch();focusNa('#tdw-kind')}
   else if(el.id==='tdw-arr'){S.arrival=el.value;if(S.departure&&S.departure<=S.arrival)S.departure='';opnieuw();render()}
   else if(el.id==='tdw-dep'){S.departure=el.value;opnieuw();autoSearch()}
-  else if(el.id==='tdw-equip'){S.equip=el.value;if(!NEEDS_LEN[S.equip])S.len='';opnieuw();render();autoSearch();focusNa('#tdw-equip')}
+  else if(el.id==='tdw-equip'){S.equip=el.value;calStraks();if(!NEEDS_LEN[S.equip])S.len='';opnieuw();render();autoSearch();focusNa('#tdw-equip')}
   else if(el.id==='tdw-dogs'){S.dogs=Number(el.value)||0;loadPrice()}
   else if(el.id==='tdw-xtent'){S.xtent=Number(el.value)||0;loadPrice()}
   else if(el.dataset&&el.dataset.x){S.opties[el.dataset.x]=Number(el.value)||0;loadPrice()}

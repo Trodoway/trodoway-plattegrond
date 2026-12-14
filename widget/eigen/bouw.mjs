@@ -8,8 +8,9 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const hier = (p) => fileURLToPath(new URL(p, import.meta.url));
-const bron = fs.readFileSync(hier('../widget.html'), 'utf8');
-const kern = fs.readFileSync(hier('./boeking-kern.js'), 'utf8');
+const lees = (p) => fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n'); // Windows-checkout heeft CRLF
+const bron = lees(hier('../widget.html'));
+const kern = lees(hier('./boeking-kern.js'));
 
 export function bouw(html, kernJs) {
   const fout = (m) => { throw new Error('bouw eigen.html: ' + m); };
@@ -54,7 +55,7 @@ export function bouw(html, kernJs) {
 const doel = hier('../eigen.html');
 const nieuw = bouw(bron, kern);
 if (process.argv.includes('--check')) {
-  const oud = fs.existsSync(doel) ? fs.readFileSync(doel, 'utf8') : '';
+  const oud = fs.existsSync(doel) ? lees(doel) : '';
   if (oud !== nieuw) { console.error('eigen.html is niet up-to-date: draai node widget/eigen/bouw.mjs'); process.exit(1); }
   console.log('eigen.html up-to-date');
 } else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

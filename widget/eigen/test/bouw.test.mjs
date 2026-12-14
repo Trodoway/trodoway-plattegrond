@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { bouw } from '../bouw.mjs';
 
 const p = (x) => fileURLToPath(new URL(x, import.meta.url));
-const widget = fs.readFileSync(p('../../widget.html'), 'utf8');
-const kern = fs.readFileSync(p('../boeking-kern.js'), 'utf8');
-const eigen = fs.readFileSync(p('../../eigen.html'), 'utf8');
+const widget = fs.readFileSync(p('../../widget.html'), 'utf8').replaceAll('\r\n', '\n');
+const kern = fs.readFileSync(p('../boeking-kern.js'), 'utf8').replaceAll('\r\n', '\n');
+const eigen = fs.readFileSync(p('../../eigen.html'), 'utf8').replaceAll('\r\n', '\n');
 const scripts = (h) => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 
 test('eigen.html is up-to-date met widget.html + boeking-kern.js', () => assert.equal(eigen, bouw(widget, kern)));
@@ -28,9 +28,9 @@ test('stijlen, plattegrond en datumkiezer van widget.html blijven gelijk', () =>
   assert.ok(eigen.includes('cc-date-range-picker.js"></script>'));
 });
 test('widget.html (camping.care) zelf is niet veranderd door de bouw', () => assert.match(widget, /var KEY='pub_/));
-test('versie.json: motor staat nog op camping.care', () => {
-  const v = JSON.parse(fs.readFileSync(p('../../versie.json'), 'utf8'));
-  assert.equal(v.motor, 'cc');
+test('versie.json: motor is het eigen systeem (live sinds 14-12-2026)', () => {
+  const v = JSON.parse(fs.readFileSync(p('../../versie.json'), 'utf8').replaceAll('\r\n', '\n'));
+  assert.equal(v.motor, 'eigen');
   assert.notEqual(v.extras, true);
 });
 test('verplichte aantallen zonder standaard, kampeermiddelen zoals Het grote boek', () => {
@@ -41,8 +41,8 @@ test('verplichte aantallen zonder standaard, kampeermiddelen zoals Het grote boe
 test('datumkiezer zelf gehost: eigen.html laadt widget/vendor, geen CDN; vendor laadt niets van buiten', () => {
   assert.ok(eigen.includes('<script type="module" src="https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js"></script>'));
   assert.doesNotMatch(eigen, /cdn\.jsdelivr\.net|unpkg\.com|raw\.githubusercontent\.com/);
-  const picker = fs.readFileSync(p('../../vendor/cc-date-range-picker.js'), 'utf8');
-  const lit = fs.readFileSync(p('../../vendor/lit-3.2.0.js'), 'utf8');
+  const picker = fs.readFileSync(p('../../vendor/cc-date-range-picker.js'), 'utf8').replaceAll('\r\n', '\n');
+  const lit = fs.readFileSync(p('../../vendor/lit-3.2.0.js'), 'utf8').replaceAll('\r\n', '\n');
   assert.match(picker, /\} from '\.\/lit-3\.2\.0\.js';/);
   for (const js of [picker, lit]) {
     const imports = [...js.matchAll(/^\s*(?:import|export)[^;'"]*?(?:from\s*)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
@@ -53,7 +53,7 @@ test('datumkiezer zelf gehost: eigen.html laadt widget/vendor, geen CDN; vendor 
 });
 
 test('geen maximum aantal personen per plek in de widget, geen uitnodiging om meerdere plekken te boeken (Daniël 1-12 en 7-12-2026)', () => {
-  const t = fs.readFileSync(new URL('../../eigen.html', import.meta.url), 'utf8');
+  const t = fs.readFileSync(new URL('../../eigen.html', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
   assert.doesNotMatch(t, /(hooguit|maximaal|max\.|maximum|at most|up to|höchstens) \{n\} (personen|personnes|people|persons)/i);
   assert.doesNotMatch(t, /(boek|réserve|book|buchen Sie) \{k\}/i);
   assert.doesNotMatch(t, /G_ALL/);

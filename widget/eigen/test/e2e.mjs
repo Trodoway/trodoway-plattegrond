@@ -64,6 +64,13 @@ async function boekFlow(taal, mobiel, nrGast) {
   check(await js('(function(){var r=performance.getEntriesByType("resource").map(function(e){return e.name});return r.some(function(n){return /\\/widget(-test)?\\/vendor\\/cc-date-range-picker\\.js/.test(n)})&&r.some(function(n){return /\\/widget(-test)?\\/vendor\\/lit-3\\.2\\.0\\.js/.test(n)})&&!r.some(function(n){return /jsdelivr|unpkg|githubusercontent/.test(n)})})()'), 'datumkiezer + Lit uit widget/vendor, niets van jsDelivr');
   await scherm(`1-start-${sfx}`, mobiel);
   await zet('#tdw-volw', 2); await zet('#tdw-kind', 1);
+  // agenda (14-12-2026): prijs per nacht en gesloten dagen uit /boek/api/kalender
+  const PK='document.querySelector("#tdw-booking cc-date-range-input").shadowRoot', BI=PK+'.querySelector("cc-date-range-picker").shadowRoot';
+  await js(PK+'.querySelector(".field").click()');
+  await tot('!!'+PK+'.querySelector("cc-date-range-picker")&&'+BI+'.querySelectorAll(".cell .price").length>5', 10000).catch(() => {});
+  check(await js(BI+'.querySelectorAll(".cell .price").length') > 5, 'agenda: prijzen per nacht, bv. ' + await js('('+BI+'.querySelector(".cell .price")||{}).textContent'));
+  await scherm(`1b-agenda-${sfx}`, mobiel);
+  await js('document.body.click()'); await js('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
   check(!(await js('!!document.querySelector(".tdw-count")')), 'zonder kampeermiddel nog niet zoeken');
   await zet('#tdw-equip', 'tent');
   await tot('!!document.querySelector(".tdw-count")');
