@@ -993,7 +993,7 @@ function submit(){
   S.error='';S.busy=true;render();
   post('/reserveer',body).then(function(j){S.busy=false;
     if(!j||j.ok===false)throw new Error(foutTekst(j||{},400));
-    try{if(window.tdwMeet)window.tdwMeet('booking-request',{type:S.equip,land:v.land})}catch(e){}
+    try{if(window.tdwMeet)window.tdwMeet('booking-request',{type:S.equip,land:v.land,bedrag:S.price&&S.price.totaal})}catch(e){}
     if(j.checkout_url){location.href=j.checkout_url;return}
     S.view='done';S.done={nummer:j.nummer,bekijk_url:j.bekijk_url};render();try{root.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}})
   .catch(function(e){S.busy=false;S.error=e.message||T.err;
