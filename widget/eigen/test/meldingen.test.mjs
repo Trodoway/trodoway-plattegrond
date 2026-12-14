@@ -11,19 +11,20 @@ const blok = kern.slice(kern.indexOf('var MELD='), kern.indexOf('/* ---------- h
 const CODES = ['min_verblijf', 'max_verblijf', 'gesloten', 'niet_open', 'geen_prijs', 'geen_aankomst', 'geen_vertrek', 'min_vooraf', 'max_vooraf', 'personen_max', 'personen_min',
   'personen_geen', 'personen_volw', 'personen_kind', 'max_honden', 'optie_max', 'vol', 'geen_plek_vrij', 'plek_net_bezet', 'plek_vanaf', 'plek_tot', 'plek_niet_online',
   'middel_type', 'middel_plek', 'plek_te_kort', 'periode_ongeldig', 'te_lang', 'naam_ontbreekt', 'email_ongeldig', 'akkoord_nodig', 'land_ontbreekt',
-  'accommodatie_onbekend', 'accommodatie_niet_online', 'te_vaak', 'voucher_onbekend', 'voucher_ongeldig', 'voucher_verlopen', 'voucher_nog_niet', 'voucher_op', 'ongeldige_aanvraag'];
+  'accommodatie_onbekend', 'accommodatie_niet_online', 'te_vaak', 'voucher_onbekend', 'voucher_ongeldig', 'voucher_verlopen', 'voucher_nog_niet', 'voucher_op', 'ongeldige_aanvraag',
+  'tentmaat_ontbreekt', 'tent_plek_te_klein', 'tent_geen_plek']; // concept/tentmaat-plekkeuze (14-12-2026)
 
 function maak(lang) {
   const X = { fVolw: 'VOLW', fKind: 'KIND', vol: 'VOL', weg: 'WEG', vfout: 'VFOUT' }, T = { err: 'ERR' };
   const datum = (s) => 'D(' + s + ')', num = (v) => String(v).replace('.', lang === 'en' ? '.' : ',');
-  return new Function('lang', 'X', 'T', 'datum', 'num', blok + '\nreturn { MELD, meldTekst, meldTeksten };')(lang, X, T, datum, num);
+  return new Function('lang', 'X', 'T', 'datum', 'num', 'maatTekst', 'tentTekst', blok + '\nreturn { MELD, meldTekst, meldTeksten };')(lang, X, T, datum, num, (a, b) => num(a) + ' × ' + num(b) + ' m', () => '');
 }
 
 test('elke servercode heeft een tekst in NL, FR, EN en DE', () => {
   for (const lang of ['nl', 'fr', 'en', 'de']) {
     const { meldTekst } = maak(lang);
     for (const code of CODES) {
-      const s = meldTekst({ code, nachten: 3, dagen: 2, aantal: 6, datum: '2027-06-01', plek: '52', plek_lengte: 8, lengte: 9.5, optie: 'Bijzettentje' });
+      const s = meldTekst({ code, nachten: 3, dagen: 2, aantal: 6, datum: '2027-06-01', plek: '52', plek_lengte: 8, lengte: 9.5, optie: 'Bijzettentje', tent_lengte: 7.25, tent_breedte: 5 });
       assert.ok(s && !/\{|\}/.test(s), `${lang}/${code}: ${s}`);
       assert.doesNotMatch(s, / [!?:;]/, `${lang}/${code}: nooit een spatie voor ! ? : ;`);
     }
@@ -35,6 +36,7 @@ test('parameters worden ingevuld (minimumverblijf, plek vanaf 1-6, te kort)', ()
   assert.equal(maak('en').meldTekst({ code: 'plek_te_kort', plek: '8', plek_lengte: 13, lengte: 14.5 }), 'Pitch 8 is 13 m long, your camping gear 14.5 m. Please choose another pitch.');
   assert.equal(maak('nl').meldTekst({ code: 'gesloten', datums: ['2027-10-05', '2027-10-06'] }), 'De camping is gesloten op D(2027-10-05), D(2027-10-06).');
   assert.equal(maak('nl').meldTekst({ code: 'personen_volw' }), 'VOLW', 'bestaande tekst van de widget');
+  assert.equal(maak('nl').meldTekst({ code: 'tent_plek_te_klein', plek: '43', tent_lengte: 7.25, tent_breedte: 5 }), 'Plek 43 is te klein voor je tent van 7,25 × 5 m. Kies een andere plek of laat ons kiezen.');
 });
 test('FR in tu-vorm, DE in Sie-vorm', () => {
   const { MELD } = maak('nl');

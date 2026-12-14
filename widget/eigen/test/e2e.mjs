@@ -1,6 +1,7 @@
 // Browsertest + screenshots van de eigen boekingswidget (A5) via Chrome headless (DevTools-protocol, geen extra pakketten).
 //   Vooraf: Worker (demo) op 8790 en proefpagina (serve.mjs) op 8791 draaien.
-//   node widget/eigen/test/e2e.mjs [--uit <map voor screenshots>] [--db <pad naar boeking-demo.sqlite>] [--basis http://127.0.0.1:8791]
+//   node widget/eigen/test/e2e.mjs [--uit <map voor screenshots>] [--db <pad naar boeking-demo.sqlite>] [--basis http://127.0.0.1:8791] [--cdp 9333] [--verplicht] [--alleen boek,tentmaat,caravan,kaart,mijn,teveel]
+//   --verplicht: de demo-database staat op tentmaat_verplicht = 1 (oude widget zonder maat wordt dan geweigerd)
 // Maakt aanvragen in de LOKALE demo-database (verzonnen gasten @example.com). Nooit tegen de echte site draaien.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,13 +14,14 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(BASIS)) { console.error('
 const UIT = arg('--uit', '');
 const DB = arg('--db', '');
 const CHROME = arg('--chrome', ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p)));
-const PORT = 9333;
+const PORT = Number(arg('--cdp', 9333));
 let fouten = 0, ok = 0;
 const check = (c, m) => { if (c) { ok++; console.log('  ok  ', m); } else { fouten++; console.log('  FOUT', m); } };
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const profiel = fs.mkdtempSync(path.join(os.tmpdir(), 'tdw-a5-'));
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profiel}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profiel}`, '--no-first-run', '--disable-smooth-scrolling', '--hide-scrollbars',
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=IntensiveWakeUpThrottling,CalculateNativeWinOcclusion', 'about:blank'], { stdio: 'ignore' });
 let ws;
 async function verbind() {
   for (let i = 0; i < 50; i++) { try { const l = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); const p = l.find((x) => x.type === 'page'); if (p) return p.webSocketDebuggerUrl; } catch {} await wacht(200); }
@@ -28,16 +30,23 @@ async function verbind() {
 const verzoeken = []; let nr = 0; const wachtend = new Map();
 function cdp(method, params = {}) { const id = ++nr; ws.send(JSON.stringify({ id, method, params })); return new Promise((ok, nok) => wachtend.set(id, { ok, nok })); }
 async function js(expr) { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; }
-async function tot(expr, ms = 15000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await js(expr)) return true; } catch {} await wacht(150); } throw new Error('wacht te lang op: ' + expr); }
+// Chrome zonder venster laat timers soms tientallen seconden liggen na vloeiend scrollen (gemeten, ook met de live widget v22): dan een beeldje afdwingen
+async function tot(expr, ms = 30000) { const t0 = Date.now(); let k = 0; while (Date.now() - t0 < ms) { if (++k % 15 === 0) await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 10, clip: { x: 0, y: 0, width: 40, height: 40, scale: 1 } }).catch(() => {}); try { if (await js(expr)) return true; } catch {} await wacht(150); } throw new Error('wacht te lang op: ' + expr + ' · in beeld: ' + (await js('(document.querySelector("#tdw-booking")||document.body).innerText')).replace(/\s+/g, ' ').slice(0, 400)); }
 async function ga(url) { await cdp('Page.navigate', { url }); await wacht(300); await tot('document.readyState==="complete"'); }
 const zet = (sel, v) => js(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e)throw new Error('geen ${sel}');if(e.type==='checkbox'){e.checked=${JSON.stringify(!!v)}}else{e.value=${JSON.stringify(String(v))}};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return 1})()`);
 const klik = (sel) => js(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e)throw new Error('geen ${sel}');e.click();return 1})()`);
+/** tentmaat zoals een gast typt: alleen input-events (geen change), komma mag */
+const maat = (l, b) => js(`(function(){[['#tdw-tl',${JSON.stringify(String(l))}],['#tdw-tb',${JSON.stringify(String(b))}]].forEach(function(x){var e=document.querySelector(x[0]);if(!e)throw new Error('geen '+x[0]);e.value=x[1];e.dispatchEvent(new Event('input',{bubbles:true}))});return 1})()`);
 const tekst = (sel) => js(`(document.querySelector(${JSON.stringify(sel)})||{}).innerText||''`);
 async function scherm(naam, mobiel) {
   if (!UIT) return; fs.mkdirSync(UIT, { recursive: true });
+  // het dichte plekvenster van de kaart staat net buiten beeld en komt anders op een foto van de hele pagina
+  const paneel = (v) => js(`(function(){var r=document.getElementById('tdw-map'),p=r&&r.querySelector('.tm-panel');if(p&&!r.classList.contains('tm-open'))p.style.visibility='${v}'})()`);
+  await paneel('hidden'); await wacht(350);
   const m = await cdp('Page.getLayoutMetrics'); const h = Math.min(Math.ceil(m.cssContentSize.height), 7000), w = mobiel ? 390 : 1280;
   const r = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 78, captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
   const f = path.join(UIT, naam + '.jpg'); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); console.log('  foto', f);
+  await paneel('');
 }
 async function venster(mobiel) {
   await cdp('Emulation.setDeviceMetricsOverride', mobiel ? { width: 390, height: 844, deviceScaleFactor: 2, mobile: true } : { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -73,18 +82,26 @@ async function boekFlow(taal, mobiel, nrGast) {
   await js('document.body.click()'); await js('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
   check(!(await js('!!document.querySelector(".tdw-count")')), 'zonder kampeermiddel nog niet zoeken');
   await zet('#tdw-equip', 'tent');
+  check(await js('!!document.querySelector("#tdw-tl")&&!!document.querySelector("#tdw-tb")'), 'tent: velden lengte en breedte');
+  await wacht(900);
+  check(!(await js('!!document.querySelector(".tdw-count")')), 'zonder tentmaat nog niet zoeken');
+  check(await js('document.querySelector("#tdw-need").innerText.length>10'), 'hint: ' + (await tekst('#tdw-need')));
+  await scherm(`2a-tentmaat-nodig-${sfx}`, mobiel);
+  await maat(...MAAT[taal]);
   await tot('!!document.querySelector(".tdw-count")');
   check(/\d/.test(await tekst('.tdw-count')), 'aantal vrije plekken: ' + (await tekst('.tdw-count')));
   await tot('document.querySelectorAll("#tdw-map .tm-dot.st-vrij").length>0', 10000).then(() => check(true, "kaart: vrije plekken groen uit /boek/api")).catch(() => check(false, "kaart: vrije plekken groen uit /boek/api"));
   if (taal === "nl" && !mobiel) check(await js('document.querySelectorAll("#tdw-map .tm-dot.st-bezet").length') > 0, "kaart: bezette plekken (demoboekingen) niet groen");
   await scherm(`2-zoekresultaat-${sfx}`, mobiel);
-  await klik('#tdw-nopref');
-  await tot('document.querySelectorAll("[data-type]").length===2');
-  check(true, 'tent zonder voorkeursplek: keuze kampeerplek/tentplek');
-  check(await js('document.querySelector("#tdw-book").disabled'), 'boekknop dicht zolang type niet gekozen');
-  await scherm(`3-type-kiezen-${sfx}`, mobiel);
-  await klik('[data-type="200558"]');
+  check(await js('[].map.call(document.querySelectorAll(".tdw-drie .tdw-btn"),function(b){return b.id}).join()==="tdw-kies-tentplek,tdw-kies-kampeerplek,tdw-kies-zelf"'), 'drie keuzes: tentplek, kampeerplek, zelf kiezen');
+  check(await js('document.querySelectorAll(".tdw-drie .tdw-kk-prijs").length===2&&/\\d/.test(document.querySelector("#tdw-kies-zelf").closest(".tdw-ch").innerText)'), 'prijs per type en de toeslag bij zelf kiezen');
+  const zoekPrijs = await js('document.querySelector("#tdw-kies-tentplek").closest(".tdw-ch").querySelector("strong").innerText');
+  if (taal === 'nl') await js('document.querySelector(".tdw-kk-kop").scrollIntoView()');
+  await klik('#tdw-kies-tentplek');
   await tot('!!document.querySelector(".tdw-total")');
+  check((await tekst('.tdw-total')).includes(zoekPrijs), 'zelfde prijs in het overzicht als op de keuzekaart: ' + zoekPrijs);
+  check(await js('document.querySelectorAll("[data-type]").length===0'), 'geen tweede typekeuze in de laatste stap');
+  check(/ × .* m/.test(await tekst('#tdw-booking')), 'tentmaat in het overzicht');
   check(/\d/.test(await tekst('.tdw-total')), 'totaal uit /boek/api/prijs: ' + (await tekst('.tdw-total')).replace(/\s+/g, ' '));
   await zet('#tdw-dogs', 1);
   await tot('/'+({nl:'Hond',fr:'Chien',en:'Dog',de:'Hund'})[taal]+'/i.test(document.querySelector(".tdw-sum").innerText)', 8000).then(() => check(true, 'hond in het overzicht')).catch(() => check(false, 'hond in het overzicht'));
@@ -103,6 +120,101 @@ async function boekFlow(taal, mobiel, nrGast) {
   check(await js('document.getElementById("tdw-map").hidden'), 'kaart verborgen na de aanvraag');
   await scherm(`5-aanvraag-verstuurd-${sfx}`, mobiel);
 }
+
+const MAAT = { nl: ['4,5', '3'], fr: ['4,5', '3'], en: ['4.5', '3'], de: ['4,5', '3'] };
+const zoekS = (extra, datum = DATA) => js(`fetch('/boek/api/zoek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${JSON.stringify({ aankomst: datum.a, vertrek: datum.v, volwassenen: 2, kinderen: 0, hond: 0, bijzettentje: false, taal: 'nl', ...extra })})}).then(r=>r.json())`);
+async function begin(q = '', taal = 'nl', m = false) { await venster(m); await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}${q}`); await tot('!!document.querySelector("#tdw-volw")'); await tot('!!document.querySelector("#tdw-map .tm-dot")', 20000); }
+/** Daniël 14-12-2026: lengte en breedte verplicht, drie keuzes, te kleine plekken nergens in beeld. */
+async function tentmaat() {
+  for (const m of [false, true]) {
+    const sfx = m ? 'mobiel' : 'desktop';
+    console.log(`\n== tentmaat: invoer en foute waarden, ${sfx}`);
+    await begin('', 'nl', m);
+    await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+    await wacht(900); await scherm(`09-zoekstap-zonder-maat-${sfx}`, m);
+    for (const [l, b] of [['5', ''], ['', '4'], ['abc', '4'], ['0,2', '4'], ['25', '4'], ['-5', '4'], ['4,555', '3']]) {
+      await maat(l, b); await wacht(900);
+      if (l === 'abc') await scherm(`09b-foute-maat-${sfx}`, m);
+      check(!(await js('!!document.querySelector(".tdw-count")')) && /lengte en de breedte/.test(await tekst('#tdw-need')), `"${l}" x "${b}": niet verder, melding "${await tekst('#tdw-need')}"`);
+    }
+    // plek gekozen zonder maat: terug naar de velden, plek onthouden
+    const alle = await zoekS({ kampeermiddel: 'tent', tent_lengte: 7, tent_breedte: 5 });
+    const past = alle.accommodaties.find((x) => x.type === 'kampeerplek').plekken[0], klein = alle.accommodaties.flatMap((x) => x.te_klein || [])[0];
+    const alles = alle.accommodaties.filter((x) => ['tentplek', 'kampeerplek'].includes(x.type)), nPast = alles.reduce((s, x) => s + (x.ok ? x.plekken.length : 0), 0);
+    check(!!past && !!klein, `demo: plek ${past?.nummer} past bij 7 x 5 m, plek ${klein?.nummer} (${klein?.afmeting}) niet`);
+
+    console.log(`== tent 7 x 5 m: te groot voor een deel van de plekken, ${sfx}`);
+    await js('document.querySelector("#tdw-tl").focus()');
+    await maat('7', '5'); await tot('!!document.querySelector(".tdw-drie")'); await wacht(1200);
+    check(await js('document.activeElement&&document.activeElement.id==="tdw-tl"'), 'cursor blijft in het maatveld na het zoeken');
+    check((await tekst('.tdw-count')).startsWith(String(nPast)), `telling = alleen passende plekken (${await tekst('.tdw-count')})`);
+    check(/te klein voor je tent van 7 × 5 m/.test(await tekst('.tdw-klein')), await tekst('.tdw-klein'));
+    const kaart = await js('(function(){var d=[].filter.call(document.querySelectorAll("#tdw-map .tm-dot"),function(e){return!e.disabled}).map(function(e){return e.getAttribute("aria-label")||""}).filter(Boolean),l=[].map.call(document.querySelectorAll("#tdw-map .tm-list button"),function(e){return e.innerText});return{d:d,l:l}})()');
+    const label = (n) => new RegExp('(^|\\D)' + n + '(\\D|$)');
+    for (const a of alles) for (const k of a.te_klein.slice(0, 40)) if (kaart.d.some((x) => label(k.nummer).test(x.split(/[:,·]/)[0]))) check(false, 'te kleine plek ' + k.nummer + ' staat nog op de kaart');
+    check(kaart.d.length > 0 && kaart.d.length < (await js('document.querySelectorAll("#tdw-map .tm-dot").length')), `kaart: ${kaart.d.length} van ${await js('document.querySelectorAll("#tdw-map .tm-dot").length')} plekken zichtbaar`);
+    check(await js('[].every.call(document.querySelectorAll("#tdw-map .tm-dot.tm-weg"),function(e){return e.disabled&&e.getAttribute("aria-hidden")==="true"&&getComputedStyle(e).pointerEvents==="none"})'), 'verborgen plekken: niet aan te klikken, niet met Tab, niet voor de schermlezer');
+    await scherm(`10-zoekstap-driekeuze-7x5-${sfx}`, m);
+    await klik('#tdw-kies-zelf'); await wacht(1500);
+    check(await js('document.querySelector("#tdw-kies-zelf").closest(".tdw-ch").classList.contains("tdw-on")&&!document.querySelector("#tdw-book")'), 'zelf kiezen: naar de kaart, nog geen boekformulier');
+    await js('window.scrollTo(0,0)');
+    await scherm(`11-kaart-7x5-${sfx}`, m);
+    // te kleine plek via een oude link of de kaart: melding, keuzes blijven staan
+    await js(`window.tdwBookPlace(${klein.id},'${klein.nummer}')`); await wacht(600);
+    check(new RegExp('Plek ' + klein.nummer + ' is te klein voor je tent van 7 × 5 m').test(await tekst('.tdw-err')), await tekst('.tdw-err'));
+    check(await js('document.querySelectorAll(".tdw-drie .tdw-btn").length===3'), 'de drie keuzes blijven staan');
+    await scherm(`12-plek-te-klein-${sfx}`, m);
+    // passende plek: type vast
+    await js(`window.tdwBookPlace(${past.id},'${past.nummer}')`); await tot('!!document.querySelector(".tdw-total")');
+    check(new RegExp('Kampeerplek · Plek ' + past.nummer).test(await tekst('.tdw-sum')) && /Voorkeursplek/i.test(await tekst('.tdw-sum')), `plek ${past.nummer}: type vast, toeslag uit de API`);
+    await klik('#tdw-back'); await tot('!!document.querySelector(".tdw-drie")'); check(true, 'terug: drie keuzes');
+    await klik('#tdw-kies-kampeerplek'); await tot('!!document.querySelector(".tdw-total")');
+    check(/Kampeerplek/.test(await tekst('.tdw-sum')) && !/Voorkeursplek/i.test(await tekst('.tdw-sum')) && /Wij kiezen/.test(await tekst('#tdw-booking')), 'kampeerplek: wij kiezen, geen toeslag');
+
+    console.log(`== wantPlace: link met plek, tent zonder maat, ${sfx}`);
+    await begin('&volwassenen=2&kinderen=0&kampeermiddel=tent', 'nl', m);
+    await js(`window.tdwBookPlace(${past.id},'${past.nummer}')`); await wacht(500);
+    check(await js('/tdw-t[lb]/.test(document.activeElement.id)') && !(await js('!!document.querySelector(".tdw-total")')), 'eerst de maten invullen, cursor staat in het veld');
+    await maat('7', '5'); await tot('!!document.querySelector(".tdw-total")');
+    check(new RegExp('Plek ' + past.nummer).test(await tekst('.tdw-sum')), 'daarna meteen naar de gekozen plek, stap 2 vervalt');
+    await begin('&volwassenen=2&kinderen=0&kampeermiddel=tent', 'nl', m);
+    await js(`window.tdwBookPlace(${klein.id},'${klein.nummer}')`); await wacht(300); await maat('7', '5'); await tot('!!document.querySelector(".tdw-drie")');
+    check(/te klein/.test(await tekst('.tdw-err')), 'gekozen plek te klein: ' + (await tekst('.tdw-err')));
+
+    console.log(`== te groot voor één type en voor alles, ${sfx}`);
+    const MEI = { a: '2027-05-24', v: '2027-05-27' }, gezien = new Set();
+    for (const [dt, l, b] of [[DATA, 19, 19], ...[[8, 7], [9, 8], [10, 7], [10, 8], [10, 9], [11, 8], [12, 6], [12, 8]].map((x) => [MEI, ...x])]) {
+      const z = (await zoekS({ kampeermiddel: 'tent', tent_lengte: l, tent_breedte: b }, dt)).accommodaties, p = (t) => z.find((x) => x.type === t);
+      if (p('tentplek').ok === p('kampeerplek').ok) continue;
+      const een = [l, b, p('tentplek').ok ? 'kampeerplek' : 'tentplek']; if (gezien.has(een[2])) continue; gezien.add(een[2]);
+      await venster(m); await ga(`${BASIS}/boeken?aankomst=${dt.a}&vertrek=${dt.v}&volwassenen=2&kinderen=0&kampeermiddel=tent&tentlengte=${l}&tentbreedte=${b}`); await tot('!!document.querySelector(".tdw-drie")', 20000); await wacht(800);
+      check(await js(`document.querySelector("#tdw-kies-${een[2]}").disabled`) && /groot genoeg/.test(await tekst(`#tdw-kies-${een[2]}-r`)), `${een[0]} x ${een[1]} m: ${een[2]} uit, reden "${await tekst(`#tdw-kies-${een[2]}-r`)}"`);
+      await scherm(`13-${een[2]}-uit-${sfx}`, m);
+    }
+    check(gezien.has('kampeerplek'), 'één type passend getest: ' + [...gezien].map((x) => x + ' uit').join(', '));
+    for (const taal of m ? ['nl'] : ['nl', 'fr', 'en', 'de']) {
+      // vóór 1-6-2027 tellen 51-56 (maat onbekend) niet mee: dan kan een tent echt nergens op
+      await venster(m); await ga(`${BASIS}${PADEN[taal]}?aankomst=2027-05-24&vertrek=2027-05-27&volwassenen=2&kinderen=0&kampeermiddel=tent&tentlengte=20&tentbreedte=20`); await tot('!!document.querySelector(".tdw-err")', 20000);
+      const t = await tekst('.tdw-err'); check(/20 × 20 m/.test(t) && /info@trodoway\.be/.test(t) && !(await js('!!document.querySelector(".tdw-drie")')), `${taal}: ${t}`);
+      if (taal === 'nl') await scherm(`14-te-groot-voor-alles-${sfx}`, m);
+    }
+    console.log(`== wisselen van kampeermiddel, ${sfx}`);
+    await begin('&volwassenen=2&kinderen=0&kampeermiddel=tent&tentlengte=4.5&tentbreedte=3', 'nl', m); await tot('!!document.querySelector(".tdw-drie")');
+    check(await js('document.querySelector("#tdw-tl").value==="4,5"'), 'maat uit de link (punt) als 4,5');
+    await zet('#tdw-equip', 'camper'); await tot('!!document.querySelector("#tdw-len")');
+    check(!(await js('!!document.querySelector("#tdw-tl")')), 'camper: geen tentvelden'); await zet('#tdw-len', '6'); await tot('!!document.querySelector("#tdw-nopref")');
+    check(await js('[].every.call(document.querySelectorAll("#tdw-map .tm-dot"),function(e){return!e.classList.contains("tm-weg")})'), 'camper: kaart zonder tentfilter');
+  }
+  console.log('\n== server: oude widget zonder maat en te kleine plek');
+  const oud = await zoekS({}); check(oud.ok === true && oud.accommodaties.some((a) => a.ok), 'oude widget: zoeken zonder kampeermiddel blijft werken');
+  const uit = await zoekS({ kampeermiddel: 'tent', tent_lengte: null, tent_breedte: null }); check(uit.ok === false || !!uit.fout || (uit.meldingen || []).some((m) => m.code === 'tentmaat_ontbreekt'), 'nieuwe velden leeg: geweigerd (' + (uit.fout || (uit.fouten || []).join()) + ')');
+  const res = (extra) => js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.${1 + Math.floor(Math.random() * 250)}'},body:JSON.stringify(${JSON.stringify({ accommodatie_id: 200558, aankomst: DATA.a, vertrek: DATA.v, volwassenen: 2, kinderen: 0, kampeermiddel: 'tent', voornaam: 'E2e', achternaam: 'Oud', email: 'e2e-oud@example.com', land: 'BE', telefoon: '+32 400 00 00 00', taal: 'nl', akkoord_voorwaarden: true, akkoord_privacy: true, ...extra })})}).then(async r=>({status:r.status,j:await r.json()}))`);
+  const o = await res({}); console.log('  reserveren zoals de oude widget (geen maat):', o.status, o.j.fout || 'gelukt', o.j.melding?.code || '');
+  check(VERPLICHT ? o.status === 400 && o.j.melding?.code === 'tentmaat_ontbreekt' : o.status < 300, VERPLICHT ? 'schakelaar aan: oude widget geweigerd met duidelijke melding' : 'schakelaar uit: oude widget kan gewoon boeken');
+  const z = await zoekS({ kampeermiddel: 'tent', tent_lengte: 7, tent_breedte: 5 }), a = z.accommodaties.find((x) => (x.te_klein || []).length), k = a.te_klein[0];
+  const t = await res({ accommodatie_id: a.id, plek_id: k.id, voorkeursplek: true, tent_lengte: 7, tent_breedte: 5 }); check(t.status === 400 && t.j.melding?.code === 'tent_plek_te_klein', 'te kleine plek rechtstreeks: ' + t.j.fout);
+}
+const VERPLICHT = process.argv.includes('--verplicht');
 
 async function caravan() {
   console.log('\n== caravan: alleen kampeerplek, lengte verplicht');
@@ -128,7 +240,7 @@ async function kaartPlek() {
   await venster(false);
   await ga(`${BASIS}/boeken?aankomst=${DATA.a}&vertrek=${DATA.v}`);
   await tot('!!document.querySelector("#tdw-volw")');
-  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent'); await maat(4, 3);
   await tot('!!document.querySelector(".tdw-count")');
   // een vrije tentplek uit het zoekresultaat, zoals de kaart hem doorgeeft (plek-id = id in Het grote boek = ccId in plekken.json)
   const p = await js(`fetch('/boek/api/zoek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({aankomst:'${DATA.a}',vertrek:'${DATA.v}',volwassenen:2,kinderen:0,hond:0,bijzettentje:false,taal:'nl'})}).then(r=>r.json()).then(j=>{var a=j.accommodaties.find(x=>x.type==='tentplek');return a.plekken[0]})`);
@@ -142,12 +254,12 @@ async function kaartPlek() {
   console.log('\n== tentplekken 51-56 pas vanaf 1-6-2027');
   await ga(`${BASIS}/boeken?aankomst=2027-05-14&vertrek=2027-05-16`);
   await tot('!!document.querySelector("#tdw-volw")');
-  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent'); await maat(4, 3);
   await tot('!!document.querySelector(".tdw-err")');
   check(/minimumverblijf/.test(await tekst('.tdw-err')), 'Hemelvaart: melding minimumverblijf i.p.v. "geen plek"');
   await ga(`${BASIS}/boeken?aankomst=2027-05-24&vertrek=2027-05-26`);
   await tot('!!document.querySelector("#tdw-volw")');
-  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+  await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent'); await maat(4, 3);
   await tot('!!document.querySelector(".tdw-count")');
   await js(`window.tdwBookPlace(200529,'51')`);
   await tot('!!document.querySelector(".tdw-err")');
@@ -156,13 +268,13 @@ async function kaartPlek() {
   for (const [pad, re, wat] of [['/fr/reserver', /séjour minimum est de 3 nuits/, 'FR'], ['/en/book', /minimum stay is 3 nights/, 'EN'], ['/de/buchen', /Mindestaufenthalt 3 Nächte/, 'DE']]) {
     await ga(`${BASIS}${pad}?aankomst=2027-05-14&vertrek=2027-05-16`);
     await tot('!!document.querySelector("#tdw-volw")');
-    await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent');
+    await zet('#tdw-volw', 2); await zet('#tdw-kind', 0); await zet('#tdw-equip', 'tent'); await maat(4, 3);
     await tot('!!document.querySelector(".tdw-err")');
     const t = await tekst('.tdw-err');
     check(re.test(t) && !/minimumverblijf/.test(t), `Hemelvaart ${wat}: minimumverblijf in de eigen taal (${t.replace(/\s+/g, ' ').slice(-140)})`);
   }
   // server: voorkeursplek 51 in mei = melding plek_vanaf met plek en datum (de widget toont die in de taal van de gast)
-  const m51 = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accommodatie_id:200558,plek_id:200529,voorkeursplek:true,aankomst:'2027-05-24',vertrek:'2027-05-26',volwassenen:2,kinderen:0,kampeermiddel:'tent',voornaam:'E2e',achternaam:'Test',email:'e2e@example.com',land:'BE',taal:'de',akkoord_voorwaarden:true,akkoord_privacy:true})}).then(r=>r.json())`);
+  const m51 = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'198.51.100.${1 + Math.floor(Math.random() * 250)}'},body:JSON.stringify({accommodatie_id:200558,plek_id:200529,voorkeursplek:true,aankomst:'2027-05-24',vertrek:'2027-05-26',volwassenen:2,kinderen:0,kampeermiddel:'tent',tent_lengte:4,tent_breedte:3,voornaam:'E2e',achternaam:'Test',email:'e2e@example.com',land:'BE',taal:'de',akkoord_voorwaarden:true,akkoord_privacy:true})}).then(r=>r.json())`);
   check(m51.melding && m51.melding.code === 'plek_vanaf' && m51.melding.plek === '51' && m51.melding.datum === '2027-06-01' && /vanaf/.test(m51.fout), 'server: melding plek_vanaf (51, 2027-06-01) naast de NL-tekst');
   const vrij = await js(`window.tdwAvail('2027-05-24','2027-05-26').then(o=>Object.keys(o['200558']||{}))`);
   check(!vrij.includes('200529'), 'plek 51 niet vrij volgens /boek/api in mei');
@@ -171,12 +283,18 @@ async function kaartPlek() {
 }
 
 async function mijn() {
-  console.log('\n== ?mijn=1: gegevens van de ingelogde gast');
+  // eerst een (verzonnen) eerdere boeking per gast, dan inloggen met de link uit de lokale mailmap
+  for (const [mail, extra, verwacht] of [['anna@example.com', { accommodatie_id: 193177, kampeermiddel: 'caravan', lengte: 6 }, 'caravan'], ['bert@example.com', { accommodatie_id: 200558, kampeermiddel: 'tent', tent_lengte: 5.5, tent_breedte: 4 }, 'tent']]) await mijnGast(mail, extra, verwacht);
+}
+async function mijnGast(mail, extra, verwacht) {
+  console.log('\n== ?mijn=1: gegevens van de ingelogde gast, ' + verwacht);
   if (!DB) { console.log('  (overgeslagen: geef --db)'); return; }
   const { DatabaseSync } = await import('node:sqlite');
   await venster(false);
   await ga(`${BASIS}/boeken`);
-  await js(`fetch('/mijn/api/inloglink',{method:'POST',headers:{'Content-Type':'application/json','X-TDW':'1'},body:JSON.stringify({email:'anna@example.com',taal:'nl'})}).then(r=>r.status)`);
+  const eerder = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.${1 + Math.floor(Math.random() * 250)}'},body:JSON.stringify(${JSON.stringify({ aankomst: '2027-09-06', vertrek: '2027-09-09', volwassenen: 2, kinderen: 0, voornaam: verwacht === 'tent' ? 'Bert' : 'Anna', achternaam: 'Voorbeeld', email: mail, land: 'BE', telefoon: '+32 400 00 00 01', taal: 'nl', akkoord_voorwaarden: true, akkoord_privacy: true, ...extra })})}).then(async r=>r.status+' '+((await r.json()).fout||''))`);
+  check(/^200/.test(eerder), 'eerdere boeking: ' + eerder);
+  await js(`fetch('/mijn/api/inloglink',{method:'POST',headers:{'Content-Type':'application/json','X-TDW':'1'},body:JSON.stringify({email:'${mail}',taal:'nl'})}).then(r=>r.status)`);
   await wacht(300);
   const db = new DatabaseSync(DB, { readOnly: true });
   const rij = db.prepare("SELECT * FROM mails ORDER BY rowid DESC LIMIT 5").all().map((r) => JSON.stringify(r)).find((s) => /\/mijn\/in\//.test(s));
@@ -191,15 +309,15 @@ async function mijn() {
   await tot('/Mijn verblijven/.test(document.querySelector("#tdw-booking").innerText)', 8000).then(() => check(true, 'melding Mijn verblijven')).catch(() => check(false, 'melding Mijn verblijven'));
   await zet('#tdw-volw', 2); await zet('#tdw-kind', 0);
   const eq = await js('document.querySelector("#tdw-equip").value');
-  check(eq === 'caravan', 'kampeermiddel van de vorige boeking vooraf gekozen: ' + eq);
-  if (!eq) await zet('#tdw-equip', 'tent');
+  check(eq === verwacht, 'kampeermiddel van de vorige boeking vooraf gekozen: ' + eq);
+  if (verwacht === 'tent') check(await js('document.querySelector("#tdw-tl").value==="5,5"&&document.querySelector("#tdw-tb").value==="4"'), 'tentmaat van de vorige boeking vooraf ingevuld: 5,5 x 4');
   if (await js('!!document.querySelector("#tdw-len")&&!document.querySelector("#tdw-len").value')) await zet('#tdw-len', '6');
   await tot('!!document.querySelector(".tdw-count")');
-  await klik('#tdw-nopref');
+  await klik(verwacht === 'tent' ? '#tdw-kies-tentplek' : '#tdw-nopref');
   await tot('!!document.querySelector("#tdw-v-email")');
-  check(await js('document.querySelector("#tdw-v-email").value==="anna@example.com"&&document.querySelector("#tdw-v-email").readOnly'), 'e-mail vooraf ingevuld en vast');
-  check(await js('document.querySelector("#tdw-v-voornaam").value==="Anna"'), 'voornaam vooraf ingevuld');
-  await scherm('8-mijn-verblijven-vooraf-nl-desktop', false);
+  check(await js(`document.querySelector("#tdw-v-email").value==="${mail}"&&document.querySelector("#tdw-v-email").readOnly`), 'e-mail vooraf ingevuld en vast');
+  check(await js('/^(Anna|Bert)$/.test(document.querySelector("#tdw-v-voornaam").value)'), 'voornaam vooraf ingevuld');
+  await scherm(`8-mijn-verblijven-vooraf-${verwacht}-nl-desktop`, false);
   await js(`fetch('/mijn/api/uit',{method:'POST',credentials:'same-origin',headers:{'X-TDW':'1'}}).then(r=>r.status)`);
 }
 
@@ -210,7 +328,7 @@ async function teVeel() {
     await venster(taal === 'nl');
     await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}`);
     await tot('!!document.querySelector("#tdw-volw")');
-    await zet('#tdw-volw', 4); await zet('#tdw-kind', 3); await zet('#tdw-equip', 'tent');
+    await zet('#tdw-volw', 4); await zet('#tdw-kind', 3); await zet('#tdw-equip', 'tent'); await maat(4, 3);
     await tot('/info@trodoway/.test(document.querySelector("#tdw-booking").innerText)', 8000).catch(() => {});
     const x = await tekst('#tdw-booking'), k = await tekst('#tdw-map');
     check(/info@trodoway/.test(x), `${taal}: melding met mailadres`);
@@ -223,15 +341,19 @@ async function teVeel() {
 try {
   ws = new WebSocket(await verbind());
   await new Promise((r) => ws.addEventListener('open', r, { once: true }));
-  ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.method === 'Network.requestWillBeSent') verzoeken.push(m.params.request.url); if (m.id && wachtend.has(m.id)) { const w = wachtend.get(m.id); wachtend.delete(m.id); m.error ? w.nok(new Error(m.error.message)) : w.ok(m.result); } });
+  ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.method === 'Network.requestWillBeSent') verzoeken.push(m.params.request.url); if (m.method === 'Runtime.exceptionThrown') { const x = m.params.exceptionDetails; check(false, 'JavaScript-fout op de pagina: ' + (x.exception?.description || x.text).slice(0, 400)); } if (m.id && wachtend.has(m.id)) { const w = wachtend.get(m.id); wachtend.delete(m.id); m.error ? w.nok(new Error(m.error.message)) : w.ok(m.result); } });
   await cdp('Network.enable'); await cdp('Page.enable'); await cdp('Runtime.enable');
   const stempel = Date.now().toString(36);
-  for (const taal of ['nl', 'fr', 'en', 'de']) await boekFlow(taal, false, stempel);
-  for (const taal of ['nl', 'de']) await boekFlow(taal, true, stempel + 'm');
-  await caravan();
-  await kaartPlek();
-  await mijn();
-  await teVeel();
+  const ALLEEN = arg('--alleen', ''), doe = (x) => !ALLEEN || ALLEEN.split(',').includes(x);
+  if (doe('boek')) {
+    for (const taal of ['nl', 'fr', 'en', 'de']) await boekFlow(taal, false, stempel);
+    for (const taal of ['nl', 'de']) await boekFlow(taal, true, stempel + 'm');
+  }
+  if (doe('tentmaat')) await tentmaat();
+  if (doe('caravan')) await caravan();
+  if (doe('kaart')) await kaartPlek();
+  if (doe('mijn')) await mijn();
+  if (doe('teveel')) await teVeel();
   console.log('\n== netwerk');
   const extern = [...new Set(verzoeken.map((u) => { try { return new URL(u).origin; } catch { return ''; } }).filter((x) => /^https?:/.test(x) && x !== new URL(BASIS).origin))];
   check(!verzoeken.some((u) => /camping\.care|anthropic|claude\.ai|jsdelivr|unpkg/i.test(u)), 'geen verzoek naar camping.care, Claude of een CDN');

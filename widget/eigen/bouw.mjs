@@ -12,6 +12,10 @@ const lees = (p) => fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n'); // Wind
 const bron = lees(hier('../widget.html'));
 const kern = lees(hier('./boeking-kern.js'));
 
+const TENT_KAART = `(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente'],
+  en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein']}[lang];
+  T.why.tent=X[0];T.tentFirst=X[1]})();\n`;
+
 export function bouw(html, kernJs) {
   const fout = (m) => { throw new Error('bouw eigen.html: ' + m); };
   const B0 = html.indexOf("if(window.__tdwBooking)return;");
@@ -34,6 +38,14 @@ export function bouw(html, kernJs) {
   vervang('if(!MOCK&&!isSite()){S.onlySite=true;update();return}', 'if(!MOCK&&!window.tdwAvail&&!isSite()){S.onlySite=true;update();return}');
   vervang('var job=MOCK?fetch(MOCK', "var job=(window.tdwAvail&&!MOCK)?window.tdwAvail(S.arrival,S.departure).then(function(m){accs.forEach(function(a){res[a]=m[a]||{}})}):MOCK?fetch(MOCK");
   vervang('function loadMedia(p){if(S.media[p.ccId]||', 'function loadMedia(p){if(window.TDW_EIGEN||S.media[p.ccId]||');
+  // tentmaat (Daniël 14-12-2026): plekken waar de tent niet op past uit beeld; de kern geeft de lijst mee (tdwState().weg, server leidend)
+  vervang("return fmt(T.why.len,{n:num(m)})}\n  return''}", "return fmt(T.why.len,{n:num(m)})}\n  if(teKlein(p))return fmt(T.why.tent,{t:S.tentTxt});\n  return''}\nfunction teKlein(p){return S.equip==='tent'&&!!S.weg&&bookable(p)&&p.soort!=='hut'&&S.weg.indexOf(String(p.ccId))>=0}");
+  vervang("+(passesFilters(p)?'':' tm-uit')+", "+(passesFilters(p)?'':' tm-uit')+(teKlein(p)&&S.sel!==p?' tm-weg':'')+");
+  vervang("b.setAttribute('aria-label',ariaLabel(p));b.title=ariaLabel(p)});", "b.setAttribute('aria-label',ariaLabel(p));b.title=ariaLabel(p);\n    var weg=b.classList.contains('tm-weg');b.disabled=weg;if(weg)b.setAttribute('aria-hidden','true');else b.removeAttribute('aria-hidden')});");
+  vervang("S.plekken.filter(function(p){return !bookable(p)||passesFilters(p)}).map(", "S.plekken.filter(function(p){return !bookable(p)||passesFilters(p)&&!teKlein(p)}).map(");
+  vervang("    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button", "    :(S.equip==='tent'&&!S.tent)?'<button type=\"button\" class=\"tm-book\" data-act=\"book\">'+esc(T.tentFirst)+'</button>'\n    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button");
+  vervang("S.equip=o.equip||'';S.len=o.len||'';", "S.equip=o.equip||'';S.len=o.len||'';S.tent=o.tent||null;S.tentTxt=o.tentTxt||'';S.weg=o.weg||null;");
+  vervang("['lengte',NEEDS_LEN[S.equip]?S.len:''],", "['lengte',NEEDS_LEN[S.equip]?S.len:''],['tentlengte',S.equip==='tent'&&S.tent?String(S.tent.l):''],['tentbreedte',S.equip==='tent'&&S.tent?String(S.tent.b):''],");
   // datumkiezer zelf gehost (11-12-2026, regel Daniël: zo weinig mogelijk externe diensten): widget/vendor/ i.p.v. jsDelivr/GitHub van CampingCare
   vervang('https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js',
     'https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js');
@@ -42,7 +54,7 @@ export function bouw(html, kernJs) {
   const knip = (van, tot, nieuwTekst) => { const a = uit.indexOf(van), b = uit.indexOf(tot, a); if (a < 0 || b < 0 || uit.indexOf(van, a + 1) >= 0) fout('personentekst niet (precies 1x) gevonden: ' + van.slice(0, 40)); uit = uit.slice(0, a) + nieuwTekst + uit.slice(b + tot.length); };
   if (/[^_A-Za-z0-9.]G\.[a-z]/.test(kernJs)) fout('de kern gebruikt G (personenteksten van camping.care)');
   knip('// maximum aantal personen per plek: het getal komt uit camping.care', 'var G=G_ALL[lang]||G_ALL.en;\n', "var MAIL='info@trodoway.be';\n");
-  knip('/* v15: teksten voor max. personen per plek (getal uit camping.care) */', "T.why.pers=X.w||'';T.persHint=X.h||''})();\n", "T.why.pers='';T.persHint='';\n");
+  knip('/* v15: teksten voor max. personen per plek (getal uit camping.care) */', "T.why.pers=X.w||'';T.persHint=X.h||''})();\n", "T.why.pers='';T.persHint='';\n" + TENT_KAART);
   if (/cdn\.jsdelivr\.net|raw\.githubusercontent\.com|unpkg\.com/.test(uit)) fout('er staat nog een CDN-adres in (jsDelivr/unpkg/GitHub raw)');
   if (/pub_[A-Za-z0-9]{20,}/.test(uit)) fout('er staat nog een camping.care-sleutel in');
   if (/api\.camping\.care\/v21\/reservations|'\/reservations'/.test(uit)) fout('er staat nog een camping.care-reservering in');
