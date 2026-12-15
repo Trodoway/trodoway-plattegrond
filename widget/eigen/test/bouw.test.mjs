@@ -95,3 +95,45 @@ test('geen maximum aantal personen per plek in de widget, geen uitnodiging om me
   assert.doesNotMatch(t, /(boek|réserve|book|buchen Sie) \{k\}/i);
   assert.doesNotMatch(t, /G_ALL/);
 });
+
+// ---------- reservelijst (concept 15-12-2026, standaard uit) ----------
+const blok = fs.readFileSync(p('../reservelijst-blok.js'), 'utf8').replaceAll('\r\n', '\n');
+test('reservelijst: blok als eigen script vóór het boekingsdeel, en render() haakt het aan (ook in de done-weergave, dan verborgen)', () => {
+  const i = eigen.indexOf('window.TdwReservelijst={'), j = eigen.indexOf('if(window.__tdwBooking)return;');
+  assert.ok(i > 0 && j > i, 'blok staat vóór het boekingsdeel');
+  assert.ok(eigen.includes(blok.trimEnd()), 'blok ongewijzigd overgenomen');
+  assert.match(kern, /root\.innerHTML=h;syncMap\(\);reservelijst\(false\);return\}/);
+  assert.match(kern, /syncMap\(\);reservelijst\(S\.view==='search'\)\}/);
+  assert.match(kern, /tent_lengte:m\?m\.l:null,tent_breedte:m\?m\.b:null/);
+});
+test('reservelijst: onzichtbaar tot Het grote boek zegt dat de lijst aan staat (schakelaar standaard uit)', () => {
+  assert.match(blok, /el\.hidden=true;/);
+  assert.match(blok, /aan=false/);
+  assert.match(blok, /aan=!!\(j&&j\.ok&&j\.aan\)/);
+  assert.match(blok, /function toon\(\)\{el\.hidden=!aan\|\|laatst\.tonen===false;if\(el\.hidden\)return;/);
+});
+test('reservelijst: blok werkt in een nep-DOM: uit = niets, aan + geen plek = formulier open met de tentmaat van het boekvenster', async () => {
+  const maakDom = () => {
+    const el = (tag) => ({ tag, hidden: false, children: [], attrs: {}, style: {}, innerHTML: '', className: '', parentNode: null,
+      setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; },
+      querySelector() { return null; }, querySelectorAll() { return []; }, appendChild(c) { this.children.push(c); c.parentNode = this; return c; },
+      insertBefore(c) { this.children.push(c); c.parentNode = this; return c; }, addEventListener() {}, focus() {}, get firstChild() { return this.innerHTML ? { onclick: null } : null; } });
+    const doc = { head: el('head'), createElement: el, getElementById: () => null };
+    const ouder = el('div'), root = el('div'); ouder.appendChild(root);
+    return { doc, root };
+  };
+  for (const aan of [false, true]) {
+    const { doc, root } = maakDom(); let gevraagd = 0;
+    const w = { };
+    const fetch = async () => { gevraagd++; return { json: async () => ({ ok: true, aan, minuten: 120 }) }; };
+    new Function('window', 'document', 'fetch', blok)(w, doc, fetch);
+    w.TdwReservelijst.bij(root, { taal: 'nl', api: '/boek/api', tonen: true, geen: true, kampeermiddel: 'tent', tent_lengte: 5, tent_breedte: 4 });
+    const sectie = root.parentNode.children[1];
+    assert.equal(sectie.hidden, true, 'eerst altijd verborgen');
+    await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, 0));
+    assert.equal(gevraagd, 1);
+    assert.equal(sectie.hidden, !aan, aan ? 'aan: zichtbaar' : 'uit: blijft verborgen');
+    if (aan) assert.match(sectie.innerHTML, /<form class="rl-k"/, 'geen plek: formulier staat open');
+    else assert.equal(sectie.innerHTML, '');
+  }
+});

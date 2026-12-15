@@ -383,7 +383,7 @@ function kanBoeken(){return S.agree&&S.agreeP&&!!S.acc&&!!(S.price&&S.price.ok)}
 function render(){
   var h='<h2>'+esc(T.title)+'</h2>';
   if(S.view==='done'){var d=S.done;h+='<div class="tdw-nat" role="status" style="font-size:1rem"><p><strong>'+esc(gf(X.klaarH,{n:d.nummer}))+'</strong></p><p style="margin-top:6px">'+esc(X.klaarT)+'</p>'+
-    (d.bekijk_url?'<p style="margin-top:10px"><a class="tdw-btn" style="display:inline-block;text-decoration:none" href="'+esc(d.bekijk_url)+'">'+esc(X.bekijk)+'</a></p>':'')+'</div>';root.innerHTML=h;syncMap();return}
+    (d.bekijk_url?'<p style="margin-top:10px"><a class="tdw-btn" style="display:inline-block;text-decoration:none" href="'+esc(d.bekijk_url)+'">'+esc(X.bekijk)+'</a></p>':'')+'</div>';root.innerHTML=h;syncMap();reservelijst(false);return}
   if(S.view==='search'){
     if(S.wantPlace&&S.wantNum)h+='<p class="tdw-note">'+esc(T.wantNote.replace('{n}',S.wantNum))+'</p>';
     if(S.mijn&&S.mijnOk)h+='<p class="tdw-note">'+esc(X.mijn)+'</p>';
@@ -412,7 +412,13 @@ function render(){
   root.innerHTML=h;root.classList.toggle('tdw-busy',!!S.busy&&S.view!=='search');
   var slot=root.querySelector('#tdw-dates-slot');if(slot&&S.picker)slot.appendChild(S.picker);
   if(fo)fo();
-  syncMap()}
+  syncMap();reservelijst(S.view==='search')}
+// reservelijst (concept 15-12-2026): los blok onder het boekvenster (eigen/reservelijst-blok.js). Het blok vraagt zelf aan Het grote boek of de lijst aan staat:
+// staat ze uit (standaard), dan is er niets te zien. geen=true: de zoekopdracht gaf geen passende plek, dan klapt het formulier open met wat de gast al koos.
+function reservelijst(tonen){if(!window.TdwReservelijst)return;var m=tent();
+  TdwReservelijst.bij(root,{taal:lang,api:BOEK_API,tonen:tonen,geen:!!(tonen&&S.results&&!S.busy&&!fitCount()&&!root.querySelector('.tdw-err')),
+    aankomst:S.arrival,vertrek:S.departure,volwassenen:S.adults,kinderen:S.children,kampeermiddel:MIDDEL[S.equip]||S.equip,
+    lengte:NEEDS_LEN[S.equip]?guestLen()||null:null,tent_lengte:m?m.l:null,tent_breedte:m?m.b:null,privacy:sitePath('/privacy')})}
 // het zoeken start vanzelf na het typen: daarna staat de cursor weer in hetzelfde maatveld
 function tentFocus(){var a=document.activeElement,id=a&&a.id;if(!/^tdw-t[lb]$/.test(id||'')||!root.contains(a))return null;var p=a.selectionStart;
   return function(){var e=root.querySelector('#'+id);if(e){e.focus({preventScroll:true});try{e.setSelectionRange(p,p)}catch(x){}}}}
