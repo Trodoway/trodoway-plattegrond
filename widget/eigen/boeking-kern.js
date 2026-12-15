@@ -415,8 +415,9 @@ function render(){
   syncMap();reservelijst(S.view==='search')}
 // reservelijst (concept 15-12-2026): los blok onder het boekvenster (eigen/reservelijst-blok.js). Het blok vraagt zelf aan Het grote boek of de lijst aan staat:
 // staat ze uit (standaard), dan is er niets te zien. geen=true: de zoekopdracht gaf geen passende plek, dan klapt het formulier open met wat de gast al koos.
-function reservelijst(tonen){if(!window.TdwReservelijst)return;var m=tent();
-  TdwReservelijst.bij(root,{taal:lang,api:BOEK_API,tonen:tonen,geen:!!(tonen&&S.results&&!S.busy&&!fitCount()&&!root.querySelector('.tdw-err')),
+// besluit Daniël 15-12-2026: het blok verschijnt alleen als de zoekopdracht geen passende plek vond (vol), nooit op voorhand.
+function reservelijst(tonen){if(!window.TdwReservelijst)return;var m=tent(),geen=!!(tonen&&S.results&&!S.busy&&!fitCount()&&!root.querySelector('.tdw-err'));
+  TdwReservelijst.bij(root,{taal:lang,api:BOEK_API,tonen:geen,geen:geen,
     aankomst:S.arrival,vertrek:S.departure,volwassenen:S.adults,kinderen:S.children,kampeermiddel:MIDDEL[S.equip]||S.equip,
     lengte:NEEDS_LEN[S.equip]?guestLen()||null:null,tent_lengte:m?m.l:null,tent_breedte:m?m.b:null,privacy:sitePath('/privacy')})}
 // het zoeken start vanzelf na het typen: daarna staat de cursor weer in hetzelfde maatveld

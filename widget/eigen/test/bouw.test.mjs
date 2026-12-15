@@ -104,6 +104,8 @@ test('reservelijst: blok als eigen script vóór het boekingsdeel, en render() h
   assert.ok(eigen.includes(blok.trimEnd()), 'blok ongewijzigd overgenomen');
   assert.match(kern, /root\.innerHTML=h;syncMap\(\);reservelijst\(false\);return\}/);
   assert.match(kern, /syncMap\(\);reservelijst\(S\.view==='search'\)\}/);
+  // besluit Daniël 15-12-2026: alleen tonen als de zoekopdracht geen passende plek vond
+  assert.match(kern, /TdwReservelijst\.bij\(root,\{taal:lang,api:BOEK_API,tonen:geen,geen:geen,/);
   assert.match(kern, /tent_lengte:m\?m\.l:null,tent_breedte:m\?m\.b:null/);
 });
 test('reservelijst: onzichtbaar tot Het grote boek zegt dat de lijst aan staat (schakelaar standaard uit)', () => {
