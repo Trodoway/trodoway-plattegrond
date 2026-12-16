@@ -109,6 +109,23 @@ async function boekFlow(taal, mobiel, nrGast) {
   await zet('#tdw-v-email', `a5-${taal}-${nrGast}@example.com`); await zet('#tdw-v-telefoon', '+32 400 00 00 00'); await zet('#tdw-v-land', 'BE');
   await zet('#tdw-agree', true); await zet('#tdw-agreep', true);
   check(await js('!document.querySelector("#tdw-book").disabled'), 'boekknop open na beide vinkjes');
+  // adresblok (16-12-2026): zonder postcode niet versturen, melding in de taal van de gast; BE-postcode vult de plaats aan (zippopotam.us)
+  const AF = { nl: ['Vul je postcode in.', 'straat en huisnummer'], fr: ['Indique ton code postal.', 'la rue et le numéro'], en: ['Please enter your postcode.', 'street and house number'], de: ['Bitte geben Sie Ihre Postleitzahl ein.', 'Straße und Hausnummer'] }[taal];
+  check(await js('(function(){var l=["land","postcode","huisnummer","adres","gemeente"].map(function(k){return document.querySelector("#tdw-v-"+k)});return l.every(function(e,i){return e&&(i===0||(l[i-1].compareDocumentPosition(e)&4))})})()'), 'adresvelden in de volgorde land, postcode, huisnummer, straat, plaats');
+  check(await js('document.querySelector("#tdw-v-postcode").autocomplete==="postal-code"&&document.querySelector("#tdw-v-adres").autocomplete==="address-line1"&&document.querySelector("#tdw-v-gemeente").autocomplete==="address-level2"'), 'autocomplete postal-code / address-line1 / address-level2');
+  await klik('#tdw-book');
+  await tot('!!document.querySelector(".tdw-err")', 5000).catch(() => {});
+  check((await tekst('.tdw-err')) === AF[0], 'postcode verplicht: ' + (await tekst('.tdw-err')));
+  await zet('#tdw-v-postcode', '6687');
+  await tot('document.querySelector("#tdw-v-gemeente").value!==""', 8000).then(() => check(true, 'BE-postcode 6687 vult de plaats aan: ' + 'ok')).catch(() => check(false, 'BE-postcode 6687 vult de plaats aan (netwerk naar zippopotam.us?)'));
+  if (!(await js('document.querySelector("#tdw-v-gemeente").value'))) await zet('#tdw-v-gemeente', 'Bertogne');
+  if (taal === 'nl') { // bedrijf: straat + huisnummer verplicht
+    await zet('#tdw-opbedrijf', true); await tot('!!document.querySelector("#tdw-v-bedrijf")');
+    await zet('#tdw-v-bedrijf', 'Voorbeeld bv'); await klik('#tdw-book'); await wacht(200);
+    check((await tekst('.tdw-err')).includes(AF[1]), 'op bedrijfsnaam: straat en huisnummer verplicht');
+    await zet('#tdw-v-adres', 'Voorbeeldstraat'); await zet('#tdw-v-huisnummer', '1'); await zet('#tdw-v-btw_nummer', 'BE0123456789');
+  }
+  await scherm(`4b-adres-${sfx}`, mobiel);
   await scherm(`4-gegevens-${sfx}`, mobiel);
   await klik('#tdw-book');
   await tot('/TDW-\\d+/.test(document.querySelector("#tdw-booking").innerText)');
@@ -292,7 +309,7 @@ async function mijnGast(mail, extra, verwacht) {
   const { DatabaseSync } = await import('node:sqlite');
   await venster(false);
   await ga(`${BASIS}/boeken`);
-  const eerder = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.${1 + Math.floor(Math.random() * 250)}'},body:JSON.stringify(${JSON.stringify({ aankomst: '2027-09-06', vertrek: '2027-09-09', volwassenen: 2, kinderen: 0, voornaam: verwacht === 'tent' ? 'Bert' : 'Anna', achternaam: 'Voorbeeld', email: mail, land: 'BE', telefoon: '+32 400 00 00 01', taal: 'nl', akkoord_voorwaarden: true, akkoord_privacy: true, ...extra })})}).then(async r=>r.status+' '+((await r.json()).fout||''))`);
+  const eerder = await js(`fetch('/boek/api/reserveer',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.${1 + Math.floor(Math.random() * 250)}'},body:JSON.stringify(${JSON.stringify({ aankomst: '2027-09-06', vertrek: '2027-09-09', volwassenen: 2, kinderen: 0, voornaam: verwacht === 'tent' ? 'Bert' : 'Anna', achternaam: 'Voorbeeld', email: mail, land: 'BE', postcode: '6687', gemeente: 'Bertogne', adres: 'Voorbeeldweg', huisnummer: '7', telefoon: '+32 400 00 00 01', taal: 'nl', akkoord_voorwaarden: true, akkoord_privacy: true, ...extra })})}).then(async r=>r.status+' '+((await r.json()).fout||''))`);
   check(/^200/.test(eerder), 'eerdere boeking: ' + eerder);
   await js(`fetch('/mijn/api/inloglink',{method:'POST',headers:{'Content-Type':'application/json','X-TDW':'1'},body:JSON.stringify({email:'${mail}',taal:'nl'})}).then(r=>r.status)`);
   await wacht(300);
@@ -317,6 +334,7 @@ async function mijnGast(mail, extra, verwacht) {
   await tot('!!document.querySelector("#tdw-v-email")');
   check(await js(`document.querySelector("#tdw-v-email").value==="${mail}"&&document.querySelector("#tdw-v-email").readOnly`), 'e-mail vooraf ingevuld en vast');
   check(await js('/^(Anna|Bert)$/.test(document.querySelector("#tdw-v-voornaam").value)'), 'voornaam vooraf ingevuld');
+  check(await js('document.querySelector("#tdw-v-postcode").value==="6687"&&document.querySelector("#tdw-v-gemeente").value==="Bertogne"&&document.querySelector("#tdw-v-adres").value==="Voorbeeldweg"&&document.querySelector("#tdw-v-huisnummer").value==="7"'), 'adres vooraf ingevuld (?mijn=1)');
   await scherm(`8-mijn-verblijven-vooraf-${verwacht}-nl-desktop`, false);
   await js(`fetch('/mijn/api/uit',{method:'POST',credentials:'same-origin',headers:{'X-TDW':'1'}}).then(r=>r.status)`);
 }

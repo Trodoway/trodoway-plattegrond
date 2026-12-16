@@ -11,12 +11,14 @@ const hier = (p) => fileURLToPath(new URL(p, import.meta.url));
 const lees = (p) => fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n'); // Windows-checkout heeft CRLF
 const bron = lees(hier('../widget.html'));
 const kern = lees(hier('./boeking-kern.js'));
+// reservelijst (concept 15-12-2026, standaard uit): los blok, eigen <script> vóór het boekingsdeel; zet alleen window.TdwReservelijst
+export const BLOK = lees(hier('./reservelijst-blok.js'));
 
 const TENT_KAART = `(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente'],
   en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein']}[lang];
   T.why.tent=X[0];T.tentFirst=X[1]})();\n`;
 
-export function bouw(html, kernJs) {
+export function bouw(html, kernJs, blokJs = BLOK) {
   const fout = (m) => { throw new Error('bouw eigen.html: ' + m); };
   const B0 = html.indexOf("if(window.__tdwBooking)return;");
   if (B0 < 0) fout('boekingsdeel niet gevonden');
@@ -28,7 +30,7 @@ export function bouw(html, kernJs) {
   let prefix = html.slice(scriptStart, hulp);
   const weg = [/^var KEY='pub_[^\n]*\n/m, /^var ADMIN='[^\n]*\n/m, /^var API='https:\/\/api\.camping\.care';[^\n]*\n/m, /^var HOSTED='[^\n]*\n/m];
   for (const r of weg) { if (!r.test(prefix)) fout('regel niet gevonden in boekingsdeel: ' + r); prefix = prefix.replace(r, ''); }
-  let uit = html.slice(0, scriptStart) + prefix + kernJs.trimEnd() + '\n' + html.slice(scriptEind);
+  let uit = html.slice(0, scriptStart) + (blokJs ? '<script>\n' + blokJs.trimEnd() + '\n</script>\n' : '') + prefix + kernJs.trimEnd() + '\n' + html.slice(scriptEind);
 
   // kaart: beschikbaarheid uit Het grote boek, geen camping.care-sleutel, geen foto's van camping.care
   const vervang = (oud, nieuw) => { const n = uit.split(oud).length - 1; if (n !== 1) fout(`verwacht 1x "${oud.slice(0, 60)}", gevonden ${n}x`); uit = uit.replace(oud, nieuw); };

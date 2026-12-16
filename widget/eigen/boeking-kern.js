@@ -95,6 +95,18 @@ var EX={
   klaarH:'Vielen Dank, Ihre Anfrage {n} wurde gesendet.',klaarT:'Das ist noch keine feste Buchung. Wir melden uns so schnell wie möglich, ob wir einen passenden Platz haben; danach erhalten Sie einen Zahlungslink per E-Mail.',bekijk:'Anfrage ansehen',
   mijn:'Sie sind über Meine Aufenthalte angemeldet: Wir haben Ihre Angaben bereits eingetragen.',weg:'Dieser Platz ist inzwischen nicht mehr frei. Wählen Sie einen anderen Platz oder lassen Sie uns wählen.',nietOnline:'Nicht verfügbar',kiesAantal:'Bitte wählen…'}};
 var X=EX[lang]||EX.en;
+/* ---------- adresblok (besluit Daniël 16-12-2026): land, postcode, huisnummer, straat, plaats zoals in de oude camping.care-widget.
+   Postcode + plaats verplicht, straat + huisnummer optioneel; "op bedrijfsnaam" met bedrijf ingevuld = straat + huisnummer ook verplicht. ---------- */
+var EXA={
+ nl:{postcode:'Postcode',huisnr:'Huisnummer',straat:'Straat',plaats:'Plaats',opBedrijf:'Boeken op bedrijfsnaam (factuur)',bedrijf:'Bedrijf',btw:'Btw-nummer (optioneel)',
+  fPc:'Vul je postcode in.',fPlaats:'Vul je woonplaats in.',fBedrijf:'Vul bij een boeking op bedrijfsnaam ook straat en huisnummer in.'},
+ fr:{postcode:'Code postal',huisnr:'Numéro',straat:'Rue',plaats:'Localité',opBedrijf:'Réserver au nom d’une entreprise (facture)',bedrijf:'Entreprise',btw:'Numéro de TVA (facultatif)',
+  fPc:'Indique ton code postal.',fPlaats:'Indique ta localité.',fBedrijf:'Pour une réservation au nom d’une entreprise, indique aussi la rue et le numéro.'},
+ en:{postcode:'Postcode',huisnr:'House number',straat:'Street',plaats:'Town/city',opBedrijf:'Book in a company name (invoice)',bedrijf:'Company',btw:'VAT number (optional)',
+  fPc:'Please enter your postcode.',fPlaats:'Please enter your town or city.',fBedrijf:'For a booking in a company name, please also enter the street and house number.'},
+ de:{postcode:'Postleitzahl',huisnr:'Hausnummer',straat:'Straße',plaats:'Ort',opBedrijf:'Auf Firmennamen buchen (Rechnung)',bedrijf:'Firma',btw:'USt-IdNr. (optional)',
+  fPc:'Bitte geben Sie Ihre Postleitzahl ein.',fPlaats:'Bitte geben Sie Ihren Wohnort ein.',fBedrijf:'Bei einer Buchung auf Firmennamen geben Sie bitte auch Straße und Hausnummer ein.'}};
+(function(){var a=EXA[lang]||EXA.en;for(var k in a)X[k]=a[k]})();
 /* ---------- servermeldingen in de taal van de gast (livegang stap 3, 10-12-2026) ----------
    /boek/api geeft naast de Nederlandse tekst (fout/fouten) een code mee: melding {code,...} en meldingen [{code,...}] (worker/src/meldingen.js).
    {n} aantal, {d} datum, {p} plek, {pl} lengte van de plek, {l} lengte van het kampeermiddel, {t} maat van de tent. FR = tu, DE = Sie. Nooit een spatie voor ! ? : ; */
@@ -143,6 +155,7 @@ var MT=MELD[lang]||MELD.en;
 // één melding {code,...} -> tekst in de taal van de gast; null = onbekend (dan de oude weergave)
 function meldTekst(m){if(!m||!m.code)return null;var c=m.code;
   if(c==='personen_volw')return X.fVolw;if(c==='personen_kind')return X.fKind;if(c==='vol')return X.vol;if(c==='plek_net_bezet')return X.weg;
+  if(c==='postcode_ontbreekt')return X.fPc;if(c==='plaats_ontbreekt')return X.fPlaats;if(c==='adres_bedrijf_ontbreekt')return X.fBedrijf;
   if(c==='accommodatie_onbekend')c='accommodatie_niet_online';if(/^voucher_(onbekend|ongeldig)$/.test(c))return X.vfout;if(c==='ongeldige_aanvraag')return T.err;
   var s=MT[c];if(!s)return null;
   var d=m.datum||(m.datums&&m.datums.map(datum).join(', '));
@@ -173,11 +186,31 @@ function foutTekst(j,st){var s=j&&j.soort;
   if(st===409)return X.weg;if(st===429)return T.err;
   return lang==='nl'&&j&&j.fout?T.err+' ('+j.fout+')':T.err}
 
+/* ---------- "Hoe heb je ons gevonden?" (optioneel, opdracht Daniël 16-12-2026). Sleutels = GEVONDEN in Het grote boek (src/herkomst.js). ---------- */
+var HOE_KEUZES=['google','google-maps','ai','acsi','gids','social','vrienden','eerder','anders'];
+var EXH={
+ nl:{hoe:'Hoe heb je ons gevonden? (optioneel)',hoeKies:'Kies (optioneel)',hoeAnders:'Hoe dan? (max. 100 tekens)',
+  hoeOpt:{google:'Google','google-maps':'Google Maps',ai:'ChatGPT of een andere AI-assistent',acsi:'ACSI',gids:'ANWB of een andere gids',social:'Facebook of Instagram',vrienden:'Vrienden of familie',eerder:'Ik was hier al eerder',anders:'Anders'}},
+ fr:{hoe:'Comment nous as-tu trouvés? (facultatif)',hoeKies:'Choisir (facultatif)',hoeAnders:'Comment? (100 caractères max.)',
+  hoeOpt:{google:'Google','google-maps':'Google Maps',ai:'ChatGPT ou un autre assistant IA',acsi:'ACSI',gids:'ANWB ou un autre guide',social:'Facebook ou Instagram',vrienden:'Amis ou famille',eerder:'J’ai déjà séjourné ici',anders:'Autre'}},
+ en:{hoe:'How did you find us? (optional)',hoeKies:'Choose (optional)',hoeAnders:'How? (max. 100 characters)',
+  hoeOpt:{google:'Google','google-maps':'Google Maps',ai:'ChatGPT or another AI assistant',acsi:'ACSI',gids:'ANWB or another guide',social:'Facebook or Instagram',vrienden:'Friends or family',eerder:'I’ve stayed here before',anders:'Other'}},
+ de:{hoe:'Wie haben Sie uns gefunden? (optional)',hoeKies:'Bitte wählen (optional)',hoeAnders:'Wie genau? (max. 100 Zeichen)',
+  hoeOpt:{google:'Google','google-maps':'Google Maps',ai:'ChatGPT oder ein anderer KI-Assistent',acsi:'ACSI',gids:'ANWB oder ein anderer Reiseführer',social:'Facebook oder Instagram',vrienden:'Freunde oder Familie',eerder:'Ich war schon einmal hier',anders:'Anderes'}}};
+(function(){var a=EXH[lang]||EXH.en;for(var k in a)X[k]=a[k]})();
+/* Herkomst (trackingplan laag A): de bron die de site bij het eerste bezoek in deze tab onthield (sessionStorage "tdw-bron", geen cookie).
+   Alleen kanaal/campagne/verwijzende site/eerste pagina + taal van de site; een Google-klik-id gaat nooit mee (alleen "ja"). Land bepaalt de server. */
+function herkomst(){var b={},h={};try{b=JSON.parse(sessionStorage.getItem('tdw-bron')||'{}')||{}}catch(e){}
+  ['source','medium','campaign','content','ref','lp'].forEach(function(k){if(b[k]!=null&&b[k]!=='')h[k]=String(b[k]).slice(0,120)});
+  if(b.gclid)h.gclid=1;
+  try{h.taal=String(document.documentElement.lang||lang||'').slice(0,2).toLowerCase()}catch(e){h.taal=lang}
+  return h}
 /* ---------- toestand ---------- */
 var S={view:'search',arrival:'',departure:'',adults:null,children:0,equip:'',len:'',tl:'',tb:'',picker:null,nativeDates:false,
   results:null,busy:false,error:'',mode:'nopref',acc:null,placeId:null,placeNr:'',wantPlace:null,wantNum:'',jumping:false,
   dogs:0,xtent:0,opties:{},extras:null,price:null,priceBusy:false,
-  values:{voornaam:'',achternaam:'',email:'',telefoon:'',land:'',kenteken:'',opmerking:'',vouchercode:'',website:''},
+  values:{voornaam:'',achternaam:'',email:'',telefoon:'',land:'',postcode:'',huisnummer:'',adres:'',gemeente:'',bedrijf:'',btw_nummer:'',kenteken:'',opmerking:'',vouchercode:'',website:'',hoe:'',hoe_tekst:''},
+  opBedrijf:false,autoAddr:{},addrKey:'',
   agree:false,agreeP:false,voucherMsg:'',mijn:false,done:null,info:null,pk:null,searchKey:''};
 
 // gegevens uit de link (zelfde namen als de kaart): ?aankomst=&vertrek=&volwassenen=&kinderen=&kampeermiddel=&lengte=&tentlengte=&tentbreedte=
@@ -358,17 +391,50 @@ function veld(k,lab,type,ac,req,extra){var v=S.values[k]==null?'':S.values[k];
     (type==='textarea'?'<textarea id="tdw-v-'+k+'" rows="3" data-v="'+k+'">'+esc(v)+'</textarea>':
      type==='country'?'<select id="tdw-v-'+k+'" data-v="'+k+'" autocomplete="country"'+(req?' required':'')+'>'+countryOptions(v)+'</select>':
      '<input id="tdw-v-'+k+'" type="'+type+'" data-v="'+k+'" value="'+esc(v)+'"'+(ac?' autocomplete="'+ac+'"':'')+(req?' required aria-required="true"':'')+(extra||'')+'>')+'</div>'}
+/* ---------- adres: na postcode (+ huisnummer) de straat/plaats opzoeken (zelfde diensten en regels als de oude camping.care-widget):
+   NL straat + plaats via PDOK (postcode + huisnummer), FR de gemeente via geo.api.gouv.fr, andere landen de plaats via zippopotam.us.
+   Alleen aanvullen als het veld leeg is of nog de vorige automatische waarde bevat; geen antwoord = stil niets doen. ---------- */
+var ZIPPO={BE:1,DE:1,LU:1,AT:1,CH:1,DK:1,ES:1,PT:1,IT:1,PL:1,CZ:1,SK:1,HU:1,SI:1,HR:1,FI:1,SE:1,NO:1,GB:1,US:1,CA:1,AU:1,NZ:1};
+function setVal(k,v){if(!v)return;var cur=String(S.values[k]==null?'':S.values[k]).trim();if(cur&&S.autoAddr[k]!==cur)return;
+  S.values[k]=v;S.autoAddr[k]=v;var el=root.querySelector('#tdw-v-'+k);if(el)el.value=v}
+function lookupAddr(){clearTimeout(S.addrTimer);S.addrTimer=setTimeout(function(){
+  var c=S.values.land,z=String(S.values.postcode||'').replace(/\s+/g,'').toUpperCase(),nr=String(S.values.huisnummer||'').trim().match(/^\d+/),key=c+'|'+z+'|'+(nr?nr[0]:'');
+  if(!c||z.length<4||key===S.addrKey||typeof fetch!=='function')return;S.addrKey=key;
+  // een laat antwoord voor een oudere postcode/land vult niets meer in
+  var j=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(S.addrKey!==key)throw 0;return d})};
+  if(c==='NL'){if(!/^\d{4}[A-Z]{2}$/.test(z))return;
+    var q='postcode:'+z+(nr?' and huisnummer:'+nr[0]:'');
+    j('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=straatnaam,woonplaatsnaam&fq=type:'+(nr?'adres':'postcode')+'&q='+encodeURIComponent(q)).then(function(d){var x=d&&d.response&&d.response.docs&&d.response.docs[0];if(x){setVal('adres',x.straatnaam);setVal('gemeente',x.woonplaatsnaam)}}).catch(function(){})}
+  else if(c==='FR'){if(!/^\d{5}$/.test(z))return;
+    j('https://geo.api.gouv.fr/communes?fields=nom&codePostal='+z).then(function(d){if(d&&d[0])setVal('gemeente',d[0].nom)}).catch(function(){})}
+  else if(ZIPPO[c]){j('https://api.zippopotam.us/'+c.toLowerCase()+'/'+encodeURIComponent(c==='GB'?z.slice(0,-3)||z:z)).then(function(d){var p=d&&d.places&&d.places[0];if(p)setVal('gemeente',p['place name'])}).catch(function(){})}
+},450)}
+// bedrijf aangevinkt en ingevuld: straat en huisnummer ook verplicht (factuur)
+function bedrijfVol(){return S.opBedrijf&&!!String(S.values.bedrijf||'').trim()}
+// wat ontbreekt er aan het adres? '' = in orde (de server controleert hetzelfde)
+function adresNodig(){var v=S.values,t=function(k){return String(v[k]||'').trim()};
+  if(!t('postcode'))return X.fPc;if(!t('gemeente'))return X.fPlaats;if(bedrijfVol()&&(!t('adres')||!t('huisnummer')))return X.fBedrijf;return''}
 function formHtml(){
   var h='<h3>'+esc(T.details)+'</h3>';if(S.mijn&&S.mijnOk)h+='<p class="tdw-note">'+esc(X.mijn)+'</p>';
+  var bv=S.opBedrijf;
   h+='<div class="tdw-form">'+veld('voornaam',X.voornaam,'text','given-name',1)+veld('achternaam',X.achternaam,'text','family-name',1)+
-    veld('email',X.email,'email','email',1,S.mijnOk?' readonly':'')+veld('telefoon',X.tel,'tel','tel',0)+veld('land',X.land,'country','',1)+veld('kenteken',X.kenteken,'text','off',0)+
-    veld('opmerking',X.opm,'textarea','',0)+'</div>';
+    veld('land',X.land,'country','',1)+veld('postcode',X.postcode,'text','postal-code',1,' maxlength="12"')+
+    veld('huisnummer',X.huisnr,'text','',bv,' maxlength="12"')+veld('adres',X.straat,'text','address-line1',bv,' maxlength="200"')+veld('gemeente',X.plaats,'text','address-level2',1,' maxlength="80"')+
+    veld('email',X.email,'email','email',1,S.mijnOk?' readonly':'')+veld('telefoon',X.tel,'tel','tel',0)+veld('kenteken',X.kenteken,'text','off',0)+
+    '<div class="tdw-full tdw-terms" style="margin-top:2px"><input type="checkbox" id="tdw-opbedrijf"'+(bv?' checked':'')+' aria-controls="tdw-bedrijfvelden"><label for="tdw-opbedrijf">'+esc(X.opBedrijf)+'</label></div>'+
+    (bv?'<div class="tdw-full tdw-form" id="tdw-bedrijfvelden">'+veld('bedrijf',X.bedrijf,'text','organization',0,' maxlength="120"')+veld('btw_nummer',X.btw,'text','off',0,' maxlength="30"')+'</div>':'')+
+    veld('opmerking',X.opm,'textarea','',0)+hoeHtml()+'</div>';
   h+='<div class="tdw-form" style="margin-top:12px;align-items:end">'+veld('vouchercode',X.vcode,'text','off',0,' placeholder="TDW-XXXX-XXXX"')+
     '<div><button type="button" class="tdw-btn" id="tdw-vcheck" style="background:#fff;color:#22693b;border:1.5px solid #22693b">'+esc(X.vcheck)+'</button></div></div>'+
     (S.voucherMsg?'<p class="tdw-muted" role="status" style="margin:6px 0 0">'+esc(S.voucherMsg)+'</p>':'');
   // honeypot voor bots (onzichtbaar, niet in de tabvolgorde)
   h+='<input class="tdw-sr" id="tdw-website" tabindex="-1" autocomplete="off" aria-hidden="true" value="">';
   return h}
+// "Hoe heb je ons gevonden?": keuzelijst, bij "anders" een vrij veld van max. 100 tekens
+function hoeHtml(){var v=S.values.hoe||'';
+  return'<div class="tdw-full"><label for="tdw-hoe">'+esc(X.hoe)+'</label><select id="tdw-hoe"><option value="">'+esc(X.hoeKies)+'</option>'+
+    HOE_KEUZES.map(function(k){return'<option value="'+k+'"'+(v===k?' selected':'')+'>'+esc(X.hoeOpt[k])+'</option>'}).join('')+'</select></div>'+
+    (v==='anders'?veld('hoe_tekst',X.hoeAnders,'text','off',0,' maxlength="100"').replace(/^<div class="">/,'<div class="tdw-full">'):'')}
 function rowsHtml(){var p=S.price;if(S.priceBusy&&!p)return'<p class="tdw-muted">'+esc(T.load)+'</p>';if(!p)return'';
   if(!p.ok){var pm=meldTeksten(p.meldingen);return'<div class="tdw-err">'+(pm&&pm.length?pm.map(esc).join('<br>'):esc(lang==='nl'?(p.fouten||[]).join('; '):X.nietOnline))+'</div>'}
   var h=(p.regels||[]).filter(function(r){return Number(r.totaal)}).map(function(r){return'<div class="tdw-row"><span>'+esc((r.namen&&r.namen[lang])||r.omschrijving)+(Number(r.aantal)>1?' × '+esc(r.aantal):'')+'</span><span>'+esc(eur(r.totaal))+'</span></div>'}).join('');
@@ -383,7 +449,7 @@ function kanBoeken(){return S.agree&&S.agreeP&&!!S.acc&&!!(S.price&&S.price.ok)}
 function render(){
   var h='<h2>'+esc(T.title)+'</h2>';
   if(S.view==='done'){var d=S.done;h+='<div class="tdw-nat" role="status" style="font-size:1rem"><p><strong>'+esc(gf(X.klaarH,{n:d.nummer}))+'</strong></p><p style="margin-top:6px">'+esc(X.klaarT)+'</p>'+dinerKlaar(d.diner)+
-    (d.bekijk_url?'<p style="margin-top:10px"><a class="tdw-btn" style="display:inline-block;text-decoration:none" href="'+esc(d.bekijk_url)+'">'+esc(X.bekijk)+'</a></p>':'')+'</div>';root.innerHTML=h;syncMap();return}
+    (d.bekijk_url?'<p style="margin-top:10px"><a class="tdw-btn" style="display:inline-block;text-decoration:none" href="'+esc(d.bekijk_url)+'">'+esc(X.bekijk)+'</a></p>':'')+'</div>';root.innerHTML=h;syncMap();reservelijst(false);return}
   if(S.view==='search'){
     if(S.wantPlace&&S.wantNum)h+='<p class="tdw-note">'+esc(T.wantNote.replace('{n}',S.wantNum))+'</p>';
     if(S.mijn&&S.mijnOk)h+='<p class="tdw-note">'+esc(X.mijn)+'</p>';
@@ -412,7 +478,14 @@ function render(){
   root.innerHTML=h;root.classList.toggle('tdw-busy',!!S.busy&&S.view!=='search');
   var slot=root.querySelector('#tdw-dates-slot');if(slot&&S.picker)slot.appendChild(S.picker);
   if(fo)fo();
-  syncMap()}
+  syncMap();reservelijst(S.view==='search')}
+// reservelijst (concept 15-12-2026): los blok onder het boekvenster (eigen/reservelijst-blok.js). Het blok vraagt zelf aan Het grote boek of de lijst aan staat:
+// staat ze uit (standaard), dan is er niets te zien. geen=true: de zoekopdracht gaf geen passende plek, dan klapt het formulier open met wat de gast al koos.
+// besluit Daniël 15-12-2026: het blok verschijnt alleen als de zoekopdracht geen passende plek vond (vol), nooit op voorhand.
+function reservelijst(tonen){if(!window.TdwReservelijst)return;var m=tent(),geen=!!(tonen&&S.results&&!S.busy&&!fitCount()&&!root.querySelector('.tdw-err'));
+  TdwReservelijst.bij(root,{taal:lang,api:BOEK_API,tonen:geen,geen:geen,
+    aankomst:S.arrival,vertrek:S.departure,volwassenen:S.adults,kinderen:S.children,kampeermiddel:MIDDEL[S.equip]||S.equip,
+    lengte:NEEDS_LEN[S.equip]?guestLen()||null:null,tent_lengte:m?m.l:null,tent_breedte:m?m.b:null,privacy:sitePath('/privacy')})}
 // het zoeken start vanzelf na het typen: daarna staat de cursor weer in hetzelfde maatveld
 function tentFocus(){var a=document.activeElement,id=a&&a.id;if(!/^tdw-t[lb]$/.test(id||'')||!root.contains(a))return null;var p=a.selectionStart;
   return function(){var e=root.querySelector('#'+id);if(e){e.focus({preventScroll:true});try{e.setSelectionRange(p,p)}catch(x){}}}}
@@ -437,12 +510,16 @@ function infoHtml(){var k=S.info,it=T.info[k],c=OPT_INFO[k]||{};if(!it)return'';
 function submit(){
   if(!kanBoeken()){updateAgree();return}
   var v=S.values,miss=!String(v.voornaam).trim()||!String(v.achternaam).trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.email).trim())||!v.land;
-  if(miss){S.error=T.req;render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'});return}
-  var hp=root.querySelector('#tdw-website');
+  var an=miss?'':adresNodig();
+  if(miss||an){S.error=miss?T.req:an;render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'});return}
+  var hp=root.querySelector('#tdw-website'),tr=function(k){return String(v[k]||'').trim()};
   var body=Object.assign(vraag(),{accommodatie_id:S.acc.id,plek_id:S.placeId,voorkeursplek:!!S.placeId,plek_keuze:S.placeId?'voorkeursplek':'willekeurig',
     voornaam:String(v.voornaam).trim(),achternaam:String(v.achternaam).trim(),email:String(v.email).trim(),telefoon:String(v.telefoon).trim(),land:v.land,
+    postcode:tr('postcode'),huisnummer:tr('huisnummer'),adres:tr('adres'),gemeente:tr('gemeente'),
+    op_bedrijf:!!S.opBedrijf,bedrijf:S.opBedrijf?tr('bedrijf'):'',btw_nummer:S.opBedrijf?tr('btw_nummer'):'',
     kampeermiddel:MIDDEL[S.equip],lengte:NEEDS_LEN[S.equip]&&guestLen()?guestLen():null,kenteken:String(v.kenteken).trim(),opmerking:String(v.opmerking).trim(),
-    vouchercode:String(v.vouchercode).trim()||undefined,akkoord_voorwaarden:!!S.agree,akkoord_privacy:!!S.agreeP,website:hp?hp.value:'',diner:dinerKeuze()});
+    vouchercode:String(v.vouchercode).trim()||undefined,
+    hoe_gevonden:v.hoe||undefined,hoe_tekst:v.hoe==='anders'?String(v.hoe_tekst||'').trim().slice(0,100)||undefined:undefined,herkomst:herkomst(),akkoord_voorwaarden:!!S.agree,akkoord_privacy:!!S.agreeP,website:hp?hp.value:'',diner:dinerKeuze()});
   S.error='';S.busy=true;render();
   post('/reserveer',body).then(function(j){S.busy=false;
     if(!j||j.ok===false)throw new Error(foutTekst(j||{},400));
@@ -491,12 +568,18 @@ root.addEventListener('change',function(e){var el=e.target;
   else if(el.dataset&&el.dataset.x){S.opties[el.dataset.x]=Number(el.value)||0;loadPrice()}
   else if(el.id==='tdw-agree'){S.agree=!!el.checked;updateAgree()}
   else if(el.id==='tdw-agreep'){S.agreeP=!!el.checked;updateAgree()}
-  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value}});
+  else if(el.id==='tdw-hoe'){var was=S.values.hoe;S.values.hoe=el.value;if((was==='anders')!==(el.value==='anders')){render();focusNa(el.value==='anders'?'#tdw-v-hoe_tekst':'#tdw-hoe')}}
+  else if(el.id==='tdw-opbedrijf'){S.opBedrijf=!!el.checked;if(S.error&&S.error===X.fBedrijf)S.error='';render();var f=root.querySelector(S.opBedrijf?'#tdw-v-bedrijf':'#tdw-opbedrijf');if(f)f.focus({preventScroll:true})}
+  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='land'){S.addrKey='';wisAuto();lookupAddr()}}});
+// ander land: automatisch aangevulde straat/plaats van het vorige land weghalen (zelf getypte waarden blijven)
+function wisAuto(){['adres','gemeente'].forEach(function(k){var a=S.autoAddr[k];if(a&&String(S.values[k]||'').trim()===a){S.values[k]='';var e=root.querySelector('#tdw-v-'+k);if(e)e.value=''}delete S.autoAddr[k]})}
 function focusNa(sel){var x=root.querySelector(sel);if(x)x.focus()}
 root.addEventListener('input',function(e){var el=e.target;
   if(el.id==='tdw-tl'||el.id==='tdw-tb'){S[el.id==='tdw-tl'?'tl':'tb']=el.value;opnieuw();tentBij();clearTimeout(S.autoTimer);clearTimeout(S.lenTimer);S.lenTimer=setTimeout(function(){if(tent()){calStraks();autoSearch()}},700)}
   else if(el.id==='tdw-len'){S.len=el.value;opnieuw();clearTimeout(S.lenTimer);S.lenTimer=setTimeout(function(){if(guestLen())autoSearch()},600)}
-  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='vouchercode')S.voucherMsg=''}});
+  else if(el.dataset&&el.dataset.v){var k=el.dataset.v;S.values[k]=el.value;if(k==='vouchercode')S.voucherMsg='';
+    if(k==='adres'||k==='gemeente'){if(S.autoAddr[k]!==String(el.value).trim())delete S.autoAddr[k]}
+    if(k==='postcode'||k==='huisnummer')lookupAddr()}});
 root.addEventListener('click',function(e){var el=e.target;
   var md=el.closest&&el.closest('[data-mode]');if(md){S.mode=md.dataset.mode;render();if(S.mode==='self'){var m=mapEl();if(m){m.scrollIntoView({behavior:'smooth',block:'start'});if(S.equip==='tent'){m.tabIndex=-1;m.focus({preventScroll:true})}}}return}
   if(el.closest&&el.closest('#tdw-nopref')){S.mode='nopref';goCheckout(null,null);return}
@@ -557,7 +640,8 @@ root.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.ta
 function prefillMijn(){if(!S.mijn)return;
   fetch('/mijn/api/vooraf',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v||v.ok===false)return;S.mijnOk=true;
-    ['voornaam','achternaam','email','telefoon','land','kenteken'].forEach(function(k){if(v[k]!=null&&v[k]!=='')S.values[k]=String(v[k])});
+    ['voornaam','achternaam','email','telefoon','land','postcode','huisnummer','adres','gemeente','bedrijf','btw_nummer','kenteken'].forEach(function(k){if(v[k]!=null&&v[k]!=='')S.values[k]=String(v[k])});
+    if(v.bedrijf)S.opBedrijf=true;S.addrKey=S.values.land+'|'+String(S.values.postcode).replace(/\s+/g,'').toUpperCase()+'|'+((String(S.values.huisnummer).match(/^\d+/)||[''])[0]); // bekend adres: niet opnieuw opzoeken
     var m=MIDDEL_TERUG[v.kampeermiddel],nieuw=false;if(m&&!S.equip){S.equip=m;nieuw=true}if(v.lengte&&!S.len&&NEEDS_LEN[S.equip]){S.len=String(parseFloat(v.lengte)||'');nieuw=true}
     if(v.tent&&S.equip==='tent'&&!S.tl&&!S.tb){S.tl=tentVeld(v.tent.lengte);S.tb=tentVeld(v.tent.breedte);nieuw=true}
     if(nieuw&&S.view==='search'){opnieuw();autoSearch()}render()}).catch(function(){})}
