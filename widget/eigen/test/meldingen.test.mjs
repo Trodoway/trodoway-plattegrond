@@ -12,10 +12,11 @@ const CODES = ['min_verblijf', 'max_verblijf', 'gesloten', 'niet_open', 'geen_pr
   'personen_geen', 'personen_volw', 'personen_kind', 'max_honden', 'optie_max', 'vol', 'geen_plek_vrij', 'plek_net_bezet', 'plek_vanaf', 'plek_tot', 'plek_niet_online',
   'middel_type', 'middel_plek', 'plek_te_kort', 'periode_ongeldig', 'te_lang', 'naam_ontbreekt', 'email_ongeldig', 'akkoord_nodig', 'land_ontbreekt',
   'accommodatie_onbekend', 'accommodatie_niet_online', 'te_vaak', 'voucher_onbekend', 'voucher_ongeldig', 'voucher_verlopen', 'voucher_nog_niet', 'voucher_op', 'ongeldige_aanvraag',
-  'tentmaat_ontbreekt', 'tent_plek_te_klein', 'tent_geen_plek']; // concept/tentmaat-plekkeuze (14-12-2026)
+  'tentmaat_ontbreekt', 'tent_plek_te_klein', 'tent_geen_plek', // concept/tentmaat-plekkeuze (14-12-2026)
+  'postcode_ontbreekt', 'plaats_ontbreekt', 'adres_bedrijf_ontbreekt']; // concept/adresblok (16-12-2026)
 
 function maak(lang) {
-  const X = { fVolw: 'VOLW', fKind: 'KIND', vol: 'VOL', weg: 'WEG', vfout: 'VFOUT' }, T = { err: 'ERR' };
+  const X = { fVolw: 'VOLW', fKind: 'KIND', vol: 'VOL', weg: 'WEG', vfout: 'VFOUT', fPc: 'PC', fPlaats: 'PL', fBedrijf: 'BA' }, T = { err: 'ERR' };
   const datum = (s) => 'D(' + s + ')', num = (v) => String(v).replace('.', lang === 'en' ? '.' : ',');
   return new Function('lang', 'X', 'T', 'datum', 'num', 'maatTekst', 'tentTekst', blok + '\nreturn { MELD, meldTekst, meldTeksten };')(lang, X, T, datum, num, (a, b) => num(a) + ' × ' + num(b) + ' m', () => '');
 }
