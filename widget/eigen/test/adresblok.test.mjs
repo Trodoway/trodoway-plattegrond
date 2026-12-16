@@ -71,6 +71,11 @@ test('aanvullen alleen als het veld leeg is of nog de vorige automatische waarde
   a.S.values.postcode = '6600'; a.f.lookupAddr(); await a.draai(); assert.equal(a.S.values.gemeente, 'Bastogne', 'vorige automatische waarde mag vervangen worden');
   const n = a.gevraagd.length; a.f.lookupAddr(); await a.draai(); assert.equal(a.gevraagd.length, n, 'zelfde postcode niet opnieuw vragen');
   const b = adres({ land: 'BE', postcode: '9999' }); b.f.lookupAddr(); await b.draai(); assert.equal(b.S.values.gemeente, '', 'geen antwoord: niets ingevuld, geen fout');
+  // laat antwoord voor een oudere postcode: niets invullen
+  let c; // terwijl het antwoord onderweg is, typt de gast een andere postcode
+  c = adres({ land: 'BE', postcode: '6687' }, { get 'zippopotam.us/be/6687'() { c.S.addrKey = 'BE|6600|'; return { places: [{ 'place name': 'Bertogne' }] }; } });
+  c.f.lookupAddr(); await c.draai();
+  assert.equal(c.S.values.gemeente, '', 'antwoord hoort bij een oudere zoekvraag');
 });
 test('eigen.html: adresblok gebouwd, autocomplete-attributen, velden in de volgorde land, postcode, huisnummer, straat, plaats', () => {
   assert.ok(html.includes(ADRES_BLOK.slice(0, 200)), 'eigen.html is gebouwd uit de huidige kern');

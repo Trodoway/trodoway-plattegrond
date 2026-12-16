@@ -1114,7 +1114,8 @@ function setVal(k,v){if(!v)return;var cur=String(S.values[k]==null?'':S.values[k
 function lookupAddr(){clearTimeout(S.addrTimer);S.addrTimer=setTimeout(function(){
   var c=S.values.land,z=String(S.values.postcode||'').replace(/\s+/g,'').toUpperCase(),nr=String(S.values.huisnummer||'').trim().match(/^\d+/),key=c+'|'+z+'|'+(nr?nr[0]:'');
   if(!c||z.length<4||key===S.addrKey||typeof fetch!=='function')return;S.addrKey=key;
-  var j=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})};
+  // een laat antwoord voor een oudere postcode/land vult niets meer in
+  var j=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(S.addrKey!==key)throw 0;return d})};
   if(c==='NL'){if(!/^\d{4}[A-Z]{2}$/.test(z))return;
     var q='postcode:'+z+(nr?' and huisnummer:'+nr[0]:'');
     j('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=straatnaam,woonplaatsnaam&fq=type:'+(nr?'adres':'postcode')+'&q='+encodeURIComponent(q)).then(function(d){var x=d&&d.response&&d.response.docs&&d.response.docs[0];if(x){setVal('adres',x.straatnaam);setVal('gemeente',x.woonplaatsnaam)}}).catch(function(){})}
@@ -1276,7 +1277,9 @@ root.addEventListener('change',function(e){var el=e.target;
   else if(el.id==='tdw-agree'){S.agree=!!el.checked;updateAgree()}
   else if(el.id==='tdw-agreep'){S.agreeP=!!el.checked;updateAgree()}
   else if(el.id==='tdw-opbedrijf'){S.opBedrijf=!!el.checked;if(S.error&&S.error===X.fBedrijf)S.error='';render();var f=root.querySelector(S.opBedrijf?'#tdw-v-bedrijf':'#tdw-opbedrijf');if(f)f.focus({preventScroll:true})}
-  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='land'){S.addrKey='';lookupAddr()}}});
+  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='land'){S.addrKey='';wisAuto();lookupAddr()}}});
+// ander land: automatisch aangevulde straat/plaats van het vorige land weghalen (zelf getypte waarden blijven)
+function wisAuto(){['adres','gemeente'].forEach(function(k){var a=S.autoAddr[k];if(a&&String(S.values[k]||'').trim()===a){S.values[k]='';var e=root.querySelector('#tdw-v-'+k);if(e)e.value=''}delete S.autoAddr[k]})}
 function focusNa(sel){var x=root.querySelector(sel);if(x)x.focus()}
 root.addEventListener('input',function(e){var el=e.target;
   if(el.id==='tdw-tl'||el.id==='tdw-tb'){S[el.id==='tdw-tl'?'tl':'tb']=el.value;opnieuw();tentBij();clearTimeout(S.autoTimer);clearTimeout(S.lenTimer);S.lenTimer=setTimeout(function(){if(tent()){calStraks();autoSearch()}},700)}
