@@ -326,7 +326,7 @@ async function mijnGast(mail, extra, verwacht) {
   check(st === 200, 'ingelogd als demogast');
   await ga(`${BASIS}/boeken?mijn=1&aankomst=${DATA.a}&vertrek=${DATA.v}`);
   await tot('!!document.querySelector("#tdw-volw")');
-  await tot('/Mijn verblijven/.test(document.querySelector("#tdw-booking").innerText)', 8000).then(() => check(true, 'melding Mijn verblijven')).catch(() => check(false, 'melding Mijn verblijven'));
+  await tot('/Mijn verblijf/.test(document.querySelector("#tdw-booking").innerText)', 8000).then(() => check(true, 'melding Mijn verblijf')).catch(() => check(false, 'melding Mijn verblijf'));
   await zet('#tdw-volw', 2); await zet('#tdw-kind', 0);
   const eq = await js('document.querySelector("#tdw-equip").value');
   check(eq === verwacht, 'kampeermiddel van de vorige boeking vooraf gekozen: ' + eq);

@@ -2,7 +2,7 @@
 // (src/lib/render.mjs, concept a5) en stuurt /boek/* en /mijn* door naar de lokale Worker (demo-database, geen gastgegevens).
 //   1) Worker:  cd website/boeking-concept-livegang/worker && node test/serve.mjs --demo --port 8790
 //   2) Proef:   node widget/eigen/test/serve.mjs [--port 8791] [--motor eigen|cc] [--extras]
-//   3) Open:    http://127.0.0.1:8791/boeken  (/fr/reserver, /en/book, /de/buchen; ?mijn=1 voor Mijn verblijven)
+//   3) Open:    http://127.0.0.1:8791/boeken  (/fr/reserver, /en/book, /de/buchen; ?mijn=1 voor Mijn verblijf)
 // Alleen 127.0.0.1. Niets hiervan gaat online.
 import http from 'node:http';
 import fs from 'node:fs';

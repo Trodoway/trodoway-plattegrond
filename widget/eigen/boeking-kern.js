@@ -9,7 +9,7 @@
      - caravan/camper/vouwwagen/daktent = kampeerplek;
      - voorkeursplek (op de kaart) bepaalt het type; tentplekken 51-56 pas vanaf 1-6-2027 (server + kaart);
      - online boeking = aanvraag (server-instelling boekmodus; "direct" stuurt door naar de betaalpagina);
-     - ?mijn=1: gegevens van de ingelogde gast (Mijn verblijven) vooraf invullen;
+     - ?mijn=1: gegevens van de ingelogde gast (Mijn verblijf) vooraf invullen;
      - extra's uit de catalogus alleen als window.TDW_EXTRAS (versie.json "extras": true) én /boek/api/extras bestaat. */
 var BOEK_API=String(window.TDW_BOEK_API||'').replace(/\/$/,'')+'/boek/api';
 var EXTRAS_AAN=window.TDW_EXTRAS===true;
@@ -39,7 +39,7 @@ var EX={
   noteD:'Na je klik ga je naar de beveiligde betaalpagina. Je plek wordt even voor je vastgehouden.',
   aanbet:'Na bevestiging betaal je {p}.',later:'De rest ({p}) betaal je uiterlijk 1 maand voor aankomst.',
   klaarH:'Bedankt, je aanvraag {n} is verstuurd.',klaarT:'Dit is nog geen definitieve boeking. We laten zo snel mogelijk weten of we een plek hebben die bij jullie past; daarna krijg je een betaallink per e-mail.',bekijk:'Bekijk je aanvraag',
-  mijn:'Je bent ingelogd via Mijn verblijven: we vulden je gegevens al in.',weg:'Deze plek is intussen niet meer vrij. Kies een andere plek of laat ons kiezen.',nietOnline:'Niet beschikbaar',kiesAantal:'Kies…'},
+  mijn:'Je bent ingelogd via Mijn verblijf: we vulden je gegevens al in.',weg:'Deze plek is intussen niet meer vrij. Kies een andere plek of laat ons kiezen.',nietOnline:'Niet beschikbaar',kiesAantal:'Kies…'},
  fr:{pers:'Adultes {a} · enfants {k}',regel:'Ces dates ne sont pas réservables en ligne, par exemple à cause d’une durée minimale de séjour. Choisis d’autres dates ou écris-nous à info@trodoway.be.',adults:'Adultes (13+)',children:'Enfants (0-12, bébés compris)',fVolw:'Choisis le nombre d’adultes (au moins 1).',fKind:'Choisis le nombre d’enfants (0 s’il n’y en a pas).',
   tentH:'Dimensions de ta tente (m)',tentL:'Longueur',tentB:'Largeur',tentHint:'Mesure avec l’auvent, sans les haubans.',tentNodig:'Indique la longueur et la largeur de ta tente.',tentFout:'Indique la longueur et la largeur en mètres, entre 0,5 et 20, par exemple 4,5.',
   keuzeH:'Où veux-tu t’installer?',wijKiezen:'Nous choisissons l’emplacement pour toi. Sans supplément.',voorVerblijf:'pour {n}',kies_tentplek:'Choisir un emplacement tente',kies_kampeerplek:'Choisir un emplacement camping',zelfH:'Choisir toi-même un emplacement',zelfTxt:'Sur le plan, tu vois les emplacements tente et camping assez grands pour ta tente.',zelfKnop:'Vers le plan',
@@ -57,7 +57,7 @@ var EX={
   noteD:'Après ton clic, tu arrives sur la page de paiement sécurisée. Ton emplacement est réservé pour toi un court instant.',
   aanbet:'Après confirmation, tu paies {p}.',later:'Le solde ({p}) se paie au plus tard un mois avant l’arrivée.',
   klaarH:'Merci, ta demande {n} est envoyée.',klaarT:'Ce n’est pas encore une réservation définitive. Nous te dirons dès que possible si nous avons un emplacement qui te convient; tu recevras ensuite un lien de paiement par e-mail.',bekijk:'Voir ta demande',
-  mijn:'Tu es connecté via Mes séjours: nous avons déjà rempli tes coordonnées.',weg:'Cet emplacement n’est entre-temps plus libre. Choisis-en un autre ou laisse-nous choisir.',nietOnline:'Indisponible',kiesAantal:'Choisir…'},
+  mijn:'Tu es connecté via Mon séjour: nous avons déjà rempli tes coordonnées.',weg:'Cet emplacement n’est entre-temps plus libre. Choisis-en un autre ou laisse-nous choisir.',nietOnline:'Indisponible',kiesAantal:'Choisir…'},
  en:{pers:'Adults {a} · children {k}',regel:'These dates can’t be booked online, for example because of a minimum stay. Choose other dates or email us at info@trodoway.be.',adults:'Adults (13+)',children:'Children (0-12, incl. babies)',fVolw:'Choose the number of adults (at least 1).',fKind:'Choose the number of children (0 if no children are coming).',
   tentH:'Size of your tent (m)',tentL:'Length',tentB:'Width',tentHint:'Measure including the awning, without guy lines.',tentNodig:'Enter the length and width of your tent.',tentFout:'Enter the length and width in metres, between 0.5 and 20, for example 4.5.',
   keuzeH:'Where would you like to stay?',wijKiezen:'We pick the pitch for you. No surcharge.',voorVerblijf:'for {n}',kies_tentplek:'Choose tent pitch',kies_kampeerplek:'Choose camping pitch',zelfH:'Choose a pitch yourself',zelfTxt:'On the map you see the tent pitches and camping pitches your tent fits on.',zelfKnop:'Go to the map',
@@ -75,7 +75,7 @@ var EX={
   noteD:'After your click you go to the secure payment page. Your pitch is held for you for a short while.',
   aanbet:'After confirmation you pay {p}.',later:'The balance ({p}) is due one month before arrival.',
   klaarH:'Thank you, your request {n} has been sent.',klaarT:'This is not a final booking yet. We’ll let you know as soon as possible whether we have a pitch that suits you; then you’ll receive a payment link by e-mail.',bekijk:'View your request',
-  mijn:'You’re logged in via My stays: we’ve filled in your details.',weg:'This pitch is no longer free. Choose another pitch or let us choose.',nietOnline:'Not available',kiesAantal:'Choose…'},
+  mijn:'You’re logged in via My stay: we’ve filled in your details.',weg:'This pitch is no longer free. Choose another pitch or let us choose.',nietOnline:'Not available',kiesAantal:'Choose…'},
  de:{pers:'Erwachsene {a} · Kinder {k}',regel:'Diese Daten sind online nicht buchbar, zum Beispiel wegen einer Mindestaufenthaltsdauer. Wählen Sie andere Daten oder schreiben Sie uns an info@trodoway.be.',adults:'Erwachsene (13+)',children:'Kinder (0-12, inkl. Babys)',fVolw:'Bitte wählen Sie die Anzahl der Erwachsenen (mindestens 1).',fKind:'Bitte wählen Sie die Anzahl der Kinder (0, wenn keine Kinder mitkommen).',
   tentH:'Maße Ihres Zeltes (m)',tentL:'Länge',tentB:'Breite',tentHint:'Bitte mit Vordach messen, ohne Abspannleinen.',tentNodig:'Bitte geben Sie Länge und Breite Ihres Zeltes ein.',tentFout:'Bitte geben Sie Länge und Breite in Metern ein, zwischen 0,5 und 20, zum Beispiel 4,5.',
   keuzeH:'Wo möchten Sie stehen?',wijKiezen:'Wir wählen den Platz für Sie. Ohne Aufpreis.',voorVerblijf:'für {n}',kies_tentplek:'Zeltplatz wählen',kies_kampeerplek:'Stellplatz wählen',zelfH:'Platz selbst auswählen',zelfTxt:'Auf der Karte sehen Sie Zeltplätze und Stellplätze, auf die Ihr Zelt passt.',zelfKnop:'Zur Karte',
@@ -93,7 +93,7 @@ var EX={
   noteD:'Nach Ihrem Klick gelangen Sie zur sicheren Zahlungsseite. Ihr Platz wird kurz für Sie reserviert.',
   aanbet:'Nach Bestätigung zahlen Sie {p}.',later:'Den Rest ({p}) zahlen Sie spätestens einen Monat vor der Anreise.',
   klaarH:'Vielen Dank, Ihre Anfrage {n} wurde gesendet.',klaarT:'Das ist noch keine feste Buchung. Wir melden uns so schnell wie möglich, ob wir einen passenden Platz haben; danach erhalten Sie einen Zahlungslink per E-Mail.',bekijk:'Anfrage ansehen',
-  mijn:'Sie sind über Meine Aufenthalte angemeldet: Wir haben Ihre Angaben bereits eingetragen.',weg:'Dieser Platz ist inzwischen nicht mehr frei. Wählen Sie einen anderen Platz oder lassen Sie uns wählen.',nietOnline:'Nicht verfügbar',kiesAantal:'Bitte wählen…'}};
+  mijn:'Sie sind über Mein Aufenthalt angemeldet: Wir haben Ihre Angaben bereits eingetragen.',weg:'Dieser Platz ist inzwischen nicht mehr frei. Wählen Sie einen anderen Platz oder lassen Sie uns wählen.',nietOnline:'Nicht verfügbar',kiesAantal:'Bitte wählen…'}};
 var X=EX[lang]||EX.en;
 /* ---------- adresblok (besluit Daniël 16-12-2026): land, postcode, huisnummer, straat, plaats zoals in de oude camping.care-widget.
    Postcode + plaats verplicht, straat + huisnummer optioneel; "op bedrijfsnaam" met bedrijf ingevuld = straat + huisnummer ook verplicht. ---------- */
@@ -737,7 +737,7 @@ root.addEventListener('change',dinerEvt);root.addEventListener('input',dinerEvt)
 root.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('tdw-diner'))S.dn.open=e.target.open},true);
 
 /* ---------- start ---------- */
-// opnieuw boeken vanuit Mijn verblijven (?mijn=1): gegevens van de ingelogde gast vooraf invullen; de boeking komt server-side aan zijn gastkaart
+// opnieuw boeken vanuit Mijn verblijf (?mijn=1): gegevens van de ingelogde gast vooraf invullen; de boeking komt server-side aan zijn gastkaart
 function prefillMijn(){if(!S.mijn)return;
   fetch('/mijn/api/vooraf',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v||v.ok===false)return;S.mijnOk=true;
