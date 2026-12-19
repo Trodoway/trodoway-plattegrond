@@ -14,6 +14,8 @@ const PORT = Number(arg('--port', 8791));
 const WORKER = arg('--worker', 'http://127.0.0.1:8790');
 const MOTOR = arg('--motor', 'eigen');
 const EXTRAS = process.argv.includes('--extras');
+// --data <map>: plekken.json en fotos/ eerst uit deze map (demo-data, bv. luchtfoto's voor de boekgalerij); valt terug op de repo
+const DATA = arg('--data', '') ? path.resolve(arg('--data', '')) : '';
 const REPO = path.resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const PAGES = 'https://trodoway.github.io/trodoway-plattegrond/';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', json: 'application/json' };
@@ -57,8 +59,9 @@ export const server = http.createServer((rq, rs) => {
     rs.writeHead(200, { 'Content-Type': TYPES.json, 'Cache-Control': 'no-store' });
     return rs.end(JSON.stringify({ ...v, motor: MOTOR, ...(EXTRAS ? { extras: true } : {}) }));
   }
-  const f = path.join(REPO, decodeURIComponent(u.pathname));
-  if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); return rs.end('niet gevonden'); }
+  const dp = DATA && path.join(DATA, decodeURIComponent(u.pathname));
+  const f = dp && dp.startsWith(DATA) && fs.existsSync(dp) && !fs.statSync(dp).isDirectory() ? dp : path.join(REPO, decodeURIComponent(u.pathname));
+  if (!(f.startsWith(REPO) || (DATA && f.startsWith(DATA))) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); return rs.end('niet gevonden'); }
   let body = fs.readFileSync(f);
   const ext = f.split('.').pop().toLowerCase();
   // widgets lezen plekken.json/kaart/foto's van GitHub Pages: hier van deze lokale kopie

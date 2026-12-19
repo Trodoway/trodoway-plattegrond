@@ -1282,19 +1282,32 @@ boot();
 #tdw-map .tm-head{display:flex;gap:12px;align-items:center;margin:0 44px 10px 0}
 #tdw-map .tm-head h3{margin:0;font-size:1.2rem}
 #tdw-map .tm-head p{margin:2px 0 0;color:var(--mu);font-size:.88rem}
-#tdw-map .tm-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 10px;padding:0 16px;scrollbar-width:thin}
-#tdw-map .tm-gi>button[data-lb]{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit}
-#tdw-map .tm-gal .tm-gi{flex:0 0 86%;scroll-snap-align:center;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e3e9e4;cursor:zoom-in}
-#tdw-map .tm-gal img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:900px){
- #tdw-map .tm-gal.tm-slits{overflow:hidden;scroll-snap-type:none;gap:4px;height:230px;margin:0 0 10px;padding:0}
- #tdw-map .tm-slits .tm-gi:not(.tm-on) .tdw-ai{display:none}
- #tdw-map .tm-slits .tm-gi{flex:1 1 0;min-width:0;aspect-ratio:auto;height:100%;border-radius:8px;cursor:pointer;transition:flex-grow .45s ease,filter .3s;filter:saturate(.75) brightness(.9)}
- #tdw-map .tm-slits .tm-gi:hover{filter:none}
- #tdw-map .tm-slits .tm-gi.tm-on{flex-grow:12;cursor:zoom-in;filter:none}
- #tdw-map .tm-slits:not(.tm-many) .tm-gi.tm-on{flex-grow:8}
-}
-@media(prefers-reduced-motion:reduce){#tdw-map .tm-slits .tm-gi{transition:none}}
+/* variant B (concept 19-12-2026): mozaïek van 2 kolommen + filter Alles / Eigen foto's / Luchtfoto's */
+#tdw-map .tm-gal{margin:0 0 12px}
+#tdw-map .tm-gf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#tdw-map .tm-gf button{min-height:32px;padding:4px 13px;border:1.5px solid #1f693e;border-radius:999px;background:#fff;color:#1f693e;font:inherit;font-size:.84rem;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,color .15s}
+#tdw-map .tm-gf button:hover{background:#bed9c1}
+#tdw-map .tm-gf button[aria-pressed="true"]{background:#1f693e;color:#fff}
+#tdw-map .tm-gf button:focus-visible{outline:2px solid #22693b;outline-offset:2px}
+#tdw-map .tm-gf small{font-size:.76rem;font-weight:500;opacity:.8;margin-left:4px}
+#tdw-map .tm-mz{display:grid;gap:8px}
+#tdw-map .tm-mz-top{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:340/150}
+#tdw-map .tm-mz-top>.tm-gi:first-child{grid-row:1/3}
+#tdw-map .tm-mz-bot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tdw-map .tm-mz-bot>.tm-gi{aspect-ratio:3/2}
+#tdw-map .tm-mz-een>.tm-gi{aspect-ratio:3/2}
+#tdw-map .tm-gi{min-width:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:#bed9c1;cursor:zoom-in}
+#tdw-map .tm-gi>button[data-lb]{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:inherit;position:relative}
+#tdw-map .tm-gi>button[data-lb]:focus-visible{outline:3px solid #1f693e;outline-offset:-3px}
+#tdw-map .tm-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+#tdw-map .tm-gi:hover img{transform:scale(1.03)}
+#tdw-map .tm-gi.tm-meer>button::after{content:attr(data-meer);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(31,105,62,.72);color:#fff;font-size:1.25rem;font-weight:700}
+#tdw-map .tm-mz-top>.tm-gi:not(:first-child) .tdw-ai,#tdw-map .tm-mz-bot>.tm-gi .tdw-ai{font-size:0;gap:0;padding:4px 7px;min-height:24px;left:6px;bottom:6px}
+#tdw-map .tm-mz-top>.tm-gi:not(:first-child) .tdw-ai i,#tdw-map .tm-mz-bot>.tm-gi .tdw-ai i{font-size:12px}
+#tdw-map .tm-mz-top>.tm-gi:not(:first-child) .tdw-ai .tdw-ai-i,#tdw-map .tm-mz-bot>.tm-gi .tdw-ai .tdw-ai-i{display:none}
+#tdw-map .tm-mz .tdw-gcap{font-size:.72rem;padding:1px 7px;left:6px;bottom:6px}
+#tdw-map .tm-mz-top>.tm-gi:not(:first-child) .tdw-gcap{display:none}
+@media(prefers-reduced-motion:reduce){#tdw-map .tm-gal img,#tdw-map .tm-gf button{transition:none}#tdw-map .tm-gi:hover img{transform:none}}
 #tdw-map .tm-nofoto{background:#f3f7f3;border-radius:10px;padding:18px;text-align:center;color:var(--mu);font-size:.9rem;margin-bottom:10px}
 #tdw-map .tm-tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 #tdw-map .tm-tag{background:#eef3ef;border-radius:999px;padding:2px 9px;font-size:.78rem;color:#33503c}
@@ -1396,7 +1409,7 @@ nl:{title:'Plattegrond',intro:'Tik op een plek op de kaart voor foto’s en kenm
   binnenkortPlek:['Nieuwe plek (stippellijn): binnenkort','Deze plek wordt nog klaargemaakt. Nog niet te boeken.'],binnenkort:['Tente Légendaire (tent-icoon): binnenkort','Onze ingerichte huurtenten komen eraan. Nog niet te boeken.'],hut:['Tente Légendaire (tent-icoon)','Ingerichte tent om te huren. Kies bij kampeermiddel “Geen, ik huur een tent”.']},
  noHut:'De Tentes Légendaires (ingerichte huurtenten) zijn nog niet te boeken, ze komen binnenkort. Heb je zelf kampeermateriaal? Kies het dan hierboven.',eSoon:' (binnenkort)',
  soort:{kampeerplek:'Kampeerplek',tentplek:'Tentplek',hut:'Tente Légendaire',jaarplaats:'Jaarplaats'},
- pitch:'Plek',empty:'Tik op een plek op de kaart om foto’s, kenmerken en de boekknop te zien.',close:'Sluiten',photos:'Foto’s volgen binnenkort.',photo:'Foto {n} van {m}',prev:'Vorige',next:'Volgende',
+ pitch:'Plek',empty:'Tik op een plek op de kaart om foto’s, kenmerken en de boekknop te zien.',close:'Sluiten',photos:'Foto’s volgen binnenkort.',photo:'Foto {n} van {m}',galAll:'Alles',galOwn:'Eigen foto’s',galAir:'Luchtfoto’s',galKind:'Soort foto’s',galMore:'{n} foto’s meer, open foto {i}',prev:'Vorige',next:'Volgende',
  suits:'Geschikt voor:',maxLen:'campers en caravans tot {n} m',fee:'+ {p} per verblijf',fee0:'Zelf een plek kiezen: toeslag per verblijf, het bedrag zie je in het totaal.',equipFirst:'Kies eerst je kampeermiddel',book:'Boek deze plek',pickFirst:'Kies eerst je data',lenFirst:'Vul eerst de lengte van je {e} in',other:'Kies andere data',
  why:{equip:'Deze plek is niet geschikt voor een {e}.',car:'Deze plek is niet bereikbaar met de auto.',len:'Hier passen campers en caravans tot {n} m.',hut:'Dit is een ingerichte tent om te huren. Kies bij kampeermiddel “Geen, ik huur een tent”.',rent:'Je huurt een tent: kies dan een van de Tentes Légendaires (tent-icoon).',rentSoon:'Je wilt een tent huren, maar de Tentes Légendaires zijn nog niet te boeken. Ze komen binnenkort.',soon:'Deze Tente Légendaire komt binnenkort. Nog niet te boeken.',soonPlek:'Deze nieuwe plek komt binnenkort. Nog niet te boeken.',later:'Deze plek is te boeken vanaf {d}.',bezet:'Deze plek is niet vrij op je data.'},
  e:{tent:'Tent',camper:'Camper',caravan:'Caravan',rooftop:'Daktent',folding:'Vouwwagen',hammock:'Hangmat',none:'Geen, ik huur een tent'},
@@ -1413,7 +1426,7 @@ fr:{title:'Plan du camping',intro:'Touche un emplacement sur le plan pour voir l
   binnenkortPlek:['Nouvel emplacement (pointillés): bientôt','Cet emplacement est encore en préparation. Pas encore réservable.'],binnenkort:['Tente Légendaire (icône tente): bientôt','Nos tentes équipées à louer arrivent bientôt. Pas encore réservables.'],hut:['Tente Légendaire (icône tente)','Tente équipée à louer. Choisis «Aucun, je loue une tente» comme équipement.']},
  noHut:'Les Tentes Légendaires (tentes équipées à louer) ne sont pas encore réservables, elles arrivent bientôt. Tu as ton propre matériel? Choisis-le ci-dessus.',eSoon:' (bientôt)',
  soort:{kampeerplek:'Emplacement camping',tentplek:'Emplacement tente',hut:'Tente Légendaire',jaarplaats:'Emplacement à l’année'},
- pitch:'Emplacement',empty:'Touche un emplacement sur le plan pour voir les photos, les caractéristiques et le bouton de réservation.',close:'Fermer',photos:'Photos bientôt disponibles.',photo:'Photo {n} sur {m}',prev:'Précédente',next:'Suivante',
+ pitch:'Emplacement',empty:'Touche un emplacement sur le plan pour voir les photos, les caractéristiques et le bouton de réservation.',close:'Fermer',photos:'Photos bientôt disponibles.',photo:'Photo {n} sur {m}',galAll:'Tout',galOwn:'Nos photos',galAir:'Vues aériennes',galKind:'Type de photos',galMore:'{n} photos de plus, ouvrir la photo {i}',prev:'Précédente',next:'Suivante',
  suits:'Convient pour:',maxLen:'camping-cars et caravanes jusqu’à {n} m',fee:'+ {p} par séjour',fee0:'Choisir toi-même ton emplacement: supplément par séjour, tu vois le montant dans le total.',equipFirst:'Choisis d’abord ton équipement',book:'Réserver cet emplacement',pickFirst:'Choisis d’abord tes dates',lenFirst:'Indique d’abord la longueur de ton/ta {e}',other:'Choisir d’autres dates',
  why:{equip:'Cet emplacement ne convient pas pour un(e) {e}.',car:'Cet emplacement n’est pas accessible en voiture.',len:'Ici, camping-cars et caravanes jusqu’à {n} m.',hut:'C’est une tente équipée à louer. Choisis «Aucun, je loue une tente» comme équipement.',rent:'Tu loues une tente: choisis alors une des Tentes Légendaires (icône tente).',rentSoon:'Tu veux louer une tente, mais les Tentes Légendaires ne sont pas encore réservables. Elles arrivent bientôt.',soon:'Cette Tente Légendaire arrive bientôt. Pas encore réservable.',soonPlek:'Ce nouvel emplacement arrive bientôt. Pas encore réservable.',later:'Cet emplacement est réservable à partir de {d}.',bezet:'Cet emplacement n’est pas libre à tes dates.'},
  e:{tent:'Tente',camper:'Camping-car',caravan:'Caravane',rooftop:'Tente de toit',folding:'Tente-remorque',hammock:'Hamac',none:'Aucun, je loue une tente'},
@@ -1430,7 +1443,7 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
   binnenkortPlek:['New pitch (dotted): coming soon','This pitch is still being prepared. Not bookable yet.'],binnenkort:['Tente Légendaire (tent icon): coming soon','Our furnished rental tents are on their way. Not bookable yet.'],hut:['Tente Légendaire (tent icon)','Furnished tent for rent. Choose “None, I’m renting a tent” as camping gear.']},
  noHut:'The Tentes Légendaires (furnished rental tents) are not bookable yet, they are coming soon. Have your own gear? Choose it above.',eSoon:' (coming soon)',
  soort:{kampeerplek:'Camping pitch',tentplek:'Tent pitch',hut:'Tente Légendaire',jaarplaats:'Seasonal pitch'},
- pitch:'Pitch',empty:'Tap a pitch on the map to see photos, features and the booking button.',close:'Close',photos:'Photos coming soon.',photo:'Photo {n} of {m}',prev:'Previous',next:'Next',
+ pitch:'Pitch',empty:'Tap a pitch on the map to see photos, features and the booking button.',close:'Close',photos:'Photos coming soon.',photo:'Photo {n} of {m}',galAll:'All',galOwn:'Our photos',galAir:'Aerial photos',galKind:'Photo type',galMore:'{n} more photos, open photo {i}',prev:'Previous',next:'Next',
  suits:'Suitable for:',maxLen:'campervans and caravans up to {n} m',fee:'+ {p} per stay',fee0:'Choosing your own pitch: surcharge per stay, you’ll see the amount in the total.',equipFirst:'Choose your camping gear first',book:'Book this pitch',pickFirst:'Choose your dates first',lenFirst:'Enter the length of your {e} first',other:'Choose other dates',
  why:{equip:'This pitch is not suitable for a {e}.',car:'This pitch cannot be reached by car.',len:'Campervans and caravans up to {n} m fit here.',hut:'This is a furnished tent for rent. Choose “None, I’m renting a tent” as camping gear.',rent:'You are renting a tent: choose one of the Tentes Légendaires (tent icon).',rentSoon:'You want to rent a tent, but the Tentes Légendaires are not bookable yet. They are coming soon.',soon:'This Tente Légendaire is coming soon. Not bookable yet.',soonPlek:'This new pitch is coming soon. Not bookable yet.',later:'This pitch is bookable from {d}.',bezet:'This pitch is not free on your dates.'},
  e:{tent:'Tent',camper:'Campervan',caravan:'Caravan',rooftop:'Rooftop tent',folding:'Folding trailer',hammock:'Hammock',none:'None, I’m renting a tent'},
@@ -1447,7 +1460,7 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
   binnenkortPlek:['Neuer Platz (gestrichelt): bald verfügbar','Dieser Platz wird noch vorbereitet. Noch nicht buchbar.'],binnenkort:['Tente Légendaire (Zeltsymbol): bald verfügbar','Unsere eingerichteten Mietzelte sind unterwegs. Noch nicht buchbar.'],hut:['Tente Légendaire (Zeltsymbol)','Eingerichtetes Mietzelt. Wählen Sie als Campingausrüstung „Keine, ich miete ein Zelt“.']},
  noHut:'Die Tentes Légendaires (eingerichtete Mietzelte) sind noch nicht buchbar, sie kommen bald. Haben Sie eigene Ausrüstung? Wählen Sie sie oben aus.',eSoon:' (bald verfügbar)',
  soort:{kampeerplek:'Stellplatz',tentplek:'Zeltplatz',hut:'Tente Légendaire',jaarplaats:'Dauerstellplatz'},
- pitch:'Platz',empty:'Tippen Sie auf einen Platz auf der Karte, um Fotos, Merkmale und den Buchungsknopf zu sehen.',close:'Schließen',photos:'Fotos folgen bald.',photo:'Foto {n} von {m}',prev:'Zurück',next:'Weiter',
+ pitch:'Platz',empty:'Tippen Sie auf einen Platz auf der Karte, um Fotos, Merkmale und den Buchungsknopf zu sehen.',close:'Schließen',photos:'Fotos folgen bald.',photo:'Foto {n} von {m}',galAll:'Alle',galOwn:'Unsere Fotos',galAir:'Luftbilder',galKind:'Fotoart',galMore:'{n} weitere Fotos, Foto {i} öffnen',prev:'Zurück',next:'Weiter',
  suits:'Geeignet für:',maxLen:'Wohnmobile und Wohnwagen bis {n} m',fee:'+ {p} pro Aufenthalt',fee0:'Platz selbst wählen: Aufpreis pro Aufenthalt, den Betrag sehen Sie in der Gesamtsumme.',equipFirst:'Wählen Sie zuerst Ihre Campingausrüstung',book:'Diesen Platz buchen',pickFirst:'Wählen Sie zuerst Ihre Daten',lenFirst:'Geben Sie zuerst die Länge ein ({e})',other:'Andere Daten wählen',
  why:{equip:'Dieser Platz ist nicht geeignet für: {e}.',car:'Dieser Platz ist nicht mit dem Auto erreichbar.',len:'Hier passen Wohnmobile und Wohnwagen bis {n} m.',hut:'Dies ist ein eingerichtetes Mietzelt. Wählen Sie als Campingausrüstung „Keine, ich miete ein Zelt“.',rent:'Sie mieten ein Zelt: Wählen Sie eines der Tentes Légendaires (Zeltsymbol).',rentSoon:'Sie möchten ein Zelt mieten, aber die Tentes Légendaires sind noch nicht buchbar. Sie kommen bald.',soon:'Dieses Tente Légendaire kommt bald. Noch nicht buchbar.',soonPlek:'Dieser neue Platz kommt bald. Noch nicht buchbar.',later:'Dieser Platz ist ab {d} buchbar.',bezet:'Dieser Platz ist an Ihren Daten nicht frei.'},
  e:{tent:'Zelt',camper:'Wohnmobil',caravan:'Wohnwagen',rooftop:'Dachzelt',folding:'Faltcaravan',hammock:'Hängematte',none:'Keine, ich miete ein Zelt'},
@@ -1647,8 +1660,15 @@ function renderList(){var ul=root.querySelector('#tm-list');
     return'<li>'+(p.boekbaar||isSoon(p)?'<button type="button" data-nr="'+esc(p.nr)+'" aria-label="'+esc(ariaLabel(p))+'">'+inner+'</button>':'<div class="tm-li-off">'+inner+'</div>')+'</li>'}).join('')}
 
 /* ---------- detailpaneel ---------- */
-function photosOf(p){if(p.fotos&&p.fotos.site&&p.fotos.site.length)return p.fotos.site.map(function(f){return{full:DATA_URL+f,ai:(p.fotos.bewerkt||[]).indexOf(f)>=0}});
-  return(S.media[p.ccId]||[]).map(function(m){return{full:m.full}})}
+function photosOf(p){var F=p.fotos||{},bw=F.bewerkt||[],a=[];
+  function zet(l,soort){(l||[]).forEach(function(f){a.push({full:DATA_URL+f,ai:bw.indexOf(f)>=0,soort:soort})})}
+  zet(F.site,'eigen');zet(F.lucht,'lucht');
+  if(a.length)return a;
+  return(S.media[p.ccId]||[]).map(function(m){return{full:m.full,soort:'eigen'}})}
+/* variant B: welke filterknoppen? alleen als er van twee soorten foto's zijn; een soort zonder foto's krijgt geen knop */
+function galSoorten(p){var a=photosOf(p),n={eigen:0,lucht:0};a.forEach(function(x){n[x.soort]=(n[x.soort]||0)+1});return n}
+function galFilter(p){var n=galSoorten(p),f=S.galF||'alles';return(f!=='alles'&&n[f])?f:'alles'}
+function fotosIn(p){var f=galFilter(p);return photosOf(p).filter(function(x){return f==='alles'||x.soort===f})}
 function loadMedia(p){if(S.media[p.ccId]||!isSite()||(p.fotos&&p.fotos.site&&p.fotos.site.length))return;S.media[p.ccId]=[];
   api('/accommodations/'+p.acc+'/places/'+p.ccId+'/media').then(function(m){
     S.media[p.ccId]=arr(m).map(function(x){return{thumb:x.thumb,full:(x.data&&x.data.public_url)||x.thumb}}).filter(function(x){return x.thumb});
@@ -1678,13 +1698,13 @@ function renderPanel(){var p=S.sel,body=root.querySelector('#tm-pbody');if(!p||!
     :'<button type="button" class="tm-book" data-act="book">'+esc(T.book)+'</button>';
   body.innerHTML='<button type="button" class="tm-x" data-act="close" aria-label="'+esc(T.close)+'">×</button>'+
     '<div class="tm-head">'+'<div><h3 id="tm-ph" tabindex="-1">'+esc(nameOf(p)?nameOf(p)+' · ':'')+esc(T.pitch+' '+p.nr)+'</h3><p>'+esc(T.soort[p.soort]||'')+(!TDWVorm.heeft(p)&&p.maat?' · '+esc(maat(p.maat)):'')+'</p>'+(TDWVorm.heeft(p)?TDWVorm.knop(p,lang,'data-act="vorm"'):'')+'</div></div>'+
-    (pics.length&&!nFoto?'<div class="tm-nofoto">'+esc(T.photos)+'</div>':'')+(pics.length?'<div class="tm-gal'+(pics.length>1?' tm-slits':'')+(pics.length>4?' tm-many':'')+'">'+pics.map(function(x,i){if(x.schets)return TDWVorm.kaart(p,lang,'data-lb="'+i+'"','tm-gi'+(i===0?' tm-on':''));var ai=x.ai&&window.TDWAi;return'<div class="tm-gi'+(i===0?' tm-on':'')+'"><button type="button"'+(i===0?' aria-current="true"':'')+' data-lb="'+i+'" aria-label="'+esc(fmt(T.photo,{n:i+1,m:nFoto})+(ai?TDWAi.suffix(lang):''))+'"><img src="'+esc(x.full)+'" alt="" loading="lazy"></button>'+(ai?TDWAi.badge(lang):'')+'</div>'}).join('')+'</div>':'<div class="tm-nofoto">'+esc(T.photos)+'</div>')+
+    (pics.length&&!nFoto?'<div class="tm-nofoto">'+esc(T.photos)+'</div>':'')+(pics.length?galHtml(p):'<div class="tm-nofoto">'+esc(T.photos)+'</div>')+
     (lab?'<span class="tm-pill st-'+st+'">'+esc(lab)+'</span>':'')+
     (tags?'<div class="tm-tags">'+tags+'</div>':'')+
     (fire?'<div class="tm-tags tm-firetags">'+fire+'</div>':'')+
     (oms?'<p class="tm-oms">'+esc(oms)+'</p>':'')+
     (why?'<p class="tm-reason">'+esc(why)+'</p>':'')+btn}
-function openPlace(p,focus){if(window.tdwOnPick)window.tdwOnPick();var af=document.activeElement;S.lastFocus=af&&af!==document.body&&root.contains(af)?af:root.querySelector('.tm-dot[data-nr="'+p.nr+'"]');S.sel=p;loadMedia(p);renderPanel();root.classList.add('tm-open');update();
+function openPlace(p,focus){if(window.tdwOnPick)window.tdwOnPick();var af=document.activeElement;S.lastFocus=af&&af!==document.body&&root.contains(af)?af:root.querySelector('.tm-dot[data-nr="'+p.nr+'"]');S.sel=p;S.galF='alles';loadMedia(p);renderPanel();root.classList.add('tm-open');update();
   if(S.s>1)centerOn(p);
   if(focus!==false){var h=root.querySelector('#tm-ph');if(h)h.focus({preventScroll:true})}
   root.querySelector('#tm-panel').setAttribute('aria-modal','true')}
@@ -1694,7 +1714,24 @@ function closePanel(){root.classList.remove('tm-open');var pm=root.querySelector
 /* ---------- lightbox ---------- */
 // na sluiten met een tik: de klik die de browser daarna nog stuurt (op wat nu onder de vinger ligt) niet doorlaten
 function geenSpookklik(){var f=function(ev){ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',f,true);setTimeout(function(){document.removeEventListener('click',f,true)},450)}
-function picsMet(p){var a=photosOf(p);return TDWVorm.heeft(p)?a.concat([{schets:true}]):a}
+function picsMet(p){var a=fotosIn(p);return TDWVorm.heeft(p)&&galFilter(p)==='alles'?a.concat([{schets:true}]):a}
+/* variant B: mozaïek. 1 = één brede tegel, 2 en 4 = tegels van 3:2 naast elkaar, 3 = grote tegel + 2 kleine,
+   5 of meer = grote tegel links boven, 2 kleine rechts, 2 eronder; "+N" op de vijfde opent de lightbox op die foto */
+function galHtml(p){var pics=picsMet(p),n=pics.length,nF=fotosIn(p).length,toon=Math.min(n,5),rest=n-5;
+  function tegel(x,i){var meer=(i===4&&rest>0);
+    if(x.schets&&!meer)return TDWVorm.kaart(p,lang,'data-lb="'+i+'"','tm-gi');
+    var ai=x.ai&&window.TDWAi&&!x.schets,lab=meer?fmt(T.galMore,{n:rest+1,i:i+1}):fmt(T.photo,{n:i+1,m:nF})+(ai?TDWAi.suffix(lang):'');
+    var img=x.schets?'':'<img src="'+esc(x.full)+'" alt="" loading="lazy" decoding="async">';
+    return'<div class="tm-gi'+(meer?' tm-meer':'')+'"><button type="button" data-lb="'+i+'"'+(meer?' data-meer="+'+(rest+1)+'"':'')+' aria-label="'+esc(lab)+'">'+img+'</button>'+(ai&&!meer?TDWAi.badge(lang):'')+'</div>'}
+  var t=pics.slice(0,toon).map(tegel),g;
+  if(toon===1)g='<div class="tm-mz tm-mz-een">'+t[0]+'</div>';
+  else if(toon===2||toon===4)g='<div class="tm-mz tm-mz-bot">'+t.join('')+'</div>';
+  else if(toon===3)g='<div class="tm-mz"><div class="tm-mz-top">'+t.join('')+'</div></div>';
+  else g='<div class="tm-mz"><div class="tm-mz-top">'+t.slice(0,3).join('')+'</div><div class="tm-mz-bot">'+t.slice(3).join('')+'</div></div>';
+  var s=galSoorten(p),f=galFilter(p),chips='';
+  if(s.eigen&&s.lucht)chips='<div class="tm-gf" role="group" aria-label="'+esc(T.galKind)+'">'+[['alles',T.galAll],['eigen',T.galOwn],['lucht',T.galAir]].map(function(c){
+    return'<button type="button" data-galf="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+esc(c[1])+'</button>'}).join('')+'</div>';
+  return chips+'<div class="tm-gal">'+g+'</div>'}
 function openLb(i){var pics=picsMet(S.sel);if(!pics.length)return;S.lb={i:i,pics:pics};var d=document.createElement('div');d.className='tm-lb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');root.appendChild(d);
   var pd=null;d.addEventListener('pointerdown',function(e){pd=e.target===d?{x:e.clientX,y:e.clientY}:null});
   d.addEventListener('pointerup',function(e){var q=pd;pd=null;if(q&&e.target===d&&Math.hypot(e.clientX-q.x,e.clientY-q.y)<10){closeLb();geenSpookklik()}});
@@ -1741,15 +1778,13 @@ function bind(){
     if(t.hasAttribute('data-v')){S.view=t.getAttribute('data-v');root.querySelectorAll('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.view)});
       root.querySelector('.tm-mapview').hidden=S.view!=='map';root.querySelector('#tm-list').hidden=S.view!=='list';update();return}
     if(t.hasAttribute('data-z')){var z=t.getAttribute('data-z'),w=wrapEl();if(z==='reset'){S.s=1;S.tx=0;S.ty=0;apply()}else zoomAt(z==='in'?1.6:1/1.6,w.clientWidth/2,w.clientHeight/2);return}
-    if(t.getAttribute('data-act')==='vorm'){S.lbFrom=t;openLb(picsMet(S.sel).length-1);return}
+    if(t.hasAttribute('data-galf')){S.galF=t.getAttribute('data-galf');var gs=root.querySelector('#tm-pbody').scrollTop;renderPanel();root.querySelector('#tm-pbody').scrollTop=gs;var nb=root.querySelector('[data-galf="'+S.galF+'"]');if(nb)nb.focus({preventScroll:true});return}
+    if(t.getAttribute('data-act')==='vorm'){S.galF='alles';renderPanel();S.lbFrom=root.querySelector('[data-act="vorm"]')||t;openLb(picsMet(S.sel).length-1);return}
     if(t.getAttribute('data-act')==='close'){closePanel();return}
     if(t.getAttribute('data-act')==='book'){var bp=S.sel;closePanel();if(bp&&window.tdwBookPlace)window.tdwBookPlace(bp.ccId,bp.nr);return}
     if(t.getAttribute('data-act')==='dates'){closePanel();if(window.tdwOpenDates)window.tdwOpenDates();return}
     if(t.getAttribute('data-act')==='len'||t.getAttribute('data-act')==='equip'){var fid=t.getAttribute('data-act')==='len'?'tdw-len':'tdw-equip';closePanel();var fi=document.getElementById(fid);if(fi){fi.scrollIntoView({block:'center'});fi.focus()}return}
-    if(t.hasAttribute('data-lb')){var gal=t.closest('.tm-slits');
-      // desktop: een smalle strook eerst openklappen; de open foto opent de lightbox
-      if(gal&&window.innerWidth>=900&&!t.parentNode.classList.contains('tm-on')){gal.querySelectorAll('.tm-gi').forEach(function(x){var on=x===t.parentNode,b=x.querySelector('[data-lb]');x.classList.toggle('tm-on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});return}
-      S.lbFrom=t;openLb(+t.getAttribute('data-lb'));return}
+    if(t.hasAttribute('data-lb')){S.lbFrom=t;openLb(+t.getAttribute('data-lb'));return}
     if(t.hasAttribute('data-lbx')){closeLb();return}
     if(t.hasAttribute('data-lbs')){var L=S.lb,n=L.pics.length;L.i=(L.i+Number(t.getAttribute('data-lbs'))+n)%n;drawLb();return}});
   (function(){var bk=root.querySelector('#tm-back'),q=null;bk.addEventListener('pointerdown',function(e){q={x:e.clientX,y:e.clientY}});
