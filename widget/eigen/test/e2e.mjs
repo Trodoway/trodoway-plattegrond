@@ -114,15 +114,18 @@ async function boekFlow(taal, mobiel, nrGast) {
   check(await js('(function(){var l=["land","postcode","huisnummer","adres","gemeente"].map(function(k){return document.querySelector("#tdw-v-"+k)});return l.every(function(e,i){return e&&(i===0||(l[i-1].compareDocumentPosition(e)&4))})})()'), 'adresvelden in de volgorde land, postcode, huisnummer, straat, plaats');
   check(await js('document.querySelector("#tdw-v-postcode").autocomplete==="postal-code"&&document.querySelector("#tdw-v-adres").autocomplete==="address-line1"&&document.querySelector("#tdw-v-gemeente").autocomplete==="address-level2"'), 'autocomplete postal-code / address-line1 / address-level2');
   await klik('#tdw-book');
-  await tot('!!document.querySelector(".tdw-err")', 5000).catch(() => {});
-  check((await tekst('.tdw-err')) === AF[0], 'postcode verplicht: ' + (await tekst('.tdw-err')));
+  // verplichte velden (19-12-2026): melding onder het veld, teller rood boven de knop, cursor naar het eerste foute veld
+  await tot('!document.querySelector("#tdw-v-postcode-f").hidden', 5000).catch(() => {});
+  check((await tekst('#tdw-v-postcode-f')) === AF[0], 'postcode verplicht (melding bij het veld): ' + (await tekst('#tdw-v-postcode-f')));
+  check(await js('document.activeElement&&document.activeElement.id==="tdw-v-postcode"&&document.querySelector("#tdw-v-postcode").getAttribute("aria-invalid")==="true"'), 'cursor op postcode, aria-invalid');
+  check(await js('!!document.querySelector(".tdw-teller-fout")&&document.querySelectorAll(".tdw-teller li").length===2'), 'teller boven de knop: 2 vakken (postcode, plaats)');
   await zet('#tdw-v-postcode', '6687');
   await tot('document.querySelector("#tdw-v-gemeente").value!==""', 8000).then(() => check(true, 'BE-postcode 6687 vult de plaats aan: ' + 'ok')).catch(() => check(false, 'BE-postcode 6687 vult de plaats aan (netwerk naar zippopotam.us?)'));
   if (!(await js('document.querySelector("#tdw-v-gemeente").value'))) await zet('#tdw-v-gemeente', 'Bertogne');
   if (taal === 'nl') { // bedrijf: straat + huisnummer verplicht
     await zet('#tdw-opbedrijf', true); await tot('!!document.querySelector("#tdw-v-bedrijf")');
     await zet('#tdw-v-bedrijf', 'Voorbeeld bv'); await klik('#tdw-book'); await wacht(200);
-    check((await tekst('.tdw-err')).includes(AF[1]), 'op bedrijfsnaam: straat en huisnummer verplicht');
+    check(/\S/.test(await tekst('#tdw-v-adres-f')) && /\S/.test(await tekst('#tdw-v-huisnummer-f')), 'op bedrijfsnaam: straat en huisnummer verplicht');
     await zet('#tdw-v-adres', 'Voorbeeldstraat'); await zet('#tdw-v-huisnummer', '1'); await zet('#tdw-v-btw_nummer', 'BE0123456789');
   }
   await scherm(`4b-adres-${sfx}`, mobiel);

@@ -400,6 +400,33 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e9e4}
 #tdw-booking .tdw-opt select,#tdw-booking .tdw-opt input{width:90px}
 #tdw-booking .tdw-err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:.92rem}
+/* verplichte velden (19-12-2026): * rood, "(optioneel)" grijs, melding onder het veld, rode rand, teller boven de knop. Fout = rand #b42318, tekst #8a1c12 (contrast ca. 6:1 op #bed9c1/#f3f7f3) */
+#tdw-booking .tdw-ster{color:#b42318;font-weight:700}
+#tdw-booking .tdw-optl{font-weight:400;color:#4d5a50}
+#tdw-booking .tdw-legende{font-size:.85rem;color:#3d4a40;margin:-4px 0 10px}
+#tdw-booking .tdw-melding{display:flex;gap:6px;align-items:flex-start;color:#8a1c12;font-size:.85rem;font-weight:600;line-height:1.3;margin-top:5px}
+#tdw-booking .tdw-melding[hidden]{display:none}
+#tdw-booking .tdw-melding::before{content:"!";flex:0 0 16px;height:16px;border-radius:50%;background:#b42318;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center;margin-top:1px}
+#tdw-booking [data-fout] input:not([type=checkbox]),#tdw-booking [data-fout] select{border:2px solid #b42318;padding:8px 9px}
+#tdw-booking .tdw-terms[data-fout] input{outline:2px solid #b42318;outline-offset:2px}
+#tdw-booking .tdw-f-dates[data-fout] cc-date-range-input{display:block;outline:2px solid #b42318;outline-offset:1px;border-radius:10px}
+#tdw-booking .tdw-melding-vink{margin-left:32px}
+#tdw-booking input,#tdw-booking select,#tdw-booking textarea,#tdw-booking .tdw-terms,#tdw-booking #tdw-dates-slot{scroll-margin-top:110px}
+#tdw-booking .tdw-flab{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+#tdw-booking .tdw-need{font-size:.88rem;margin:8px 2px 0;line-height:1.5}
+#tdw-booking .tdw-need:empty{display:none}
+#tdw-booking .tdw-need strong{font-weight:600}
+#tdw-booking .tdw-need-fout{color:#8a1c12}
+#tdw-booking .tdw-need .tdw-ga{color:inherit;font-weight:600}
+#tdw-booking .tdw-teller{background:#fff;border:1px solid #cfd9d1;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.88rem;line-height:1.4}
+#tdw-booking .tdw-teller strong{display:block}
+#tdw-booking .tdw-teller ul{margin:4px 0 0;padding-left:18px}
+#tdw-booking .tdw-teller a{color:#22693b}
+#tdw-booking .tdw-teller-fout{border:2px solid #b42318}
+#tdw-booking .tdw-teller-fout strong,#tdw-booking .tdw-teller-fout a{color:#8a1c12}
+#tdw-booking .tdw-bar{align-items:flex-start}
+#tdw-booking .tdw-bar>.tdw-f>label,#tdw-booking .tdw-bar>.tdw-f>.tdw-flab,#tdw-booking .tdw-bar>.tdw-f>.tdw-tent-h{min-height:2.6em}
+@media(max-width:760px){#tdw-booking .tdw-bar>.tdw-f-wide>label,#tdw-booking .tdw-bar>.tdw-f-dates>.tdw-flab,#tdw-booking .tdw-bar>.tdw-f-tent>.tdw-tent-h{min-height:0}}
 #tdw-booking .tdw-busy{opacity:.6;pointer-events:none}
 #tdw-booking .tdw-lb{position:fixed;inset:0;background:rgba(10,20,12,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
 #tdw-booking .tdw-lb img{max-width:100%;max-height:85vh;border-radius:8px}

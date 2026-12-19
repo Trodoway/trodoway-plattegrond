@@ -403,6 +403,33 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e9e4}
 #tdw-booking .tdw-opt select,#tdw-booking .tdw-opt input{width:90px}
 #tdw-booking .tdw-err{background:#fdecea;color:#8a1c12;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:.92rem}
+/* verplichte velden (19-12-2026): * rood, "(optioneel)" grijs, melding onder het veld, rode rand, teller boven de knop. Fout = rand #b42318, tekst #8a1c12 (contrast ca. 6:1 op #bed9c1/#f3f7f3) */
+#tdw-booking .tdw-ster{color:#b42318;font-weight:700}
+#tdw-booking .tdw-optl{font-weight:400;color:#4d5a50}
+#tdw-booking .tdw-legende{font-size:.85rem;color:#3d4a40;margin:-4px 0 10px}
+#tdw-booking .tdw-melding{display:flex;gap:6px;align-items:flex-start;color:#8a1c12;font-size:.85rem;font-weight:600;line-height:1.3;margin-top:5px}
+#tdw-booking .tdw-melding[hidden]{display:none}
+#tdw-booking .tdw-melding::before{content:"!";flex:0 0 16px;height:16px;border-radius:50%;background:#b42318;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center;margin-top:1px}
+#tdw-booking [data-fout] input:not([type=checkbox]),#tdw-booking [data-fout] select{border:2px solid #b42318;padding:8px 9px}
+#tdw-booking .tdw-terms[data-fout] input{outline:2px solid #b42318;outline-offset:2px}
+#tdw-booking .tdw-f-dates[data-fout] cc-date-range-input{display:block;outline:2px solid #b42318;outline-offset:1px;border-radius:10px}
+#tdw-booking .tdw-melding-vink{margin-left:32px}
+#tdw-booking input,#tdw-booking select,#tdw-booking textarea,#tdw-booking .tdw-terms,#tdw-booking #tdw-dates-slot{scroll-margin-top:110px}
+#tdw-booking .tdw-flab{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+#tdw-booking .tdw-need{font-size:.88rem;margin:8px 2px 0;line-height:1.5}
+#tdw-booking .tdw-need:empty{display:none}
+#tdw-booking .tdw-need strong{font-weight:600}
+#tdw-booking .tdw-need-fout{color:#8a1c12}
+#tdw-booking .tdw-need .tdw-ga{color:inherit;font-weight:600}
+#tdw-booking .tdw-teller{background:#fff;border:1px solid #cfd9d1;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.88rem;line-height:1.4}
+#tdw-booking .tdw-teller strong{display:block}
+#tdw-booking .tdw-teller ul{margin:4px 0 0;padding-left:18px}
+#tdw-booking .tdw-teller a{color:#22693b}
+#tdw-booking .tdw-teller-fout{border:2px solid #b42318}
+#tdw-booking .tdw-teller-fout strong,#tdw-booking .tdw-teller-fout a{color:#8a1c12}
+#tdw-booking .tdw-bar{align-items:flex-start}
+#tdw-booking .tdw-bar>.tdw-f>label,#tdw-booking .tdw-bar>.tdw-f>.tdw-flab,#tdw-booking .tdw-bar>.tdw-f>.tdw-tent-h{min-height:2.6em}
+@media(max-width:760px){#tdw-booking .tdw-bar>.tdw-f-wide>label,#tdw-booking .tdw-bar>.tdw-f-dates>.tdw-flab,#tdw-booking .tdw-bar>.tdw-f-tent>.tdw-tent-h{min-height:0}}
 #tdw-booking .tdw-busy{opacity:.6;pointer-events:none}
 #tdw-booking .tdw-lb{position:fixed;inset:0;background:rgba(10,20,12,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
 #tdw-booking .tdw-lb img{max-width:100%;max-height:85vh;border-radius:8px}
@@ -840,6 +867,31 @@ var EXA={
  de:{postcode:'Postleitzahl',huisnr:'Hausnummer',straat:'Straße',plaats:'Ort',opBedrijf:'Auf Firmennamen buchen (Rechnung)',bedrijf:'Firma',btw:'USt-IdNr. (optional)',
   fPc:'Bitte geben Sie Ihre Postleitzahl ein.',fPlaats:'Bitte geben Sie Ihren Wohnort ein.',fBedrijf:'Bei einer Buchung auf Firmennamen geben Sie bitte auch Straße und Hausnummer ein.'}};
 (function(){var a=EXA[lang]||EXA.en;for(var k in a)X[k]=a[k]})();
+/* ---------- verplichte velden (keuze Daniël 19-12-2026, variant B): * + uitlegregel, "(optioneel)", melding onder elk veld, alle fouten tegelijk,
+   teller "Nog N vakken in te vullen" vlak boven de knop, knop altijd klikbaar (springt naar het eerste foute veld), telefoon verplicht.
+   Stap 1: volwassenen, kinderen, aankomst/vertrek, kampeermiddel (+ lengte/tentmaat) met * en melding bij het veld. FR = tu, DE = Sie. ---------- */
+var EXV={
+ nl:{legende:'Velden met * zijn verplicht.',opt:'optioneel',mist1:'Nog 1 vak in te vullen:',mistN:'Nog {n} vakken in te vullen:',datesLab:'Aankomst en vertrek',fData:'Kies je aankomst- en vertrekdatum.',
+  fVoornaam:'Vul je voornaam in.',fAchternaam:'Vul je achternaam in.',fEmail:'Vul je e-mailadres in.',fEmailFout:'Dit e-mailadres klopt niet, bijvoorbeeld naam@voorbeeld.be.',
+  fTel:'Vul je telefoonnummer in.',fTelKort:'Dit telefoonnummer is te kort. Vul het volledige nummer in, bijvoorbeeld +32 470 12 34 56.',fLand:'Kies je land.',
+  fBedrijfNaam:'Vul de naam van het bedrijf in.',fStraat:'Vul de straat in (nodig voor de factuur).',fHuisnr:'Vul het huisnummer in (nodig voor de factuur).',
+  fAgree:'Vink aan dat je de voorwaarden en huisregels accepteert.',fAgreeP:'Vink aan dat je de privacyverklaring gelezen hebt.',agreeK:'Voorwaarden',agreePK:'Privacyverklaring'},
+ fr:{legende:'Les champs marqués d’un * sont obligatoires.',opt:'facultatif',mist1:'Encore 1 champ à remplir:',mistN:'Encore {n} champs à remplir:',datesLab:'Arrivée et départ',fData:'Choisis ta date d’arrivée et de départ.',
+  fVoornaam:'Indique ton prénom.',fAchternaam:'Indique ton nom.',fEmail:'Indique ton adresse e-mail.',fEmailFout:'Cette adresse e-mail n’est pas valable, par exemple nom@exemple.be.',
+  fTel:'Indique ton numéro de téléphone.',fTelKort:'Ce numéro de téléphone est trop court. Indique le numéro complet, par exemple +32 470 12 34 56.',fLand:'Choisis ton pays.',
+  fBedrijfNaam:'Indique le nom de l’entreprise.',fStraat:'Indique la rue (nécessaire pour la facture).',fHuisnr:'Indique le numéro (nécessaire pour la facture).',
+  fAgree:'Coche la case pour accepter les conditions et le règlement.',fAgreeP:'Coche la case pour confirmer que tu as lu la politique de confidentialité.',agreeK:'Conditions',agreePK:'Confidentialité'},
+ en:{legende:'Fields marked * are required.',opt:'optional',mist1:'1 field still to fill in:',mistN:'{n} fields still to fill in:',datesLab:'Arrival and departure',fData:'Please choose your arrival and departure date.',
+  fVoornaam:'Please enter your first name.',fAchternaam:'Please enter your last name.',fEmail:'Please enter your email address.',fEmailFout:'This email address doesn’t look right, for example name@example.com.',
+  fTel:'Please enter your phone number.',fTelKort:'This phone number is too short. Please enter the full number, for example +44 7700 900123.',fLand:'Please choose your country.',
+  fBedrijfNaam:'Please enter the company name.',fStraat:'Please enter the street (needed for the invoice).',fHuisnr:'Please enter the house number (needed for the invoice).',
+  fAgree:'Please tick the box to accept the terms and house rules.',fAgreeP:'Please tick the box to confirm you have read the privacy statement.',agreeK:'Terms',agreePK:'Privacy statement'},
+ de:{legende:'Mit * markierte Felder sind Pflichtfelder.',opt:'optional',mist1:'Noch 1 Feld auszufüllen:',mistN:'Noch {n} Felder auszufüllen:',datesLab:'An- und Abreise',fData:'Bitte wählen Sie Ihr An- und Abreisedatum.',
+  fVoornaam:'Bitte geben Sie Ihren Vornamen ein.',fAchternaam:'Bitte geben Sie Ihren Nachnamen ein.',fEmail:'Bitte geben Sie Ihre E-Mail-Adresse ein.',fEmailFout:'Diese E-Mail-Adresse stimmt nicht, zum Beispiel name@beispiel.de.',
+  fTel:'Bitte geben Sie Ihre Telefonnummer ein.',fTelKort:'Diese Telefonnummer ist zu kurz. Bitte geben Sie die vollständige Nummer ein, zum Beispiel +49 151 23456789.',fLand:'Bitte wählen Sie Ihr Land.',
+  fBedrijfNaam:'Bitte geben Sie den Firmennamen ein.',fStraat:'Bitte geben Sie die Straße ein (für die Rechnung).',fHuisnr:'Bitte geben Sie die Hausnummer ein (für die Rechnung).',
+  fAgree:'Bitte bestätigen Sie die Bedingungen und die Hausordnung.',fAgreeP:'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.',agreeK:'Bedingungen',agreePK:'Datenschutz'}};
+(function(){var a=EXV[lang]||EXV.en;for(var k in a)X[k]=a[k]})();
 /* ---------- servermeldingen in de taal van de gast (livegang stap 3, 10-12-2026) ----------
    /boek/api geeft naast de Nederlandse tekst (fout/fouten) een code mee: melding {code,...} en meldingen [{code,...}] (worker/src/meldingen.js).
    {n} aantal, {d} datum, {p} plek, {pl} lengte van de plek, {l} lengte van het kampeermiddel, {t} maat van de tent. FR = tu, DE = Sie. Nooit een spatie voor ! ? : ; */
@@ -944,7 +996,8 @@ var S={view:'search',arrival:'',departure:'',adults:null,children:0,equip:'',len
   dogs:0,xtent:0,opties:{},extras:null,price:null,priceBusy:false,
   values:{voornaam:'',achternaam:'',email:'',telefoon:'',land:'',postcode:'',huisnummer:'',adres:'',gemeente:'',bedrijf:'',btw_nummer:'',kenteken:'',opmerking:'',vouchercode:'',website:'',hoe:'',hoe_tekst:''},
   opBedrijf:false,autoAddr:{},addrKey:'',
-  agree:false,agreeP:false,voucherMsg:'',mijn:false,done:null,info:null,pk:null,searchKey:''};
+  agree:false,agreeP:false,voucherMsg:'',mijn:false,done:null,info:null,pk:null,searchKey:'',
+  toon1:false,raak1:{},toon2:false,raak2:{}};   // verplichte velden: toon = na een poging om door te gaan alles tonen, raak = per veld na aanraken
 
 // gegevens uit de link (zelfde namen als de kaart): ?aankomst=&vertrek=&volwassenen=&kinderen=&kampeermiddel=&lengte=&tentlengte=&tentbreedte=
 (function(){var Q;try{Q=new URLSearchParams(location.search)}catch(e){return}
@@ -995,6 +1048,33 @@ function need(){if(S.busy||S.results||S.error)return'';
   if(S.adults==null)return X.fVolw;if(S.children==null)return X.fKind;
   if(!S.arrival||!S.departure)return T.dates;if(!S.equip)return T.chooseEquip;
   if(NEEDS_LEN[S.equip]&&!guestLen())return T.enterLen.replace('{e}',eLow(S.equip));return tentNodig()}
+/* ---------- verplichte velden stap 1: wat ontbreekt er (in de volgorde van de balk)? ---------- */
+var ORDE1=['volw','kind','data','equip','len','tent'];
+function fouten1(){var f={};
+  if(S.adults==null)f.volw=X.fVolw;if(S.children==null)f.kind=X.fKind;
+  if(!S.arrival||!S.departure||S.departure<=S.arrival)f.data=X.fData;
+  if(!S.equip)f.equip=T.chooseEquip;else if(NEEDS_LEN[S.equip]&&!guestLen())f.len=T.enterLen.replace('{e}',eLow(S.equip));else{var tn=tentNodig();if(tn)f.tent=tn}
+  return f}
+function toon1(k){return S.toon1||!!S.raak1[k]}
+// een veld verder in de balk ingevuld = alles ervoor is "aangeraakt" (dan tonen we wat daar nog ontbreekt)
+function raakTot1(k){var i=ORDE1.indexOf(k);for(var j=0;j<=i;j++)S.raak1[ORDE1[j]]=true}
+function lab1(k){return{volw:X.adults,kind:X.children,data:X.datesLab,equip:T.equip,len:T.len,tent:X.tentH}[k]||k}
+function id1(k){return k==='data'?(S.nativeDates||!S.picker?'tdw-arr':'tdw-dates-slot'):k==='tent'?(maatGetal(S.tl)?'tdw-tb':'tdw-tl'):'tdw-'+k}
+function melding1(k){var f=toon1(k)?fouten1()[k]:'';return'<div class="tdw-melding" id="tdw-f-'+k+'"'+(f?'':' hidden')+'>'+esc(f||'')+'</div>'}
+function fout1Attr(k){return toon1(k)&&fouten1()[k]?' data-fout="1"':''}
+function aria1(k){return' aria-required="true" aria-describedby="tdw-f-'+k+'"'+(toon1(k)&&fouten1()[k]?' aria-invalid="true"':'')}
+// statusregel onder de balk: alleen de tent ontbreekt nog = de tentmelding zoals vroeger; anders "Nog N vakken in te vullen:" met knopjes naar het veld
+function status1(){if(S.busy||S.results||S.error)return'';var f=fouten1(),ks=Object.keys(f);if(!ks.length)return'';
+  if(ks.length===1&&ks[0]==='tent')return esc(f.tent);
+  return'<strong>'+esc(ks.length===1?X.mist1:X.mistN.replace('{n}',ks.length))+'</strong> '+ks.map(function(k){return'<button type="button" class="tdw-link tdw-ga" data-ga1="'+k+'">'+esc(lab1(k))+'</button>'}).join(', ')}
+function naarFout1(k){var e=root.querySelector('#'+id1(k));if(!e)return;try{e.scrollIntoView({block:'center'})}catch(x){}
+  if(k==='data'&&e.id==='tdw-dates-slot'){var f=S.picker&&S.picker.shadowRoot&&S.picker.shadowRoot.querySelector('.field');if(f)f.click();return}
+  if(e.focus)e.focus({preventScroll:true})}
+// stap 1 in de bestaande pagina bijwerken zonder de balk opnieuw te tekenen (de cursor blijft staan)
+function pasToe1(){var f=fouten1();ORDE1.forEach(function(k){var m=root.querySelector('#tdw-f-'+k);if(!m)return;var s=toon1(k)&&f[k]?f[k]:'';
+    m.textContent=s;m.hidden=!s;var w=m.closest('.tdw-f');if(w){if(s)w.setAttribute('data-fout','1');else w.removeAttribute('data-fout')}
+    var el=root.querySelector('#'+id1(k));if(el&&el.tagName!=='DIV'){if(s)el.setAttribute('aria-invalid','true');else if(k!=='tent')el.removeAttribute('aria-invalid')}});
+  var n=root.querySelector('#tdw-need');if(n){n.innerHTML=status1();n.classList.toggle('tdw-need-fout',Object.keys(f).some(toon1))}}
 function ready(){S.error='';return S.view==='search'&&S.adults!=null&&S.children!=null&&S.arrival&&S.departure&&S.departure>S.arrival&&S.equip&&!(NEEDS_LEN[S.equip]&&!guestLen())&&!tentNodig()}
 function autoSearch(){clearTimeout(S.autoTimer);S.autoTimer=setTimeout(function(){if(ready())doSearch();else render()},300)}
 function doSearch(){
@@ -1034,7 +1114,7 @@ function initPicker(){var tries=0;(function wait(){
     p.setAttribute('variant','split');p.setAttribute('locale',lang);p.setAttribute('currency','EUR');p.setAttribute('months','2');
     if(S.arrival&&S.departure){p.setAttribute('start-date',S.arrival);p.setAttribute('check-in',S.arrival);p.setAttribute('check-out',S.departure)}
     p.addEventListener('range-change',function(e){var a=e.detail.checkIn||'',d=e.detail.checkOut||'',ch=a!==S.arrival||d!==S.departure;S.arrival=a;S.departure=d;
-      if(ch){S.results=null;S.error='';if(a&&d)autoSearch();else syncMap()}});
+      if(ch){S.results=null;S.error='';if(a&&d){raakTot1('data');autoSearch()}else syncMap()}});
     p.accommodationOptions=[{id:'all',icon:'tent',nl:'Camping',en:'Campsite',fr:'Camping',de:'Camping'}];p.accommodations=['all'];
     var patch=function(){setTimeout(function(){var inner=p.shadowRoot&&p.shadowRoot.querySelector('cc-date-range-picker');
       if(inner&&inner.shadowRoot&&!inner.shadowRoot.querySelector('style[data-tdw]')){var st=document.createElement('style');st.setAttribute('data-tdw','');st.textContent='.tabs,.summary-line .dot,.summary-line .dot+span{display:none!important}';inner.shadowRoot.appendChild(st)}},60)};
@@ -1047,24 +1127,25 @@ function initPicker(){var tries=0;(function wait(){
 function opts(n,min,sel,leeg){var s=leeg?'<option value=""'+(sel==null?' selected':'')+'>'+esc(X.kiesAantal)+'</option>':'';for(var i=min;i<=n;i++)s+='<option value="'+i+'"'+(sel===i?' selected':'')+'>'+i+'</option>';return s}
 function searchBar(){
   var h='<div class="tdw-bar">';
-  h+='<div class="tdw-f"><label for="tdw-volw">'+esc(X.adults)+'</label><select id="tdw-volw" required aria-required="true">'+opts(MAX_VOLW,1,S.adults,true)+'</select></div>';
-  h+='<div class="tdw-f"><label for="tdw-kind">'+esc(X.children)+'</label><select id="tdw-kind" required aria-required="true">'+opts(MAX_KIND,0,S.children,false)+'</select></div>';
-  if(S.nativeDates||!S.picker)h+='<div class="tdw-f"><label for="tdw-arr">'+esc(T.arr)+'</label><input id="tdw-arr" type="date" min="'+today()+'" value="'+esc(S.arrival)+'"></div>'+
-    '<div class="tdw-f"><label for="tdw-dep">'+esc(T.dep)+'</label><input id="tdw-dep" type="date" min="'+esc(S.arrival?addDays(S.arrival,1):today(1))+'" value="'+esc(S.departure)+'"></div>';
-  else h+='<div class="tdw-f tdw-f-dates" id="tdw-dates-slot"></div>';
-  h+='<div class="tdw-f tdw-f-wide"><label for="tdw-equip">'+esc(T.equip)+'</label><select id="tdw-equip" required aria-required="true"><option value="">'+esc(T.sel)+'</option>'+
-    E_ORDER.map(function(k){return'<option value="'+k+'"'+(S.equip===k?' selected':'')+'>'+esc(eName(k))+'</option>'}).join('')+'</select></div>';
-  if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"><label for="tdw-len">'+esc(T.len)+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" value="'+esc(S.len)+'">'+
-    (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+'</div>';
-  if(S.equip==='tent')h+='<div class="tdw-f tdw-f-tent" role="group" aria-labelledby="tdw-tent-h"><span class="tdw-tent-h" id="tdw-tent-h">'+esc(X.tentH)+'</span><div class="tdw-tent">'+
-    tentIn('tdw-tl',X.tentL,S.tl)+'<span class="tdw-tent-x" aria-hidden="true">×</span>'+tentIn('tdw-tb',X.tentB,S.tb)+'</div><div class="tdw-hint" id="tdw-tent-hint">'+esc(X.tentHint)+'</div></div>';
+  h+='<div class="tdw-f"'+fout1Attr('volw')+'><label for="tdw-volw">'+esc(X.adults)+ster()+'</label><select id="tdw-volw" required'+aria1('volw')+'>'+opts(MAX_VOLW,1,S.adults,true)+'</select>'+melding1('volw')+'</div>';
+  h+='<div class="tdw-f"'+fout1Attr('kind')+'><label for="tdw-kind">'+esc(X.children)+ster()+'</label><select id="tdw-kind" required'+aria1('kind')+'>'+opts(MAX_KIND,0,S.children,false)+'</select>'+melding1('kind')+'</div>';
+  if(S.nativeDates||!S.picker)h+='<div class="tdw-f"'+fout1Attr('data')+'><label for="tdw-arr">'+esc(T.arr)+ster()+'</label><input id="tdw-arr" type="date" required'+aria1('data')+' min="'+today()+'" value="'+esc(S.arrival)+'"></div>'+
+    '<div class="tdw-f"'+fout1Attr('data')+'><label for="tdw-dep">'+esc(T.dep)+ster()+'</label><input id="tdw-dep" type="date" required aria-required="true" min="'+esc(S.arrival?addDays(S.arrival,1):today(1))+'" value="'+esc(S.departure)+'">'+melding1('data')+'</div>';
+  else h+='<div class="tdw-f tdw-f-dates" role="group" aria-labelledby="tdw-dates-lab"'+fout1Attr('data')+'><span class="tdw-flab" id="tdw-dates-lab">'+esc(X.datesLab)+ster()+'</span><div id="tdw-dates-slot" tabindex="-1"></div>'+melding1('data')+'</div>';
+  h+='<div class="tdw-f tdw-f-wide"'+fout1Attr('equip')+'><label for="tdw-equip">'+esc(T.equip)+ster()+'</label><select id="tdw-equip" required'+aria1('equip')+'><option value="">'+esc(T.sel)+'</option>'+
+    E_ORDER.map(function(k){return'<option value="'+k+'"'+(S.equip===k?' selected':'')+'>'+esc(eName(k))+'</option>'}).join('')+'</select>'+melding1('equip')+'</div>';
+  if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"'+fout1Attr('len')+'><label for="tdw-len">'+esc(T.len)+ster()+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" required'+aria1('len')+' value="'+esc(S.len)+'">'+
+    (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+melding1('len')+'</div>';
+  if(S.equip==='tent')h+='<div class="tdw-f tdw-f-tent" role="group" aria-labelledby="tdw-tent-h"'+fout1Attr('tent')+'><span class="tdw-tent-h" id="tdw-tent-h">'+esc(X.tentH)+ster()+'</span><div class="tdw-tent">'+
+    tentIn('tdw-tl',X.tentL,S.tl)+'<span class="tdw-tent-x" aria-hidden="true">×</span>'+tentIn('tdw-tb',X.tentB,S.tb)+'</div><div class="tdw-hint" id="tdw-tent-hint">'+esc(X.tentHint)+'</div>'+melding1('tent')+'</div>';
   h+='</div>';
   if(S.adults!=null&&S.adults>=NAT_MIN)h+=natHtml();
   if(NEEDS_LEN[S.equip])h+='<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>';
-  var n=need();if(n||S.equip==='tent')h+='<p class="tdw-hint" id="tdw-need" style="font-size:.88rem;margin:8px 2px 0" role="status">'+esc(n)+'</p>';
+  var f1=fouten1();h+='<p class="tdw-hint tdw-need'+(Object.keys(f1).some(toon1)?' tdw-need-fout':'')+'" id="tdw-need" role="status">'+status1()+'</p>';
   return h}
-function tentIn(id,lab,v){return'<div><label for="'+id+'">'+esc(lab)+'</label><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" maxlength="5" required aria-required="true" aria-describedby="tdw-tent-hint tdw-need"'+
-  (String(v).trim()&&!maatGetal(v)?' aria-invalid="true"':'')+' value="'+esc(v)+'"></div>'}
+function ster(){return' <span class="tdw-ster" aria-hidden="true">*</span>'}
+function tentIn(id,lab,v){return'<div><label for="'+id+'">'+esc(lab)+'</label><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" maxlength="5" required aria-required="true" aria-describedby="tdw-tent-hint tdw-f-tent tdw-need"'+
+  ((String(v).trim()||toon1('tent'))&&!maatGetal(v)?' aria-invalid="true"':'')+' value="'+esc(v)+'"></div>'}
 function choiceHtml(){
   if(S.equip==='tent'&&fitCount())return tentKeuze();
   var n=fitCount();if(!n){if(tentTeGroot())return'<div class="tdw-err" role="status" style="margin-top:14px">'+esc(gf(X.tentGroot,{t:tentTekst()}))+'</div>';var rg=[],mt=[],mok=true;(S.results.accommodaties||[]).filter(accFits).forEach(function(a){(a.fouten||[]).forEach(function(f){if(f!=='vol'&&rg.indexOf(f)<0)rg.push(f)});
@@ -1119,11 +1200,39 @@ function countryOptions(sel){var dn;try{dn=new Intl.DisplayNames([lang],{type:'r
 function guessCountry(){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
   for(var i=0;i<ls.length;i++){var m=String(ls[i]).match(/-([A-Za-z]{2})$/);if(m&&COUNTRIES.indexOf(m[1].toUpperCase())>=0)return m[1].toUpperCase()}
   return{nl:'BE',fr:'BE',de:'DE',en:''}[lang]||''}
-function veld(k,lab,type,ac,req,extra){var v=S.values[k]==null?'':S.values[k];
-  return'<div class="'+(type==='textarea'?'tdw-full':'')+'"><label for="tdw-v-'+k+'">'+esc(lab)+(req?' *':'')+'</label>'+
+// verplicht: * achter het label (aria-required voor schermlezers); optioneel: "(optioneel)", behalve als het label al iets tussen haakjes heeft
+function veld(k,lab,type,ac,req,extra){var v=S.values[k]==null?'':S.values[k],f=req?toonFout2(k):'',
+  a=(req?' required aria-required="true" aria-describedby="tdw-v-'+k+'-f"':'')+(f?' aria-invalid="true"':'');
+  return'<div class="tdw-veld'+(type==='textarea'?' tdw-full':'')+'"'+(f?' data-fout="1"':'')+'><label for="tdw-v-'+k+'">'+esc(lab)+(req?ster():/\(/.test(lab)?'':' <span class="tdw-optl">('+esc(X.opt)+')</span>')+'</label>'+
     (type==='textarea'?'<textarea id="tdw-v-'+k+'" rows="3" data-v="'+k+'">'+esc(v)+'</textarea>':
-     type==='country'?'<select id="tdw-v-'+k+'" data-v="'+k+'" autocomplete="country"'+(req?' required':'')+'>'+countryOptions(v)+'</select>':
-     '<input id="tdw-v-'+k+'" type="'+type+'" data-v="'+k+'" value="'+esc(v)+'"'+(ac?' autocomplete="'+ac+'"':'')+(req?' required aria-required="true"':'')+(extra||'')+'>')+'</div>'}
+     type==='country'?'<select id="tdw-v-'+k+'" data-v="'+k+'" autocomplete="country"'+a+'>'+countryOptions(v)+'</select>':
+     '<input id="tdw-v-'+k+'" type="'+type+'" data-v="'+k+'" value="'+esc(v)+'"'+(ac?' autocomplete="'+ac+'"':'')+a+(extra||'')+'>')+
+    (req?'<div class="tdw-melding" id="tdw-v-'+k+'-f"'+(f?'':' hidden')+'>'+esc(f)+'</div>':'')+'</div>'}
+/* ---------- verplichte velden stap 2: alle fouten tegelijk, in de volgorde van het formulier (de server controleert naam, e-mail, land en adres ook) ---------- */
+var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function fouten2(){var v=S.values,t=function(k){return String(v[k]||'').trim()},f={};
+  if(!t('voornaam'))f.voornaam=X.fVoornaam;if(!t('achternaam'))f.achternaam=X.fAchternaam;
+  if(!t('email'))f.email=X.fEmail;else if(!EMAIL_RE.test(t('email')))f.email=X.fEmailFout;
+  if(!t('telefoon'))f.telefoon=X.fTel;else if(t('telefoon').replace(/\D/g,'').length<6)f.telefoon=X.fTelKort;
+  if(!v.land)f.land=X.fLand;if(!t('postcode'))f.postcode=X.fPc;
+  if(S.opBedrijf&&!t('huisnummer'))f.huisnummer=X.fHuisnr;if(S.opBedrijf&&!t('adres'))f.adres=X.fStraat;
+  if(!t('gemeente'))f.gemeente=X.fPlaats;if(S.opBedrijf&&!t('bedrijf'))f.bedrijf=X.fBedrijfNaam;
+  if(!S.agree)f.agree=X.fAgree;if(!S.agreeP)f.agreeP=X.fAgreeP;return f}
+function toonFout2(k){return(S.toon2||S.raak2[k])?fouten2()[k]||'':''}
+function id2(k){return k==='agree'?'tdw-agree':k==='agreeP'?'tdw-agreep':'tdw-v-'+k}
+function lab2(k){return{voornaam:X.voornaam,achternaam:X.achternaam,email:X.email,telefoon:X.tel,land:X.land,postcode:X.postcode,huisnummer:X.huisnr,adres:X.straat,gemeente:X.plaats,bedrijf:X.bedrijf,agree:X.agreeK,agreeP:X.agreePK}[k]||k}
+// teller vlak boven de knop: wat nog ontbreekt, met links naar het veld; rood zodra de gast op de knop klikte
+function tellerHtml(){var ks=Object.keys(fouten2());if(!ks.length)return'';
+  return'<div class="tdw-teller'+(S.toon2?' tdw-teller-fout':'')+'"><strong>'+esc(ks.length===1?X.mist1:X.mistN.replace('{n}',ks.length))+'</strong><ul>'+
+    ks.map(function(k){return'<li><a href="#'+id2(k)+'" data-ga2="'+k+'">'+esc(lab2(k))+'</a></li>'}).join('')+'</ul></div>'}
+// één veld (of alle) bijwerken zonder opnieuw te tekenen (de cursor blijft staan)
+function pasToe2(k){var f=fouten2(),ks=k?[k]:Object.keys(S.values).concat(['agree','agreeP']);
+  ks.forEach(function(x){var m=root.querySelector('#'+id2(x)+'-f');if(!m)return;var s=(S.toon2||S.raak2[x])&&f[x]?f[x]:'';
+    m.textContent=s;m.hidden=!s;var w=m.previousElementSibling&&m.previousElementSibling.classList.contains('tdw-terms')?m.previousElementSibling:m.closest('.tdw-veld');
+    if(w){if(s)w.setAttribute('data-fout','1');else w.removeAttribute('data-fout')}
+    var el=root.querySelector('#'+id2(x));if(el){if(s)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}});
+  var tw=root.querySelector('#tdw-teller-w');if(tw)tw.innerHTML=tellerHtml()}
+function naarFout2(k){var e=root.querySelector('#'+id2(k));if(!e)return;try{e.scrollIntoView({block:'center'})}catch(x){}e.focus({preventScroll:true})}
 /* ---------- adres: na postcode (+ huisnummer) de straat/plaats opzoeken (zelfde diensten en regels als de oude camping.care-widget):
    NL straat + plaats via PDOK (postcode + huisnummer), FR de gemeente via geo.api.gouv.fr, andere landen de plaats via zippopotam.us.
    Alleen aanvullen als het veld leeg is of nog de vorige automatische waarde bevat; geen antwoord = stil niets doen. ---------- */
@@ -1149,13 +1258,16 @@ function adresNodig(){var v=S.values,t=function(k){return String(v[k]||'').trim(
   if(!t('postcode'))return X.fPc;if(!t('gemeente'))return X.fPlaats;if(bedrijfVol()&&(!t('adres')||!t('huisnummer')))return X.fBedrijf;return''}
 function formHtml(){
   var h='<h3>'+esc(T.details)+'</h3>';if(S.mijn&&S.mijnOk)h+='<p class="tdw-note">'+esc(X.mijn)+'</p>';
+  h+='<p class="tdw-legende">'+esc(X.legende).replace('*','<span class="tdw-ster">*</span>')+'</p>';
   var bv=S.opBedrijf;
+  // volgorde (19-12-2026): naam, e-mail, telefoon, dan het adres (land, postcode, huisnummer, straat, plaats zoals in de oude widget)
   h+='<div class="tdw-form">'+veld('voornaam',X.voornaam,'text','given-name',1)+veld('achternaam',X.achternaam,'text','family-name',1)+
+    veld('email',X.email,'email','email',1,S.mijnOk?' readonly':'')+veld('telefoon',X.tel,'tel','tel',1)+
     veld('land',X.land,'country','',1)+veld('postcode',X.postcode,'text','postal-code',1,' maxlength="12"')+
     veld('huisnummer',X.huisnr,'text','',bv,' maxlength="12"')+veld('adres',X.straat,'text','address-line1',bv,' maxlength="200"')+veld('gemeente',X.plaats,'text','address-level2',1,' maxlength="80"')+
-    veld('email',X.email,'email','email',1,S.mijnOk?' readonly':'')+veld('telefoon',X.tel,'tel','tel',0)+veld('kenteken',X.kenteken,'text','off',0)+
+    veld('kenteken',X.kenteken,'text','off',0)+
     '<div class="tdw-full tdw-terms" style="margin-top:2px"><input type="checkbox" id="tdw-opbedrijf"'+(bv?' checked':'')+' aria-controls="tdw-bedrijfvelden"><label for="tdw-opbedrijf">'+esc(X.opBedrijf)+'</label></div>'+
-    (bv?'<div class="tdw-full tdw-form" id="tdw-bedrijfvelden">'+veld('bedrijf',X.bedrijf,'text','organization',0,' maxlength="120"')+veld('btw_nummer',X.btw,'text','off',0,' maxlength="30"')+'</div>':'')+
+    (bv?'<div class="tdw-full tdw-form" id="tdw-bedrijfvelden">'+veld('bedrijf',X.bedrijf,'text','organization',1,' maxlength="120"')+veld('btw_nummer',X.btw,'text','off',0,' maxlength="30"')+'</div>':'')+
     veld('opmerking',X.opm,'textarea','',0)+hoeHtml()+'</div>';
   h+='<div class="tdw-form" style="margin-top:12px;align-items:end">'+veld('vouchercode',X.vcode,'text','off',0,' placeholder="TDW-XXXX-XXXX"')+
     '<div><button type="button" class="tdw-btn" id="tdw-vcheck" style="background:#fff;color:#22693b;border:1.5px solid #22693b">'+esc(X.vcheck)+'</button></div></div>'+
@@ -1167,7 +1279,7 @@ function formHtml(){
 function hoeHtml(){var v=S.values.hoe||'';
   return'<div class="tdw-full"><label for="tdw-hoe">'+esc(X.hoe)+'</label><select id="tdw-hoe"><option value="">'+esc(X.hoeKies)+'</option>'+
     HOE_KEUZES.map(function(k){return'<option value="'+k+'"'+(v===k?' selected':'')+'>'+esc(X.hoeOpt[k])+'</option>'}).join('')+'</select></div>'+
-    (v==='anders'?veld('hoe_tekst',X.hoeAnders,'text','off',0,' maxlength="100"').replace(/^<div class="">/,'<div class="tdw-full">'):'')}
+    (v==='anders'?veld('hoe_tekst',X.hoeAnders,'text','off',0,' maxlength="100"').replace(/^<div class="tdw-veld"/,'<div class="tdw-veld tdw-full"'):'')}
 function rowsHtml(){var p=S.price;if(S.priceBusy&&!p)return'<p class="tdw-muted">'+esc(T.load)+'</p>';if(!p)return'';
   if(!p.ok){var pm=meldTeksten(p.meldingen);return'<div class="tdw-err">'+(pm&&pm.length?pm.map(esc).join('<br>'):esc(lang==='nl'?(p.fouten||[]).join('; '):X.nietOnline))+'</div>'}
   var h=(p.regels||[]).filter(function(r){return Number(r.totaal)}).map(function(r){return'<div class="tdw-row"><span>'+esc((r.namen&&r.namen[lang])||r.omschrijving)+(Number(r.aantal)>1?' × '+esc(r.aantal):'')+'</span><span>'+esc(eur(r.totaal))+'</span></div>'}).join('');
@@ -1177,8 +1289,14 @@ function rowsHtml(){var p=S.price;if(S.priceBusy&&!p)return'<p class="tdw-muted"
   return h}
 function direct(){return!!(S.results&&S.results.boekmodus==='direct')}
 function pvHtml(){var a='<a href="'+esc(sitePath('/privacy'))+'" target="_blank" rel="noopener">'+esc(X.privacy)+'<span class="tdw-sr"> '+esc(T.newWin)+'</span></a>';
-  return'<div class="tdw-terms"><input type="checkbox" id="tdw-agreep" required aria-required="true"'+(S.agreeP?' checked':'')+'><label for="tdw-agreep">'+esc(X.pv).replace('{privacy}',a)+'</label></div>'}
+  return vinkje('agreeP','tdw-agreep',S.agreeP,esc(X.pv).replace('{privacy}',a))}
+// vinkje met * en een melding eronder (verplicht)
+function vinkje(k,id,aan,labelHtml){var f=toonFout2(k);
+  return'<div class="tdw-terms"'+(f?' data-fout="1"':'')+'><input type="checkbox" id="'+id+'" required aria-required="true" aria-describedby="'+id+'-f"'+(f?' aria-invalid="true"':'')+(aan?' checked':'')+'><label for="'+id+'">'+labelHtml+ster()+'</label></div>'+
+    '<div class="tdw-melding tdw-melding-vink" id="'+id+'-f"'+(f?'':' hidden')+'>'+esc(f)+'</div>'}
 function kanBoeken(){return S.agree&&S.agreeP&&!!S.acc&&!!(S.price&&S.price.ok)}
+// mag de knop iets doen? (plek en prijs bekend; de velden controleert submit() en toont dan de meldingen)
+function kanVersturen(){return!!S.acc&&!!(S.price&&S.price.ok)}
 function render(){
   var h='<h2>'+esc(T.title)+'</h2>';
   if(S.view==='done'){var d=S.done;h+='<div class="tdw-nat" role="status" style="font-size:1rem"><p><strong>'+esc(gf(X.klaarH,{n:d.nummer}))+'</strong></p><p style="margin-top:6px">'+esc(X.klaarT)+'</p>'+dinerKlaar(d.diner)+
@@ -1186,7 +1304,7 @@ function render(){
   if(S.view==='search'){
     if(S.wantPlace&&S.wantNum)h+='<p class="tdw-note">'+esc(T.wantNote.replace('{n}',S.wantNum))+'</p>';
     if(S.mijn&&S.mijnOk)h+='<p class="tdw-note">'+esc(X.mijn)+'</p>';
-    h+=searchBar();
+    h+='<p class="tdw-legende">'+esc(X.legende).replace('*','<span class="tdw-ster">*</span>')+'</p>'+searchBar();
     if(T.info.power)h+='<p class="tdw-power"><span aria-hidden="true">⚡</span> '+esc(T.info.power.line)+' <button type="button" class="tdw-link" data-info="power">'+esc(T.info.power.link)+'</button></p>';
     h+='<div id="tdw-uit">';
     if(S.error)h+='<div class="tdw-err"'+(S.equip==='tent'?' role="alert"':'')+' style="margin-top:14px">'+esc(S.error)+'</div>';
@@ -1202,7 +1320,9 @@ function render(){
       esc(datum(S.arrival))+' → '+esc(datum(S.departure))+' · '+esc(nn===1?T.night:t('nights',nn))+'<br>'+esc(gf(X.pers,{a:S.adults,k:S.children}))+' · '+esc(eName(S.equip))+(NEEDS_LEN[S.equip]&&guestLen()?' · '+esc(num(guestLen()))+' m':tent()?' · '+esc(tentTekst()):'')+'</div>';
     h+=S.acc?rowsHtml():'<p class="tdw-hint" role="status">'+esc(X.fType)+'</p>';
     h+=termsHtml()+pvHtml()+
-      '<button type="button" class="tdw-btn" id="tdw-book" style="width:100%;margin-top:12px"'+(kanBoeken()?' aria-disabled="false"':' disabled aria-disabled="true"')+' aria-describedby="tdw-agree-hint">'+esc(direct()?X.bookDirect:X.book)+'</button>'+
+      '<div id="tdw-teller-w">'+tellerHtml()+'</div>'+
+      // knop altijd klikbaar (keuze Daniël 19-12-2026): ontbreekt er iets, dan springt hij naar het eerste veld met een melding
+      '<button type="button" class="tdw-btn" id="tdw-book" style="width:100%;margin-top:12px" aria-describedby="tdw-agree-hint">'+esc(direct()?X.bookDirect:X.book)+'</button>'+
       '<p class="tdw-muted" id="tdw-agree-hint" aria-live="polite" style="margin:6px 0 0">'+esc(hint())+'</p>'+
       '<p class="tdw-muted" style="margin:8px 0 0">'+esc(direct()?X.noteD:X.noteA)+'</p></aside></div>';
   }
@@ -1224,14 +1344,14 @@ function tentFocus(){var a=document.activeElement,id=a&&a.id;if(!/^tdw-t[lb]$/.t
   return function(){var e=root.querySelector('#'+id);if(e){e.focus({preventScroll:true});try{e.setSelectionRange(p,p)}catch(x){}}}}
 // tentmaat gewijzigd: oude keuzes weg en de hint bijwerken zonder de pagina opnieuw te tekenen (anders valt de cursor weg)
 function tentBij(){S.searchKey='';S.busy=false; // een antwoord dat nog onderweg is, hoort bij de vorige maat
-  var u=root.querySelector('#tdw-uit'),n=root.querySelector('#tdw-need');if(u)u.innerHTML='';if(n)n.textContent=need();
+  var u=root.querySelector('#tdw-uit');if(u)u.innerHTML='';pasToe1();
   [['#tdw-tl',S.tl],['#tdw-tb',S.tb]].forEach(function(x){var e=root.querySelector(x[0]);if(e){if(String(x[1]).trim()&&!maatGetal(x[1]))e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid')}});syncMap()}
-function hint(){if(!S.acc)return X.fType;if(!S.agree)return T.agreeHint;if(!S.agreeP)return X.pvHint;return''}
-function updateAgree(){var b=root.querySelector('#tdw-book'),h=root.querySelector('#tdw-agree-hint'),ok=kanBoeken();
-  if(b){b.disabled=!ok;b.setAttribute('aria-disabled',ok?'false':'true')}if(h)h.textContent=hint()}
+// onder de knop alleen nog wat geen vak is (plektype); de vakken staan in de teller erboven
+function hint(){if(!S.acc)return X.fType;return''}
+function updateAgree(){var h=root.querySelector('#tdw-agree-hint');if(h)h.textContent=hint();pasToe2('agree');pasToe2('agreeP')}
 function termsHtml(){var nw='<span class="tdw-sr"> '+esc(T.newWin)+'</span>';
   var a1='<a href="'+esc(sitePath(TERMS_PATH))+'" target="_blank" rel="noopener">'+esc(T.terms)+nw+'</a>',a2='<a href="'+esc(sitePath(RULES_PATH))+'" target="_blank" rel="noopener">'+esc(T.rules)+nw+'</a>';
-  return'<div class="tdw-terms"><input type="checkbox" id="tdw-agree" required aria-required="true"'+(S.agree?' checked':'')+'><label for="tdw-agree">'+esc(T.agree).replace('{terms}',a1).replace('{rules}',a2)+'</label></div>'}
+  return vinkje('agree','tdw-agree',S.agree,esc(T.agree).replace('{terms}',a1).replace('{rules}',a2))}
 function infoHtml(){var k=S.info,it=T.info[k],c=OPT_INFO[k]||{};if(!it)return'';
   return'<div class="tdw-lb" id="tdw-modal"><div class="tdw-mcard" role="dialog" aria-modal="true"><button class="tdw-mx" data-info-close="1" aria-label="'+esc(T.close)+'">×</button>'+
     '<h3>'+esc(it.title)+'</h3><p>'+esc(it.text)+'</p>'+(c.list?'<ul>'+c.list.map(function(x){return'<li>'+esc(x.replace('(alle herkomsten)',T.allOrigins))+'</li>'}).join('')+'</ul>':'')+
@@ -1241,10 +1361,11 @@ function infoHtml(){var k=S.info,it=T.info[k],c=OPT_INFO[k]||{};if(!it)return'';
 
 /* ---------- versturen ---------- */
 function submit(){
-  if(!kanBoeken()){updateAgree();return}
-  var v=S.values,miss=!String(v.voornaam).trim()||!String(v.achternaam).trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.email).trim())||!v.land;
-  var an=miss?'':adresNodig();
-  if(miss||an){S.error=miss?T.req:an;render();var el=root.querySelector('.tdw-err');if(el)el.scrollIntoView({block:'center'});return}
+  if(S.busy)return;
+  if(!kanVersturen()){updateAgree();var hh=root.querySelector('#tdw-agree-hint');if(hh&&hh.textContent)hh.scrollIntoView({block:'center'});return}
+  // alle ontbrekende of foute vakken tegelijk tonen, de teller wordt rood en de cursor gaat naar het eerste
+  var fk=Object.keys(fouten2());if(fk.length){S.toon2=true;S.error='';render();naarFout2(fk[0]);return}
+  var v=S.values;
   var hp=root.querySelector('#tdw-website'),tr=function(k){return String(v[k]||'').trim()};
   var body=Object.assign(vraag(),{accommodatie_id:S.acc.id,plek_id:S.placeId,voorkeursplek:!!S.placeId,plek_keuze:S.placeId?'voorkeursplek':'willekeurig',
     voornaam:String(v.voornaam).trim(),achternaam:String(v.achternaam).trim(),email:String(v.email).trim(),telefoon:String(v.telefoon).trim(),land:v.land,
@@ -1280,8 +1401,8 @@ window.tdwOpenDates=function(){var sl=root.querySelector('#tdw-dates-slot')||roo
   var f=S.picker&&S.picker.shadowRoot&&S.picker.shadowRoot.querySelector('.field');if(f)f.click();else if(sl.focus)sl.focus()};
 // plek gekozen op de kaart: meteen naar de volgende stap, met die plek (de plek bepaalt het type)
 window.tdwBookPlace=function(id,nr){if(S.view!=='search')return;S.mode='self';id=String(id);
-  if(!ready()&&!S.busy){S.wantPlace=id;S.wantNum=String(nr||'');render();root.scrollIntoView({behavior:'smooth',block:'start'});
-    if(S.equip==='tent'&&!tent()){var tv=root.querySelector(maatGetal(S.tl)?'#tdw-tb':'#tdw-tl');if(tv)tv.focus({preventScroll:true})}return}
+  // stap 1 nog niet volledig: alle ontbrekende vakken tonen en naar het eerste springen
+  if(!ready()&&!S.busy){S.wantPlace=id;S.wantNum=String(nr||'');S.toon1=true;render();var f1=Object.keys(fouten1());if(f1.length)naarFout1(f1[0]);else root.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(S.busy||!S.results){S.wantPlace=id;S.wantNum=String(nr||'');S.jumping=true;render();if(!S.busy)doSearch();return}
   var hit=(S.results.accommodaties||[]).filter(function(a){return a.ok&&accFits(a)&&a.plekken.some(function(p){return String(p.id)===id})})[0];
   if(hit&&fitsPlek(id)){S.wantPlace=null;S.wantNum='';goCheckout(hit,Number(id),String(nr||''));return}
@@ -1291,6 +1412,7 @@ window.tdwBookPlace=function(id,nr){if(S.view!=='search')return;S.mode='self';id
 /* ---------- gebeurtenissen ---------- */
 function opnieuw(){S.results=null;S.error='';S.acc=null;S.placeId=null;S.price=null}
 root.addEventListener('change',function(e){var el=e.target;
+  if(/^tdw-(volw|kind|arr|dep|equip)$/.test(el.id))raakTot1({'tdw-volw':'volw','tdw-kind':'kind','tdw-arr':'kind','tdw-dep':'data','tdw-equip':'equip'}[el.id]);
   if(el.id==='tdw-volw'){S.adults=el.value===''?null:Number(el.value);calStraks();opnieuw();autoSearch();focusNa('#tdw-volw')}
   else if(el.id==='tdw-kind'){S.children=el.value===''?null:Number(el.value);calStraks();opnieuw();autoSearch();focusNa('#tdw-kind')}
   else if(el.id==='tdw-arr'){S.arrival=el.value;if(S.departure&&S.departure<=S.arrival)S.departure='';opnieuw();render()}
@@ -1303,7 +1425,11 @@ root.addEventListener('change',function(e){var el=e.target;
   else if(el.id==='tdw-agreep'){S.agreeP=!!el.checked;updateAgree()}
   else if(el.id==='tdw-hoe'){var was=S.values.hoe;S.values.hoe=el.value;if((was==='anders')!==(el.value==='anders')){render();focusNa(el.value==='anders'?'#tdw-v-hoe_tekst':'#tdw-hoe')}}
   else if(el.id==='tdw-opbedrijf'){S.opBedrijf=!!el.checked;if(S.error&&S.error===X.fBedrijf)S.error='';render();var f=root.querySelector(S.opBedrijf?'#tdw-v-bedrijf':'#tdw-opbedrijf');if(f)f.focus({preventScroll:true})}
-  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='land'){S.addrKey='';wisAuto();lookupAddr()}}});
+  else if(el.dataset&&el.dataset.v){S.values[el.dataset.v]=el.value;if(el.dataset.v==='land'){S.addrKey='';wisAuto();lookupAddr()}pasToe2(el.dataset.v)}});
+// veld verlaten: wat al ingevuld is meteen nakijken (e-mail, telefoon); stap 1: maatvelden
+root.addEventListener('focusout',function(e){var el=e.target;
+  if(el.dataset&&el.dataset.v){var k=el.dataset.v;if(String(el.value||'').trim()){S.raak2[k]=true;pasToe2(k)}return}
+  if(el.id==='tdw-len'){S.raak1.len=true;pasToe1()}else if(el.id==='tdw-tb'||(el.id==='tdw-tl'&&String(S.tb).trim())){S.raak1.tent=true;pasToe1()}});
 // ander land: automatisch aangevulde straat/plaats van het vorige land weghalen (zelf getypte waarden blijven)
 function wisAuto(){['adres','gemeente'].forEach(function(k){var a=S.autoAddr[k];if(a&&String(S.values[k]||'').trim()===a){S.values[k]='';var e=root.querySelector('#tdw-v-'+k);if(e)e.value=''}delete S.autoAddr[k]})}
 function focusNa(sel){var x=root.querySelector(sel);if(x)x.focus()}
@@ -1312,8 +1438,10 @@ root.addEventListener('input',function(e){var el=e.target;
   else if(el.id==='tdw-len'){S.len=el.value;opnieuw();clearTimeout(S.lenTimer);S.lenTimer=setTimeout(function(){if(guestLen())autoSearch()},600)}
   else if(el.dataset&&el.dataset.v){var k=el.dataset.v;S.values[k]=el.value;if(k==='vouchercode')S.voucherMsg='';
     if(k==='adres'||k==='gemeente'){if(S.autoAddr[k]!==String(el.value).trim())delete S.autoAddr[k]}
-    if(k==='postcode'||k==='huisnummer')lookupAddr()}});
+    if(k==='postcode'||k==='huisnummer')lookupAddr();pasToe2(k)}});
 root.addEventListener('click',function(e){var el=e.target;
+  var g1=el.closest&&el.closest('[data-ga1]');if(g1){naarFout1(g1.dataset.ga1);return}
+  var g2=el.closest&&el.closest('[data-ga2]');if(g2){e.preventDefault();naarFout2(g2.dataset.ga2);return}
   var md=el.closest&&el.closest('[data-mode]');if(md){S.mode=md.dataset.mode;render();if(S.mode==='self'){var m=mapEl();if(m){m.scrollIntoView({behavior:'smooth',block:'start'});if(S.equip==='tent'){m.tabIndex=-1;m.focus({preventScroll:true})}}}return}
   if(el.closest&&el.closest('#tdw-nopref')){S.mode='nopref';goCheckout(null,null);return}
   var ty=el.closest&&el.closest('[data-type]');if(ty&&!ty.disabled){var id=Number(ty.dataset.type),ac=(S.results&&S.results.accommodaties||[]).filter(function(a){return a.id===id})[0];if(ac){S.mode='nopref';goCheckout(ac)}return}
