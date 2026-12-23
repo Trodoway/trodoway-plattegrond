@@ -14,7 +14,7 @@ const kern = lees(hier('./boeking-kern.js'));
 // reservelijst (concept 15-12-2026, standaard uit): los blok, eigen <script> vóór het boekingsdeel; zet alleen window.TdwReservelijst
 export const BLOK = lees(hier('./reservelijst-blok.js'));
 
-const TENT_KAART = `var MAAT={tent:1,rooftop:1,folding:1};
+const TENT_KAART = `var MAAT={tent:1,rooftop:1,folding:1,caravan:1};
 (function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in','Deze plek is te klein: je hebt {t} nodig.','Vul eerst je afmetingen in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente','Cet emplacement est trop petit: il te faut {t}.','Indique d’abord tes dimensions'],
   en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first','This pitch is too small: you need {t}.','Enter your dimensions first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein','Dieser Platz ist zu klein: Sie brauchen {t}.','Geben Sie zuerst Ihre Maße ein']}[lang];
   T.why.tent=X[0];T.tentFirst=X[1];T.why.maat=X[2];T.maatFirst=X[3]})();\n`;
