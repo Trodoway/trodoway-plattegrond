@@ -14,6 +14,10 @@ const PORT = Number(arg('--port', 8791));
 const WORKER = arg('--worker', 'http://127.0.0.1:8790');
 const MOTOR = arg('--motor', 'eigen');
 const EXTRAS = process.argv.includes('--extras');
+// dinerstap: --diner vrij,bijna,vol bootst /boek/api/diner na (avond 1, 2, 3 vanaf de aankomstdag) (leeg vak of - = geen diner die dag);
+// --sitecss <bestand>: lokale kopie van www.trodoway.be/css/site.css meeladen (die maakt o.a. legend 24px)
+const DINER = arg('--diner', '').split(',');
+const SITECSS = arg('--sitecss', '');
 const REPO = path.resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const PAGES = 'https://trodoway.github.io/trodoway-plattegrond/';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', json: 'application/json' };
@@ -33,6 +37,7 @@ var s=[].slice.call(d.querySelectorAll('script'));(function n(){var o=s.shift();
 
 const pagina = (taal) => `<!doctype html><html lang="${taal}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${TITEL[taal]} (proef A5) · Tro Do Way</title><meta name="robots" content="noindex">
+${SITECSS ? '<link rel="stylesheet" href="/site.css">' : ''}
 <style>body{margin:0;font-family:"Sofia Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2a22;background:#fff}
 header{background:#1a5935;color:#fff;padding:14px 18px;font-weight:700;letter-spacing:.02em}.proef{background:#fff3c4;color:#6b5200;font-size:13px;padding:6px 18px;border-bottom:1px dashed #c9a227}
 footer{padding:30px 18px;color:#66736a;font-size:13px}</style></head><body>
@@ -49,6 +54,15 @@ function proxy(rq, rs) {
 
 export const server = http.createServer((rq, rs) => {
   const u = new URL(rq.url, 'http://x');
+  if (SITECSS && u.pathname === '/site.css') { rs.writeHead(200, { 'Content-Type': TYPES.css }); return rs.end(fs.readFileSync(SITECSS)); }
+  if (DINER.some(Boolean) && u.pathname === '/boek/api/diner' && rq.method === 'POST') {
+    let b = ''; rq.on('data', (x) => { b += x; });
+    return rq.on('end', () => {
+      const v = JSON.parse(b), dag = (n) => new Date(Date.parse(v.aankomst + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+      rs.writeHead(200, { 'Content-Type': TYPES.json });
+      rs.end(JSON.stringify({ ok: true, aan: true, tijd: '18:30', maxPersonen: 8, avonden: DINER.map((status, i) => ({ datum: dag(i), status, aankomstdag: i === 0, prijzen: { volw: 39, kind: 19, baby: 0 } })).filter((x) => x.status && x.status !== '-' && x.datum < v.vertrek) }));
+    });
+  }
   if (/^\/(boek\/|mijn)/.test(u.pathname)) return proxy(rq, rs);
   const taal = TALEN[u.pathname.replace(/\/$/, '')];
   if (taal) { rs.writeHead(200, { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store' }); return rs.end(pagina(taal)); }
