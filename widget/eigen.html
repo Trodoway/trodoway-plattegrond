@@ -409,6 +409,10 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-dn-wat{background:#eef5ef;border-radius:10px;margin:12px 0 0}
 #tdw-booking .tdw-dn-wat summary{cursor:pointer;padding:11px 14px;font-weight:700;color:#22693b;border-radius:10px}
 #tdw-booking .tdw-dn-wat summary:focus-visible,#tdw-booking .tdw-dn-dag:focus-visible,#tdw-booking .tdw-dn-weg:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+#tdw-booking .tdw-dn-pub{margin:6px 0 0}
+#tdw-booking .tdw-dn-pub a{display:inline-block;padding:10px 14px;line-height:1.5;font-weight:700;color:#22693b;text-decoration:underline;text-underline-offset:3px;border-radius:10px}
+#tdw-booking .tdw-dn-pub a:hover{background:#eef5ef}
+#tdw-booking .tdw-dn-pub a:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 #tdw-booking .tdw-dn-wat>div{padding:0 14px 12px;font-size:.95rem}
 #tdw-booking .tdw-dn-wat dl{margin:0 0 10px}
 #tdw-booking .tdw-dn-wat dt{font-weight:700;margin:8px 0 0}
@@ -1520,7 +1524,7 @@ var DN={
   volw:'Volwassenen',kind:'Kinderen 3-11',baby:'Onder 3',dieet:'Dieetwensen of allergieën (in overleg, niet gegarandeerd)',prijs:'{v} per volwassene, {k} per kind van 3 t/m 11 jaar, onder 3 jaar gratis.',
   fNul:'Vul minstens 1 volwassene in, of haal deze avond weg.',fMax:'Online kan het tot 8 personen per avond. Mail ons op info@trodoway.be als jullie met meer zijn.',
   aankomst:'Dit is je aankomstdag: op vrijdag en zaterdag kun je niet inchecken tussen 18:00 en 20:00.',groot:'Met meer dan 8 personen? Mail ons op info@trodoway.be.',
-  wat:{h:'Wat eten we?',p:'Drie gangen, family style. Iedereen schuift aan dezelfde tafel aan: kampeerders uit alle hoeken, kinderen erbij. We koken met de mooiste lokale producten die we kunnen vinden.',
+  pub:'Meer over onze gastropub',wat:{h:'Wat eten we?',p:'Drie gangen, family style. Iedereen schuift aan dezelfde tafel aan: kampeerders uit alle hoeken, kinderen erbij. We koken met de mooiste lokale producten die we kunnen vinden.',
    g:[['Borrelplank','Vleeswaren en kazen uit de streek om mee te beginnen.'],['De BBQ','Biologisch vlees van Biofarm, een boerderij op nog geen 10 km hiervandaan, met salades, groenten en huisgemaakte dips.'],['Dessert','Een zoete afsluiter, en daarna nog even blijven hangen aan tafel.']],
    feest:'Op 31 december is er een feestelijk diner, op 1 en 2 januari een feestdagenmenu.',
    n:['Vegetarisch, glutenvrij of een allergie? Dat kan alleen in overleg en hangt af van het menu en de drukte. Laat het ons vooraf weten.','Kosteloos afmelden tot 12:00 op de dag zelf. Bij no-show rekenen we het diner aan.','Honden zijn welkom op de camping, maar niet binnen in de gastropub.']},
@@ -1532,7 +1536,7 @@ var DN={
   volw:'Adultes',kind:'Enfants 3-11',baby:'Moins de 3',dieet:'Régime ou allergies (à convenir, sans garantie)',prijs:'{v} par adulte, {k} par enfant de 3 à 11 ans, gratuit en dessous de 3 ans.',
   fNul:'Indique au moins 1 adulte, ou retire cette soirée.',fMax:'En ligne, c’est possible jusqu’à 8 personnes par soirée. Écris-nous à info@trodoway.be si vous êtes plus nombreux.',
   aankomst:'C’est ton jour d’arrivée: le vendredi et le samedi, l’arrivée n’est pas possible entre 18h00 et 20h00.',groot:'Plus de 8 personnes? Écris-nous à info@trodoway.be.',
-  wat:{h:'Qu’est-ce qu’on mange?',p:'Trois services, à partager. Tout le monde s’installe à la même table: campeurs venus de partout, enfants compris. Nous cuisinons avec les meilleurs produits locaux que nous trouvons.',
+  pub:'Découvre notre gastropub',wat:{h:'Qu’est-ce qu’on mange?',p:'Trois services, à partager. Tout le monde s’installe à la même table: campeurs venus de partout, enfants compris. Nous cuisinons avec les meilleurs produits locaux que nous trouvons.',
    g:[['Planche apéro','Charcuteries et fromages de la région pour commencer.'],['Le barbecue','De la viande bio de Biofarm, une ferme à moins de 10 km d’ici, avec salades, légumes et sauces maison.'],['Dessert','Une touche sucrée pour finir, et on reste encore un peu à table.']],
    feest:'Le 31 décembre, c’est un dîner de fête; les 1er et 2 janvier, un menu de fête.',
    n:['Végétarien, sans gluten ou une allergie? C’est possible uniquement après accord, selon le menu et l’affluence. Préviens-nous à l’avance.','Annulation gratuite jusqu’à 12h le jour même. En cas d’absence, le dîner est facturé.','Les chiens sont les bienvenus au camping, mais pas à l’intérieur du gastropub.']},
@@ -1544,7 +1548,7 @@ var DN={
   volw:'Adults',kind:'Children 3-11',baby:'Under 3',dieet:'Dietary needs or allergies (by arrangement, not guaranteed)',prijs:'{v} per adult, {k} per child aged 3 to 11, under 3 free.',
   fNul:'Enter at least 1 adult, or remove this evening.',fMax:'Online you can book up to 8 people per evening. Email us at info@trodoway.be if there are more of you.',
   aankomst:'This is your arrival day: on Fridays and Saturdays check-in is not possible between 18:00 and 20:00.',groot:'More than 8 people? Email us at info@trodoway.be.',
-  wat:{h:'What’s for dinner?',p:'Three courses, family style. Everyone sits down at the same table: campers from all over, children included. We cook with the finest local produce we can find.',
+  pub:'More about our gastropub',wat:{h:'What’s for dinner?',p:'Three courses, family style. Everyone sits down at the same table: campers from all over, children included. We cook with the finest local produce we can find.',
    g:[['Sharing board','Local cured meats and cheeses to start.'],['The barbecue','Organic meat from Biofarm, a farm less than 10 km from here, with salads, vegetables and homemade dips.'],['Dessert','A sweet finish, and then lingering at the table a little longer.']],
    feest:'On 31 December there is a festive dinner, on 1 and 2 January a holiday menu.',
    n:['Vegetarian, gluten-free or an allergy? Only by arrangement, depending on the menu and how busy it is. Let us know in advance.','Cancel free of charge until 12 noon on the day itself. No-shows are charged for the dinner.','Dogs are welcome on the campsite, but not inside the gastropub.']},
@@ -1556,7 +1560,7 @@ var DN={
   volw:'Erwachsene',kind:'Kinder 3-11',baby:'Unter 3',dieet:'Ernährungswünsche oder Allergien (nach Absprache, ohne Garantie)',prijs:'{v} pro Erwachsenem, {k} pro Kind von 3 bis 11 Jahren, unter 3 Jahren kostenlos.',
   fNul:'Tragen Sie mindestens 1 Erwachsenen ein oder entfernen Sie diesen Abend.',fMax:'Online sind bis zu 8 Personen pro Abend möglich. Schreiben Sie uns an info@trodoway.be, wenn Sie mehr sind.',
   aankomst:'Das ist Ihr Anreisetag: freitags und samstags ist kein Check-in zwischen 18:00 und 20:00 Uhr möglich.',groot:'Mehr als 8 Personen? Schreiben Sie uns an info@trodoway.be.',
-  wat:{h:'Was gibt es zu essen?',p:'Drei Gänge, family style. Alle sitzen am selben Tisch: Camper aus allen Ecken, Kinder inklusive. Wir kochen mit den besten regionalen Produkten, die wir finden können.',
+  pub:'Mehr über unsere Gastropub',wat:{h:'Was gibt es zu essen?',p:'Drei Gänge, family style. Alle sitzen am selben Tisch: Camper aus allen Ecken, Kinder inklusive. Wir kochen mit den besten regionalen Produkten, die wir finden können.',
    g:[['Vorspeisenbrett','Wurst und Käse aus der Region zum Auftakt.'],['Der Grill','Bio-Fleisch von Biofarm, einem Hof keine 10 km von hier, mit Salaten, Gemüse und hausgemachten Dips.'],['Dessert','Ein süßer Abschluss, und danach noch ein bisschen am Tisch sitzen bleiben.']],
    feest:'Am 31. Dezember gibt es ein festliches Abendessen, am 1. und 2. Januar ein Feiertagsmenü.',
    n:['Vegetarisch, glutenfrei oder eine Allergie? Nur nach Absprache, je nach Menü und Andrang. Geben Sie uns bitte vorher Bescheid.','Kostenlose Abmeldung bis 12:00 Uhr am selben Tag. Bei Nichterscheinen berechnen wir das Abendessen.','Hunde sind auf dem Campingplatz willkommen, aber nicht in der Gastropub.']},
@@ -1617,6 +1621,7 @@ function dinerWat(){var w=DN.wat,fe=function(a){return/-(12-31|01-0[12])$/.test(
 function dinerBlok(){if(!DN)return'';dinerLaad();if(!S.dn.aan)return'';var p=dinerEenPrijs();
   return'<section class="tdw-diner" aria-labelledby="tdw-dn-h"><div class="tdw-dn-kop"><h3 id="tdw-dn-h">'+esc(DN.h)+'</h3><span class="tdw-dn-opt">'+esc(DN.opt)+'</span></div><div class="tdw-dn-in">'+
     '<p>'+esc(gf(DN.intro,{u:S.dn.tijd}))+'</p><p class="tdw-dn-prijs">'+(p?esc(p)+' ':'')+esc(DN.betaal)+'</p>'+dinerWat()+
+    '<p class="tdw-dn-pub"><a href="'+esc(sitePath('/etendrinken'))+'" target="_blank" rel="noopener">'+esc(DN.pub)+' <span aria-hidden="true">↗</span><span class="tdw-sr"> '+esc(T.newWin)+'</span></a></p>'+
     '<h4 id="tdw-dn-kalh">'+esc(DN.kal)+'</h4><div class="tdw-dn-kal"><div id="tdw-dn-kal">'+dinerKal()+'</div>'+
     '<div class="tdw-dn-leg" aria-hidden="true">'+['vrij','bijna','vol'].map(dinerLabel).join('')+'<span class="tdw-dst tdw-dst-dicht">'+esc(DN.dicht)+'</span><span class="tdw-dst tdw-dst-aan">'+esc(DN.gekozen)+'</span></div></div>'+
     '<p class="tdw-dn-stand" id="tdw-dn-stand" role="status">'+esc(dinerStand())+'</p><div id="tdw-dn-kaarten">'+dinerKaarten()+'</div></div></section>'}

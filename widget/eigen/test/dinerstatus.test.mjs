@@ -10,12 +10,14 @@ const kern = lees('../boeking-kern.js');
 const stuk = (van, tot) => { const a = kern.indexOf(van), b = kern.indexOf(tot, a); assert.ok(a >= 0 && b > a, van); return kern.slice(a, b); };
 const CODE = stuk('var DN_SYM=', 'function dinerStop(');
 const GF = lees('../../widget.html').match(/^function gf\(.*$/m)[0];
+const PAD = lees('../../widget.html').match(/^(var|const) SITE_SLUG=.*$/m)[0] + '\n' + lees('../../widget.html').match(/^function sitePath\(.*$/m)[0];
 const TALEN = ['nl', 'fr', 'en', 'de'];
 /** het dinerkader met nagebootste avonden {datum:status}; geen server, geen browser */
 function maak(lang, avonden, { aankomst = '2027-06-11', vertrek = '2027-06-14', adults = 2, children = 0, prijzen } = {}) {
   const lijst = Object.entries(avonden).map(([datum, status]) => ({ datum, status, aankomstdag: datum === aankomst, prijzen: prijzen?.[datum] || { volw: 39, kind: 19, baby: 0 } }));
   return new Function('lang', 'S', 'lijst', `var root={querySelector:function(){return null}},post=function(){return new Promise(function(){})};
     function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')} function eur(n){return '€ '+n} function datum(s){return s} function focusNa(){} ${GF}
+    var T={newWin:'(nieuw venster)'}; ${PAD}
     ${CODE}
     S.dn=Object.assign(dinerLeeg(S.arrival+'|'+S.departure),{aan:true,avonden:lijst,tijd:'18:30'});
     return {S:S,DN:DN,blok:dinerBlok,kal:dinerKal,kies:dinerKies,keuze:dinerKeuze,stand:dinerStand,kaarten:dinerKaarten}`)(lang, { arrival: aankomst, departure: vertrek, adults, children }, lijst);
@@ -68,6 +70,10 @@ test('alleen de weken van het verblijf; dagen erbuiten en dagen zonder diner zij
   h = maak('nl', { '2027-06-12': 'vrij' }, { aankomst: '2027-06-09', vertrek: '2027-06-13' }).kal(); assert.equal(cellen(h), 7); assert.equal(knoppen(h), 1);
   h = maak('nl', { '2027-06-11': 'vrij', '2027-06-14': 'vrij' }).kal(); assert.equal(knoppen(h), 1, 'vertrekdag telt niet');
   h = maak('nl', { '2027-07-30': 'vrij', '2027-08-06': 'vrij' }, { aankomst: '2027-07-26', vertrek: '2027-08-09' }).kal(); assert.equal(cellen(h), 14); assert.match(h, /juli – augustus 2027/);
+});
+test('link naar de gastropubpagina in de juiste taal, in een nieuw venster en dat staat erbij', () => {
+  const U = { nl: '/etendrinken', fr: '/fr/manger-boire', en: '/en/food-drink', de: '/de/essen-trinken' };
+  for (const l of TALEN) { const a = maak(l, DRIE).blok().match(/<p class="tdw-dn-pub">.*?<\/p>/)[0]; assert.ok(a.includes(`href="${U[l]}" target="_blank" rel="noopener"`), a); assert.ok(a.includes('(nieuw venster)')); }
 });
 test('alles vol: melding, niets te kiezen', () => { const x = maak('nl', { '2027-06-11': 'vol' }); assert.equal(x.stand(), x.DN.allesvol); });
 test('verschillende prijzen: per avond tonen in plaats van bovenaan', () => {
