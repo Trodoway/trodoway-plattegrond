@@ -15,10 +15,11 @@ const CODES = ['min_verblijf', 'max_verblijf', 'gesloten', 'niet_open', 'geen_pr
   'tentmaat_ontbreekt', 'tent_plek_te_klein', 'tent_geen_plek', // concept/tentmaat-plekkeuze (14-12-2026)
   'postcode_ontbreekt', 'plaats_ontbreekt', 'adres_bedrijf_ontbreekt']; // concept/adresblok (16-12-2026)
 
-function maak(lang) {
+const mwBlok = kern.slice(kern.indexOf('var MAAT='), kern.indexOf('function maatGetal('));
+function maak(lang, equip = 'tent') {
   const X = { fVolw: 'VOLW', fKind: 'KIND', vol: 'VOL', weg: 'WEG', vfout: 'VFOUT', fPc: 'PC', fPlaats: 'PL', fBedrijf: 'BA' }, T = { err: 'ERR' };
   const datum = (s) => 'D(' + s + ')', num = (v) => String(v).replace('.', lang === 'en' ? '.' : ',');
-  return new Function('lang', 'X', 'T', 'datum', 'num', 'maatTekst', 'tentTekst', blok + '\nreturn { MELD, meldTekst, meldTeksten };')(lang, X, T, datum, num, (a, b) => num(a) + ' × ' + num(b) + ' m', () => '');
+  return new Function('lang', 'X', 'T', 'datum', 'num', 'maatTekst', 'tentTekst', 'S', mwBlok + blok + '\nreturn { MELD, meldTekst, meldTeksten };')(lang, X, T, datum, num, (a, b) => num(a) + ' × ' + num(b) + ' m', () => '', { equip });
 }
 
 test('elke servercode heeft een tekst in NL, FR, EN en DE', () => {
@@ -38,6 +39,16 @@ test('parameters worden ingevuld (minimumverblijf, plek vanaf 1-6, te kort)', ()
   assert.equal(maak('nl').meldTekst({ code: 'gesloten', datums: ['2027-10-05', '2027-10-06'] }), 'De camping is gesloten op D(2027-10-05), D(2027-10-06).');
   assert.equal(maak('nl').meldTekst({ code: 'personen_volw' }), 'VOLW', 'bestaande tekst van de widget');
   assert.equal(maak('nl').meldTekst({ code: 'tent_plek_te_klein', plek: '43', tent_lengte: 7.25, tent_breedte: 5 }), 'Plek 43 is te klein voor je tent van 7,25 × 5 m. Kies een andere plek of laat ons kiezen.');
+});
+test('vouwwagen en daktent: de maatmeldingen noemen het juiste kampeermiddel in elke taal, nergens nog "tent" alleen', () => {
+  const m = (lang, equip, code) => maak(lang, equip).meldTekst({ code, plek: '43', tent_lengte: 7, tent_breedte: 5 });
+  assert.equal(m('nl', 'folding', 'tentmaat_ontbreekt'), 'Vul de lengte en de breedte van je vouwwagen in (in meter, inclusief luifel).');
+  assert.equal(m('nl', 'rooftop', 'tent_plek_te_klein'), 'Plek 43 is te klein voor je daktent van 7 × 5 m. Kies een andere plek of laat ons kiezen.');
+  assert.equal(m('fr', 'folding', 'tentmaat_ontbreekt'), 'Indique la longueur et la largeur de ta caravane pliante (en mètres, auvent compris).');
+  assert.equal(m('en', 'rooftop', 'tent_geen_plek'), 'No free pitch large enough for your roof tent of 7 × 5 m.');
+  assert.equal(m('de', 'folding', 'tent_plek_te_klein'), 'Platz 43 ist zu klein für Ihren Faltcaravan von 7 × 5 m. Wählen Sie einen anderen Platz oder lassen Sie uns wählen.');
+  assert.equal(m('de', 'rooftop', 'tentmaat_ontbreekt'), 'Bitte geben Sie Länge und Breite Ihres Dachzeltes ein (in Metern, mit Vordach).');
+  for (const lang of ['nl', 'fr', 'en', 'de']) for (const c of ['tentmaat_ontbreekt', 'tent_plek_te_klein', 'tent_geen_plek']) for (const e of ['rooftop', 'folding']) assert.notEqual(m(lang, e, c), m(lang, 'tent', c), `${lang}/${e}/${c}`);
 });
 test('FR in tu-vorm, DE in Sie-vorm', () => {
   const { MELD } = maak('nl');

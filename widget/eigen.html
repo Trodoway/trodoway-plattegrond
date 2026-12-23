@@ -596,33 +596,33 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 if(window.TdwReservelijst)return;
 var TX={
  nl:{kop:'Geen plek gevonden? Zet je op de reservelijst',open:'Geen plek op jouw data? Zet je op de reservelijst',uitleg:'Komt er een plek vrij die bij je past, dan krijg je meteen een mail en houden we die plek {duur} voor je vast. Je zit nergens aan vast.',
-  aank:'Aankomst',vertr:'Vertrek',volw:'Volwassenen',kind:'Kinderen',middel:'Waarmee kampeer je?',kies:'Kies',lengte:'Totale lengte (m)',tl:'Lengte tent (m)',tb:'Breedte tent (m)',lh:'Van disselpunt of neus tot achterkant.',th:'De grootste maat van je tent, zonder scheerlijnen.',mail:'E-mailadres',
+  aank:'Aankomst',vertr:'Vertrek',volw:'Volwassenen',kind:'Kinderen',middel:'Waarmee kampeer je?',kies:'Kies',lengte:'Totale lengte (m)',tl:'Lengte (m)',tb:'Breedte (m)',lh:'Van disselpunt of neus tot achterkant.',th:'Helemaal opgezet, inclusief luifel, zonder scheerlijnen.',mail:'E-mailadres',
   priv:'Jullie mogen mijn gegevens gebruiken om me te verwittigen, zoals in de {privacy} staat.',privacy:'privacyverklaring',nieuw:'(opent in een nieuw venster)',knop:'Zet me op de lijst',bezig:'Even geduld…',klaarK:'Je staat op de lijst!',klaar:'Je krijgt zo een mail met je gegevens. Met de link daarin kun je je ook weer uitschrijven. Niets ontvangen? Kijk even bij je ongewenste mail.',nog:'Nog een periode toevoegen',
   m:{tent:'Tent',camper:'Camper',caravan:'Caravan',daktent:'Daktent',vouwwagen:'Vouwwagen'},
-  f:{periode_ongeldig:'Kies een aankomst en een latere vertrekdatum.',reservelijst_te_laat:'Voor vandaag kan dit niet meer. Bel of app ons gerust.',te_lang:'Deze periode is te lang om online te boeken. Mail ons even.',personen_volw:'Kies het aantal volwassenen.',personen_kind:'Kies het aantal kinderen.',personen_max:'Dit zijn te veel personen voor één plek.',personen_geen:'Kies het aantal volwassenen.',reservelijst_middel:'Kies waarmee je kampeert.',reservelijst_lengte:'Vul de lengte in, in meter. Bijvoorbeeld 6,5.',tentmaat_ontbreekt:'Vul de lengte en breedte van je tent in, in meter. Bijvoorbeeld 4,5.',email_ongeldig:'Kijk je e-mailadres even na.',akkoord_nodig:'Vink aan dat we je gegevens mogen gebruiken.',
+  f:{periode_ongeldig:'Kies een aankomst en een latere vertrekdatum.',reservelijst_te_laat:'Voor vandaag kan dit niet meer. Bel of app ons gerust.',te_lang:'Deze periode is te lang om online te boeken. Mail ons even.',personen_volw:'Kies het aantal volwassenen.',personen_kind:'Kies het aantal kinderen.',personen_max:'Dit zijn te veel personen voor één plek.',personen_geen:'Kies het aantal volwassenen.',reservelijst_middel:'Kies waarmee je kampeert.',reservelijst_lengte:'Vul de lengte in, in meter. Bijvoorbeeld 6,5.',tentmaat_ontbreekt:'Vul de lengte en de breedte in, in meter. Bijvoorbeeld 4,5.',email_ongeldig:'Kijk je e-mailadres even na.',akkoord_nodig:'Vink aan dat we je gegevens mogen gebruiken.',
    reservelijst_past_niet:'Dit past helaas op geen van onze plekken. Mail ons even, dan denken we mee.',reservelijst_vrij:'Goed nieuws: er is nu een plek vrij die past! Zoek hierboven met deze data en boek meteen.',reservelijst_max:'Je staat al drie keer op de lijst. Schrijf je eerst ergens uit met de link in je mail.',te_vaak:'Dat waren er veel achter elkaar. Probeer het over een kwartier opnieuw.',reservelijst_uit:'De reservelijst is nu even niet actief.',gesloten:'In deze periode zijn we (deels) gesloten.',regel:'Deze periode kun je niet boeken. Kies andere data of een langer verblijf.',fout:'Dat lukte niet. Probeer het zo nog eens.'}},
  fr:{kop:'Aucun emplacement libre? Inscris-toi sur la liste d\'attente',open:'Rien de libre à tes dates? Inscris-toi sur la liste d\'attente',uitleg:'Si un emplacement qui te convient se libère, tu reçois tout de suite un e-mail et nous te le gardons pendant {duur}. Cela ne t\'engage à rien.',
-  aank:'Arrivée',vertr:'Départ',volw:'Adultes',kind:'Enfants',middel:'Avec quoi campes-tu?',kies:'Choisis',lengte:'Longueur totale (m)',tl:'Longueur de la tente (m)',tb:'Largeur de la tente (m)',lh:'De la pointe du timon ou du nez jusqu\'à l\'arrière.',th:'La plus grande dimension de ta tente, sans les cordes.',mail:'Adresse e-mail',
+  aank:'Arrivée',vertr:'Départ',volw:'Adultes',kind:'Enfants',middel:'Avec quoi campes-tu?',kies:'Choisis',lengte:'Longueur totale (m)',tl:'Longueur (m)',tb:'Largeur (m)',lh:'De la pointe du timon ou du nez jusqu\'à l\'arrière.',th:'Entièrement montée, avec l’auvent, sans les haubans.',mail:'Adresse e-mail',
   priv:'Vous pouvez utiliser mes données pour me prévenir, comme décrit dans la {privacy}.',privacy:'politique de confidentialité',nieuw:'(s\'ouvre dans une nouvelle fenêtre)',knop:'Inscris-moi',bezig:'Un instant…',klaarK:'Tu es sur la liste!',klaar:'Tu vas recevoir un e-mail avec tes données. Le lien dans cet e-mail te permet aussi de te désinscrire. Rien reçu? Regarde dans tes courriers indésirables.',nog:'Ajouter une autre période',
   m:{tent:'Tente',camper:'Camping-car',caravan:'Caravane',daktent:'Tente de toit',vouwwagen:'Caravane pliante'},
-  f:{periode_ongeldig:'Choisis une arrivée et un départ plus tard.',reservelijst_te_laat:'Pour aujourd\'hui, ce n\'est plus possible. Appelle-nous ou écris-nous.',te_lang:'Cette période est trop longue pour réserver en ligne. Écris-nous.',personen_volw:'Choisis le nombre d\'adultes.',personen_kind:'Choisis le nombre d\'enfants.',personen_max:'C\'est trop de personnes pour un emplacement.',personen_geen:'Choisis le nombre d\'adultes.',reservelijst_middel:'Choisis avec quoi tu campes.',reservelijst_lengte:'Indique la longueur en mètres. Par exemple 6,5.',tentmaat_ontbreekt:'Indique la longueur et la largeur de ta tente en mètres. Par exemple 4,5.',email_ongeldig:'Vérifie ton adresse e-mail.',akkoord_nodig:'Coche que nous pouvons utiliser tes données.',
+  f:{periode_ongeldig:'Choisis une arrivée et un départ plus tard.',reservelijst_te_laat:'Pour aujourd\'hui, ce n\'est plus possible. Appelle-nous ou écris-nous.',te_lang:'Cette période est trop longue pour réserver en ligne. Écris-nous.',personen_volw:'Choisis le nombre d\'adultes.',personen_kind:'Choisis le nombre d\'enfants.',personen_max:'C\'est trop de personnes pour un emplacement.',personen_geen:'Choisis le nombre d\'adultes.',reservelijst_middel:'Choisis avec quoi tu campes.',reservelijst_lengte:'Indique la longueur en mètres. Par exemple 6,5.',tentmaat_ontbreekt:'Indique la longueur et la largeur en mètres. Par exemple 4,5.',email_ongeldig:'Vérifie ton adresse e-mail.',akkoord_nodig:'Coche que nous pouvons utiliser tes données.',
    reservelijst_past_niet:'Cela ne rentre malheureusement sur aucun de nos emplacements. Écris-nous, on cherche avec toi.',reservelijst_vrij:'Bonne nouvelle: un emplacement qui convient est libre maintenant! Cherche ci-dessus avec ces dates et réserve tout de suite.',reservelijst_max:'Tu es déjà trois fois sur la liste. Désinscris-toi d\'abord d\'une période avec le lien dans ton e-mail.',te_vaak:'C\'était beaucoup à la suite. Réessaie dans un quart d\'heure.',reservelijst_uit:'La liste d\'attente n\'est pas active pour le moment.',gesloten:'Nous sommes (en partie) fermés pendant cette période.',regel:'Cette période ne peut pas être réservée. Choisis d\'autres dates ou un séjour plus long.',fout:'Ça n\'a pas marché. Réessaie dans un instant.'}},
  en:{kop:'No pitch available? Join the waiting list',open:'Nothing free on your dates? Join the waiting list',uitleg:'If a pitch that suits you becomes free, you get an email straight away and we hold that pitch for you for {duur}. There is no obligation.',
-  aank:'Arrival',vertr:'Departure',volw:'Adults',kind:'Children',middel:'What are you camping with?',kies:'Choose',lengte:'Total length (m)',tl:'Tent length (m)',tb:'Tent width (m)',lh:'From the tip of the drawbar or the nose to the rear.',th:'The largest size of your tent, without guy ropes.',mail:'Email address',
+  aank:'Arrival',vertr:'Departure',volw:'Adults',kind:'Children',middel:'What are you camping with?',kies:'Choose',lengte:'Total length (m)',tl:'Length (m)',tb:'Width (m)',lh:'From the tip of the drawbar or the nose to the rear.',th:'Fully set up, including the awning, without guy lines.',mail:'Email address',
   priv:'You may use my details to let me know, as described in the {privacy}.',privacy:'privacy statement',nieuw:'(opens in a new window)',knop:'Put me on the list',bezig:'One moment…',klaarK:'You are on the list!',klaar:'You will get an email with your details shortly. The link in it also lets you unsubscribe. Nothing received? Check your spam folder.',nog:'Add another period',
   m:{tent:'Tent',camper:'Motorhome',caravan:'Caravan',daktent:'Roof tent',vouwwagen:'Trailer tent'},
-  f:{periode_ongeldig:'Choose an arrival and a later departure date.',reservelijst_te_laat:'This is no longer possible for today. Feel free to call or message us.',te_lang:'This period is too long to book online. Please email us.',personen_volw:'Choose the number of adults.',personen_kind:'Choose the number of children.',personen_max:'That is too many people for one pitch.',personen_geen:'Choose the number of adults.',reservelijst_middel:'Choose what you are camping with.',reservelijst_lengte:'Enter the length in metres. For example 6.5.',tentmaat_ontbreekt:'Enter the length and width of your tent in metres. For example 4.5.',email_ongeldig:'Please check your email address.',akkoord_nodig:'Please tick that we may use your details.',
+  f:{periode_ongeldig:'Choose an arrival and a later departure date.',reservelijst_te_laat:'This is no longer possible for today. Feel free to call or message us.',te_lang:'This period is too long to book online. Please email us.',personen_volw:'Choose the number of adults.',personen_kind:'Choose the number of children.',personen_max:'That is too many people for one pitch.',personen_geen:'Choose the number of adults.',reservelijst_middel:'Choose what you are camping with.',reservelijst_lengte:'Enter the length in metres. For example 6.5.',tentmaat_ontbreekt:'Enter the length and width in metres. For example 4.5.',email_ongeldig:'Please check your email address.',akkoord_nodig:'Please tick that we may use your details.',
    reservelijst_past_niet:'Unfortunately this does not fit on any of our pitches. Email us and we will think along.',reservelijst_vrij:'Good news: a pitch that fits is free right now! Search above with these dates and book straight away.',reservelijst_max:'You are already on the list three times. Unsubscribe from one first with the link in your email.',te_vaak:'That was a lot in a row. Please try again in fifteen minutes.',reservelijst_uit:'The waiting list is not active at the moment.',gesloten:'We are (partly) closed during this period.',regel:'This period cannot be booked. Choose other dates or a longer stay.',fout:'That didn\'t work. Please try again shortly.'}},
  de:{kop:'Kein Platz frei? Tragen Sie sich in die Warteliste ein',open:'Nichts frei an Ihren Daten? Tragen Sie sich in die Warteliste ein',uitleg:'Wird ein passender Platz frei, bekommen Sie sofort eine E-Mail und wir halten den Platz {duur} für Sie frei. Sie gehen keine Verpflichtung ein.',
-  aank:'Anreise',vertr:'Abreise',volw:'Erwachsene',kind:'Kinder',middel:'Womit campen Sie?',kies:'Wählen',lengte:'Gesamtlänge (m)',tl:'Länge des Zelts (m)',tb:'Breite des Zelts (m)',lh:'Von der Deichselspitze oder der Front bis zum Heck.',th:'Das größte Maß Ihres Zelts, ohne Abspannleinen.',mail:'E-Mail-Adresse',
+  aank:'Anreise',vertr:'Abreise',volw:'Erwachsene',kind:'Kinder',middel:'Womit campen Sie?',kies:'Wählen',lengte:'Gesamtlänge (m)',tl:'Länge (m)',tb:'Breite (m)',lh:'Von der Deichselspitze oder der Front bis zum Heck.',th:'Vollständig aufgebaut, mit Vordach, ohne Abspannleinen.',mail:'E-Mail-Adresse',
   priv:'Sie dürfen meine Daten verwenden, um mich zu benachrichtigen, wie in der {privacy} beschrieben.',privacy:'Datenschutzerklärung',nieuw:'(öffnet ein neues Fenster)',knop:'Auf die Liste setzen',bezig:'Einen Moment…',klaarK:'Sie stehen auf der Liste!',klaar:'Sie bekommen gleich eine E-Mail mit Ihren Daten. Mit dem Link darin können Sie sich auch wieder austragen. Nichts erhalten? Schauen Sie in Ihren Spam-Ordner.',nog:'Weiteren Zeitraum hinzufügen',
   m:{tent:'Zelt',camper:'Wohnmobil',caravan:'Wohnwagen',daktent:'Dachzelt',vouwwagen:'Faltcaravan'},
-  f:{periode_ongeldig:'Wählen Sie eine Anreise und eine spätere Abreise.',reservelijst_te_laat:'Für heute geht das nicht mehr. Rufen Sie uns gern an oder schreiben Sie uns.',te_lang:'Dieser Zeitraum ist zu lang für eine Online-Buchung. Schreiben Sie uns bitte.',personen_volw:'Wählen Sie die Anzahl der Erwachsenen.',personen_kind:'Wählen Sie die Anzahl der Kinder.',personen_max:'Das sind zu viele Personen für einen Platz.',personen_geen:'Wählen Sie die Anzahl der Erwachsenen.',reservelijst_middel:'Wählen Sie, womit Sie campen.',reservelijst_lengte:'Geben Sie die Länge in Metern an. Zum Beispiel 6,5.',tentmaat_ontbreekt:'Geben Sie Länge und Breite Ihres Zelts in Metern an. Zum Beispiel 4,5.',email_ongeldig:'Prüfen Sie bitte Ihre E-Mail-Adresse.',akkoord_nodig:'Kreuzen Sie bitte an, dass wir Ihre Daten verwenden dürfen.',
+  f:{periode_ongeldig:'Wählen Sie eine Anreise und eine spätere Abreise.',reservelijst_te_laat:'Für heute geht das nicht mehr. Rufen Sie uns gern an oder schreiben Sie uns.',te_lang:'Dieser Zeitraum ist zu lang für eine Online-Buchung. Schreiben Sie uns bitte.',personen_volw:'Wählen Sie die Anzahl der Erwachsenen.',personen_kind:'Wählen Sie die Anzahl der Kinder.',personen_max:'Das sind zu viele Personen für einen Platz.',personen_geen:'Wählen Sie die Anzahl der Erwachsenen.',reservelijst_middel:'Wählen Sie, womit Sie campen.',reservelijst_lengte:'Geben Sie die Länge in Metern an. Zum Beispiel 6,5.',tentmaat_ontbreekt:'Geben Sie Länge und Breite in Metern an. Zum Beispiel 4,5.',email_ongeldig:'Prüfen Sie bitte Ihre E-Mail-Adresse.',akkoord_nodig:'Kreuzen Sie bitte an, dass wir Ihre Daten verwenden dürfen.',
    reservelijst_past_niet:'Das passt leider auf keinen unserer Plätze. Schreiben Sie uns, wir überlegen gern mit.',reservelijst_vrij:'Gute Nachricht: Ein passender Platz ist gerade frei! Suchen Sie oben mit diesen Daten und buchen Sie gleich.',reservelijst_max:'Sie stehen schon dreimal auf der Liste. Tragen Sie sich zuerst mit dem Link in Ihrer E-Mail aus.',te_vaak:'Das waren viele Versuche hintereinander. Versuchen Sie es in einer Viertelstunde noch einmal.',reservelijst_uit:'Die Warteliste ist im Moment nicht aktiv.',gesloten:'In diesem Zeitraum haben wir (teilweise) geschlossen.',regel:'Dieser Zeitraum ist nicht buchbar. Wählen Sie andere Daten oder einen längeren Aufenthalt.',fout:'Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.'}}
 };
 var DUUR={nl:['twee uur','uur','uur','minuten'],fr:['deux heures','heure','heures','minutes'],en:['two hours','hour','hours','minutes'],de:['zwei Stunden','Stunde','Stunden','Minuten']};
 function duur(m,l){var d=DUUR[l]||DUUR.en;return m===120?d[0]:m%60?m+' '+d[3]:m/60+' '+(m===60?d[1]:d[2])}
-var PRIV={nl:'/privacy',fr:'/fr/confidentialite',en:'/en/privacy',de:'/de/datenschutz'},LEN=['camper','caravan'],
+var PRIV={nl:'/privacy',fr:'/fr/confidentialite',en:'/en/privacy',de:'/de/datenschutz'},LEN=['camper','caravan'],MAAT=['tent','daktent','vouwwagen'],
  VELD={periode_ongeldig:'aankomst',reservelijst_te_laat:'aankomst',te_lang:'vertrek',personen_volw:'volwassenen',personen_geen:'volwassenen',personen_max:'volwassenen',personen_kind:'kinderen',reservelijst_middel:'kampeermiddel',reservelijst_lengte:'lengte',tentmaat_ontbreekt:'tent_lengte',email_ongeldig:'email',akkoord_nodig:'akkoord'};
 var CSS='.tdw-rl{margin:18px 0 0;color:#1d2b22;font:inherit;text-align:left}.tdw-rl *{box-sizing:border-box}.tdw-rl [hidden]{display:none!important}.tdw-rl .rl-k{border:1px solid #bed9c1;background:#f6faf6;border-radius:12px;padding:16px 18px}'+
  '.tdw-rl h3{margin:0 0 6px;font-size:1.1rem;line-height:1.3;color:#1f693e}.tdw-rl p{margin:0 0 12px}.tdw-rl .rl-l{background:none;border:0;padding:10px 0;min-height:44px;font:inherit;font-weight:600;color:#1f693e;text-decoration:underline;cursor:pointer;text-align:left}'+
@@ -654,7 +654,7 @@ function maak(na,o){
   f.addEventListener('input',function(e){zelf[e.target.name]=1;e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby')});
   f.addEventListener('change',function(e){if(e.target.name==='kampeermiddel')velden();if(e.target.name==='aankomst'&&e.target.value)q('vertrek').min=dagNa(1,e.target.value)});
   f.onsubmit=function(e){e.preventDefault();stuur(f)}}
- function velden(){var m=q('kampeermiddel').value;[].forEach.call(el.querySelectorAll('[data-v]'),function(x){x.hidden=x.getAttribute('data-v')==='tent'?m!=='tent':LEN.indexOf(m)<0})}
+ function velden(){var m=q('kampeermiddel').value;[].forEach.call(el.querySelectorAll('[data-v]'),function(x){x.hidden=x.getAttribute('data-v')==='tent'?MAAT.indexOf(m)<0:LEN.indexOf(m)<0})}
  /* wat het boekvenster al weet, overnemen; nooit over iets heen dat de gast hier zelf invulde */
  function vul(){if(!q('aankomst'))return;['aankomst','vertrek','volwassenen','kinderen','kampeermiddel','lengte','tent_lengte','tent_breedte'].forEach(function(n){var v=laatst[n];if(zelf[n]||v==null||v==='')return;
    q(n).value=/lengte|breedte/.test(n)&&o.taal!=='en'?String(v).replace('.',','):v});if(q('aankomst').value)q('vertrek').min=dagNa(1,q('aankomst').value);velden()}
@@ -662,9 +662,9 @@ function maak(na,o){
    var v=VELD[code]&&q(VELD[code]);if(v){v.setAttribute('aria-invalid','true');v.setAttribute('aria-describedby',id);v.focus()}}
  function stuur(f){
   var b=f.querySelector('.rl-b'),g=function(n){return q(n).value.trim()},m=g('kampeermiddel'),d={taal:o.taal,aankomst:g('aankomst'),vertrek:g('vertrek'),volwassenen:g('volwassenen')===''?'':+g('volwassenen'),kinderen:g('kinderen')===''?'':+g('kinderen'),kampeermiddel:m,email:g('email'),akkoord_privacy:q('akkoord').checked,website:g('website')};
-  if(m==='tent'){d.tent_lengte=g('tent_lengte');d.tent_breedte=g('tent_breedte');if(laatst.accommodatie_id)d.accommodatie_id=laatst.accommodatie_id}else if(LEN.indexOf(m)>=0)d.lengte=g('lengte');
+  if(MAAT.indexOf(m)>=0){d.tent_lengte=g('tent_lengte');d.tent_breedte=g('tent_breedte');if(m==='tent'&&laatst.accommodatie_id)d.accommodatie_id=laatst.accommodatie_id}else if(LEN.indexOf(m)>=0)d.lengte=g('lengte');
   document.getElementById(id).hidden=true;
-  var c=!d.aankomst||!d.vertrek||d.vertrek<=d.aankomst?'periode_ongeldig':d.volwassenen===''?'personen_volw':!m?'reservelijst_middel':LEN.indexOf(m)>=0&&!d.lengte?'reservelijst_lengte':m==='tent'&&(!d.tent_lengte||!d.tent_breedte)?'tentmaat_ontbreekt':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)?'email_ongeldig':!d.akkoord_privacy?'akkoord_nodig':'';
+  var c=!d.aankomst||!d.vertrek||d.vertrek<=d.aankomst?'periode_ongeldig':d.volwassenen===''?'personen_volw':!m?'reservelijst_middel':LEN.indexOf(m)>=0&&!d.lengte?'reservelijst_lengte':MAAT.indexOf(m)>=0&&(!d.tent_lengte||!d.tent_breedte)?'tentmaat_ontbreekt':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)?'email_ongeldig':!d.akkoord_privacy?'akkoord_nodig':'';
   if(c)return meld(c);
   b.disabled=true;b.textContent=T.bezig;
   fetch((o.api||'/boek/api')+'/reservelijst',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
@@ -840,7 +840,7 @@ var MAX_VOLW=6,MAX_KIND=5,MAX_HOND=2;
 /* ---------- extra teksten (eigen systeem) ---------- */
 var EX={
  nl:{pers:'Volwassenen {a} · kinderen {k}',regel:'Op deze data kun je online niet boeken, bijvoorbeeld door een minimumverblijf. Kies andere data of mail ons op info@trodoway.be.',adults:'Volwassenen (13+)',children:'Kinderen (0-12, ook baby’s)',fVolw:'Kies het aantal volwassenen (minstens 1).',fKind:'Kies het aantal kinderen (0 als er geen kinderen meegaan).',
-  tentH:'Afmetingen van je tent (m)',tentL:'Lengte',tentB:'Breedte',tentHint:'Meet inclusief luifel, zonder scheerlijnen.',tentNodig:'Vul de lengte en de breedte van je tent in.',tentFout:'Vul voor de lengte en de breedte een getal in meter in tussen 0,5 en 20, bijvoorbeeld 4,5.',
+  tentH:'Afmetingen van je tent (m)',tentL:'Lengte',tentB:'Breedte',tentHint:'Meet inclusief luifel, zonder scheerlijnen.',uitHint:'Meet uitgeklapt, inclusief luifel, zonder scheerlijnen.',tentNodig:'Vul de lengte en de breedte van je tent in.',tentFout:'Vul voor de lengte en de breedte een getal in meter in tussen 0,5 en 20, bijvoorbeeld 4,5.',
   keuzeH:'Waar wil je staan?',wijKiezen:'Wij kiezen de plek voor je. Geen toeslag.',voorVerblijf:'voor {n}',kies_tentplek:'Kies tentplek',kies_kampeerplek:'Kies kampeerplek',zelfH:'Zelf een plek kiezen',zelfTxt:'Je ziet op de kaart tentplekken en kampeerplekken waar je tent op past.',zelfKnop:'Naar de kaart',
   kleinWeg1:'1 vrije plek is te klein voor je tent van {t}. Die laten we niet zien.',kleinWeg:'{n} vrije plekken zijn te klein voor je tent van {t}. Die laten we niet zien.',tentGroot:'Voor een tent van {t} hebben we online geen vrije plek die groot genoeg is op deze data. Probeer andere data of mail ons op info@trodoway.be, dan kijken we samen wat kan.',
   alleenKampeer:'Met een caravan, camper, vouwwagen of daktent sta je op een kampeerplek. Tentplekken zijn niet bereikbaar met een voertuig of aanhanger en alleen voor tenten.',
@@ -858,7 +858,7 @@ var EX={
   klaarH:'Bedankt, je aanvraag {n} is verstuurd.',klaarT:'Dit is nog geen definitieve boeking. We laten zo snel mogelijk weten of we een plek hebben die bij jullie past; daarna krijg je een betaallink per e-mail.',bekijk:'Bekijk je aanvraag',
   mijn:'Je bent ingelogd via Mijn verblijf: we vulden je gegevens al in.',weg:'Deze plek is intussen niet meer vrij. Kies een andere plek of laat ons kiezen.',nietOnline:'Niet beschikbaar',kiesAantal:'Kies…'},
  fr:{pers:'Adultes {a} · enfants {k}',regel:'Ces dates ne sont pas réservables en ligne, par exemple à cause d’une durée minimale de séjour. Choisis d’autres dates ou écris-nous à info@trodoway.be.',adults:'Adultes (13+)',children:'Enfants (0-12, bébés compris)',fVolw:'Choisis le nombre d’adultes (au moins 1).',fKind:'Choisis le nombre d’enfants (0 s’il n’y en a pas).',
-  tentH:'Dimensions de ta tente (m)',tentL:'Longueur',tentB:'Largeur',tentHint:'Mesure avec l’auvent, sans les haubans.',tentNodig:'Indique la longueur et la largeur de ta tente.',tentFout:'Indique la longueur et la largeur en mètres, entre 0,5 et 20, par exemple 4,5.',
+  tentH:'Dimensions de ta tente (m)',tentL:'Longueur',tentB:'Largeur',tentHint:'Mesure avec l’auvent, sans les haubans.',uitHint:'Mesure une fois dépliée, avec l’auvent, sans les haubans.',tentNodig:'Indique la longueur et la largeur de ta tente.',tentFout:'Indique la longueur et la largeur en mètres, entre 0,5 et 20, par exemple 4,5.',
   keuzeH:'Où veux-tu t’installer?',wijKiezen:'Nous choisissons l’emplacement pour toi. Sans supplément.',voorVerblijf:'pour {n}',kies_tentplek:'Choisir un emplacement tente',kies_kampeerplek:'Choisir un emplacement camping',zelfH:'Choisir toi-même un emplacement',zelfTxt:'Sur le plan, tu vois les emplacements tente et camping assez grands pour ta tente.',zelfKnop:'Vers le plan',
   kleinWeg1:'1 emplacement libre est trop petit pour ta tente de {t}. Nous ne l’affichons pas.',kleinWeg:'{n} emplacements libres sont trop petits pour ta tente de {t}. Nous ne les affichons pas.',tentGroot:'Pour une tente de {t}, nous n’avons pas d’emplacement libre assez grand en ligne à ces dates. Essaie d’autres dates ou écris-nous à info@trodoway.be, nous chercherons ensemble.',
   alleenKampeer:'Avec une caravane, un camping-car, une tente-remorque ou une tente de toit, tu es sur un emplacement camping. Les emplacements tente ne sont pas accessibles avec un véhicule ou une remorque et sont réservés aux tentes.',
@@ -876,7 +876,7 @@ var EX={
   klaarH:'Merci, ta demande {n} est envoyée.',klaarT:'Ce n’est pas encore une réservation définitive. Nous te dirons dès que possible si nous avons un emplacement qui te convient; tu recevras ensuite un lien de paiement par e-mail.',bekijk:'Voir ta demande',
   mijn:'Tu es connecté via Mon séjour: nous avons déjà rempli tes coordonnées.',weg:'Cet emplacement n’est entre-temps plus libre. Choisis-en un autre ou laisse-nous choisir.',nietOnline:'Indisponible',kiesAantal:'Choisir…'},
  en:{pers:'Adults {a} · children {k}',regel:'These dates can’t be booked online, for example because of a minimum stay. Choose other dates or email us at info@trodoway.be.',adults:'Adults (13+)',children:'Children (0-12, incl. babies)',fVolw:'Choose the number of adults (at least 1).',fKind:'Choose the number of children (0 if no children are coming).',
-  tentH:'Size of your tent (m)',tentL:'Length',tentB:'Width',tentHint:'Measure including the awning, without guy lines.',tentNodig:'Enter the length and width of your tent.',tentFout:'Enter the length and width in metres, between 0.5 and 20, for example 4.5.',
+  tentH:'Size of your tent (m)',tentL:'Length',tentB:'Width',tentHint:'Measure including the awning, without guy lines.',uitHint:'Measure when unfolded, including the awning, without guy lines.',tentNodig:'Enter the length and width of your tent.',tentFout:'Enter the length and width in metres, between 0.5 and 20, for example 4.5.',
   keuzeH:'Where would you like to stay?',wijKiezen:'We pick the pitch for you. No surcharge.',voorVerblijf:'for {n}',kies_tentplek:'Choose tent pitch',kies_kampeerplek:'Choose camping pitch',zelfH:'Choose a pitch yourself',zelfTxt:'On the map you see the tent pitches and camping pitches your tent fits on.',zelfKnop:'Go to the map',
   kleinWeg1:'1 free pitch is too small for your tent of {t}. We don’t show it.',kleinWeg:'{n} free pitches are too small for your tent of {t}. We don’t show them.',tentGroot:'For a tent of {t} we have no free pitch online that is large enough on these dates. Try other dates or email us at info@trodoway.be and we’ll look at it together.',
   alleenKampeer:'With a caravan, campervan, folding trailer or rooftop tent you stay on a camping pitch. Tent pitches can’t be reached with a vehicle or trailer and are for tents only.',
@@ -894,7 +894,7 @@ var EX={
   klaarH:'Thank you, your request {n} has been sent.',klaarT:'This is not a final booking yet. We’ll let you know as soon as possible whether we have a pitch that suits you; then you’ll receive a payment link by e-mail.',bekijk:'View your request',
   mijn:'You’re logged in via My stay: we’ve filled in your details.',weg:'This pitch is no longer free. Choose another pitch or let us choose.',nietOnline:'Not available',kiesAantal:'Choose…'},
  de:{pers:'Erwachsene {a} · Kinder {k}',regel:'Diese Daten sind online nicht buchbar, zum Beispiel wegen einer Mindestaufenthaltsdauer. Wählen Sie andere Daten oder schreiben Sie uns an info@trodoway.be.',adults:'Erwachsene (13+)',children:'Kinder (0-12, inkl. Babys)',fVolw:'Bitte wählen Sie die Anzahl der Erwachsenen (mindestens 1).',fKind:'Bitte wählen Sie die Anzahl der Kinder (0, wenn keine Kinder mitkommen).',
-  tentH:'Maße Ihres Zeltes (m)',tentL:'Länge',tentB:'Breite',tentHint:'Bitte mit Vordach messen, ohne Abspannleinen.',tentNodig:'Bitte geben Sie Länge und Breite Ihres Zeltes ein.',tentFout:'Bitte geben Sie Länge und Breite in Metern ein, zwischen 0,5 und 20, zum Beispiel 4,5.',
+  tentH:'Maße Ihres Zeltes (m)',tentL:'Länge',tentB:'Breite',tentHint:'Bitte mit Vordach messen, ohne Abspannleinen.',uitHint:'Bitte aufgeklappt messen, mit Vordach, ohne Abspannleinen.',tentNodig:'Bitte geben Sie Länge und Breite Ihres Zeltes ein.',tentFout:'Bitte geben Sie Länge und Breite in Metern ein, zwischen 0,5 und 20, zum Beispiel 4,5.',
   keuzeH:'Wo möchten Sie stehen?',wijKiezen:'Wir wählen den Platz für Sie. Ohne Aufpreis.',voorVerblijf:'für {n}',kies_tentplek:'Zeltplatz wählen',kies_kampeerplek:'Stellplatz wählen',zelfH:'Platz selbst auswählen',zelfTxt:'Auf der Karte sehen Sie Zeltplätze und Stellplätze, auf die Ihr Zelt passt.',zelfKnop:'Zur Karte',
   kleinWeg1:'1 freier Platz ist zu klein für Ihr Zelt von {t}. Wir zeigen ihn nicht an.',kleinWeg:'{n} freie Plätze sind zu klein für Ihr Zelt von {t}. Wir zeigen sie nicht an.',tentGroot:'Für ein Zelt von {t} haben wir online an diesen Daten keinen freien Platz, der groß genug ist. Probieren Sie andere Daten oder schreiben Sie uns an info@trodoway.be, dann schauen wir gemeinsam.',
   alleenKampeer:'Mit Wohnwagen, Wohnmobil, Faltcaravan oder Dachzelt stehen Sie auf einem Stellplatz. Zeltplätze sind mit Fahrzeug oder Anhänger nicht erreichbar und nur für Zelte.',
@@ -999,7 +999,7 @@ function meldTekst(m){if(!m||!m.code)return null;var c=m.code;
   if(c==='personen_volw')return X.fVolw;if(c==='personen_kind')return X.fKind;if(c==='vol')return X.vol;if(c==='plek_net_bezet')return X.weg;
   if(c==='postcode_ontbreekt')return X.fPc;if(c==='plaats_ontbreekt')return X.fPlaats;if(c==='adres_bedrijf_ontbreekt')return X.fBedrijf;
   if(c==='accommodatie_onbekend')c='accommodatie_niet_online';if(/^voucher_(onbekend|ongeldig)$/.test(c))return X.vfout;if(c==='ongeldige_aanvraag')return T.err;
-  var s=MT[c];if(!s)return null;
+  var s=MT[c];if(!s)return null;if(/^tent/.test(c))s=mw(s);
   var d=m.datum||(m.datums&&m.datums.map(datum).join(', '));
   return s.replace('{n}',m.nachten!=null?m.nachten:m.dagen!=null?m.dagen:m.aantal!=null?m.aantal:'').replace('{d}',m.datum?datum(m.datum):d||'')
     .replace('{pl}',m.plek_lengte!=null?num(m.plek_lengte):'').replace('{l}',m.lengte!=null?num(m.lengte):'').replace('{p}',m.plek||'').replace('{t}',m.tent_lengte!=null?maatTekst(m.tent_lengte,m.tent_breedte):tentTekst())}
@@ -1061,23 +1061,33 @@ var S={view:'search',arrival:'',departure:'',adults:null,children:0,equip:'',len
   var a=Q.get('aankomst')||'',d=Q.get('vertrek')||'',e=Q.get('kampeermiddel')||'',l=Q.get('lengte')||'',v=Q.get('volwassenen'),k=Q.get('kinderen');
   if(/^\d{4}-\d{2}-\d{2}$/.test(a)&&a>=today())S.arrival=a;if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>S.arrival)S.departure=d;
   if(E_ORDER.indexOf(e)>=0)S.equip=e;if(parseFloat(l))S.len=String(parseFloat(l));
-  if(S.equip==='tent'){S.tl=tentVeld(Q.get('tentlengte'));S.tb=tentVeld(Q.get('tentbreedte'))}
+  if(S.equip==='tent'||S.equip==='rooftop'||S.equip==='folding'){S.tl=tentVeld(Q.get('tentlengte'));S.tb=tentVeld(Q.get('tentbreedte'))}
   if(v&&/^\d+$/.test(v)&&+v>=1&&+v<=MAX_VOLW)S.adults=+v;if(k!=null&&/^\d+$/.test(k)&&+k<=MAX_KIND)S.children=+k;
   S.mijn=Q.get('mijn')==='1'})();
 
 /* ---------- plekken uit Plekkenbeheer (plekken.json): tags voor "past het?" ---------- */
 function loadPk(){fetch(PLEK_DATA+'plekken.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d)return;S.pk={};(d.plekken||[]).forEach(function(p){if(p.ccId)S.pk[String(p.ccId)]=p});if(S.results)render()}).catch(function(){})}
-/* ---------- tentmaat: lengte x breedte in meter (0,5 tot 20), inclusief luifel, zonder scheerlijnen ---------- */
+/* ---------- tentmaat: lengte x breedte in meter (0,5 tot 20), inclusief luifel, zonder scheerlijnen.
+   Sinds 23-12-2026 (wens Daniël en Sabine) ook verplicht bij een vouwwagen en een daktent: zelfde velden en regels, met de eigen naam in de tekst. ---------- */
+var MAAT={tent:1,rooftop:1,folding:1};
+function metMaat(){return!!MAAT[S.equip]}
+var MW={nl:[['je tent','je {m}'],['een tent','een {m}'],{rooftop:'daktent',folding:'vouwwagen'}],
+  fr:[['ta tente','ta {m}'],['une tente','une {m}'],{rooftop:'tente de toit',folding:'caravane pliante'}],
+  en:[['your tent','your {m}'],['a tent','a {m}'],{rooftop:'roof tent',folding:'trailer tent'}],
+  de:{rooftop:[['Ihres Zeltes','Ihres Dachzeltes'],['Ihr Zelt','Ihr Dachzelt'],['ein Zelt','ein Dachzelt']],folding:[['Ihres Zeltes','Ihres Faltcaravans'],['Ihr Zelt','Ihren Faltcaravan'],['ein Zelt','einen Faltcaravan']]}};
+// tenttekst voor een vouwwagen of daktent: "je tent" wordt "je vouwwagen" (DE met naamval); bij een tent ongewijzigd
+function mw(s){if(S.equip!=='rooftop'&&S.equip!=='folding')return s;var w=MW[lang]||MW.en,r=lang==='de'?w[S.equip]:w.slice(0,2).map(function(x){return[x[0],x[1].replace('{m}',w[2][S.equip])]});
+  return r.reduce(function(t,x){return t.split(x[0]).join(x[1])},String(s))}
 function maatGetal(x){var s=String(x==null?'':x).trim().replace(',','.'),v=Number(s);return/^\d{1,2}(\.\d{1,2})?$/.test(s)&&v>=0.5&&v<=20?v:0}
 function tentVeld(x){var v=maatGetal(x);return v?getal(v):''}
 function getal(v){return Number(v).toLocaleString(lang,{maximumFractionDigits:2})}
 function maatTekst(a,b){return getal(a)+' × '+getal(b)+' m'}
-function tent(){if(S.equip!=='tent')return null;var l=maatGetal(S.tl),b=maatGetal(S.tb);return l&&b?{l:l,b:b}:null}
+function tent(){if(!metMaat())return null;var l=maatGetal(S.tl),b=maatGetal(S.tb);return l&&b?{l:l,b:b}:null}
 function tentTekst(){var m=tent();return m?maatTekst(m.l,m.b):''}
 // '' = in orde; anders wat er nog ontbreekt of niet klopt
-function tentNodig(){if(S.equip!=='tent'||tent())return'';
-  return[S.tl,S.tb].some(function(x){return String(x).trim()&&!maatGetal(x)})?X.tentFout:X.tentNodig}
+function tentNodig(){if(!metMaat()||tent())return'';
+  return[S.tl,S.tb].some(function(x){return String(x).trim()&&!maatGetal(x)})?X.tentFout:mw(X.tentNodig)}
 // past de tent op een plek met deze maat ("10x8", "6x4+5x4.5" = in één van de delen)? Draaien mag; zonder maat: ja (wij kijken het na)
 function tentPast(maat,m){var v=String(maat||'').match(/\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?/gi);if(!v)return true;
   var a=Math.max(m.l,m.b),b=Math.min(m.l,m.b);return v.some(function(x){var d=x.replace(/,/g,'.').split(/[x×]/i).map(Number);return a<=Math.max(d[0],d[1])&&b<=Math.min(d[0],d[1])})}
@@ -1089,7 +1099,7 @@ function guestLen(){var v=parseFloat(String(S.len).replace(',','.'));return isFi
 function fitsPlek(id){var p=S.pk&&S.pk[String(id)];if(!p||!S.equip)return true;var tags=(p.tags||[]).map(Number);
   if(tags.indexOf(EQUIP[S.equip])<0)return false;if(VEHICLE[S.equip]&&tags.indexOf(NO_CAR)>=0)return false;
   if(NEEDS_LEN[S.equip]){var m=0;tags.forEach(function(x){if(LEN_TAGS[x]>m)m=LEN_TAGS[x]});if(!m)return false;if(guestLen()&&guestLen()>m+1e-9)return false}
-  if(S.equip==='tent'&&(teKlein()||[]).indexOf(String(id))>=0)return false;
+  if(metMaat()&&(teKlein()||[]).indexOf(String(id))>=0)return false;
   return true}
 function accFits(a){return!a.middelen||a.middelen.indexOf(MIDDEL[S.equip])>=0}
 function cands(){return(S.results&&S.results.accommodaties||[]).filter(function(a){return a.ok&&accFits(a)&&a.plekken.some(function(p){return fitsPlek(p.id)})})}
@@ -1099,7 +1109,7 @@ function feeAmt(){var l=(S.results&&S.results.accommodaties)||[];for(var i=0;i<l
 function feeStr(){var a=feeAmt();return a?eur(a):''}
 
 /* ---------- zoeken ---------- */
-function vraag(){var v=vraagBasis(),m=tent();if(S.equip==='tent'){v.kampeermiddel=MIDDEL.tent;v.tent_lengte=m?m.l:null;v.tent_breedte=m?m.b:null}return v}
+function vraag(){var v=vraagBasis(),m=tent();if(metMaat()){v.kampeermiddel=MIDDEL[S.equip];v.tent_lengte=m?m.l:null;v.tent_breedte=m?m.b:null}return v}
 function vraagBasis(){return{aankomst:S.arrival,vertrek:S.departure,volwassenen:S.adults,kinderen:S.children,hond:S.dogs,bijzettentje:!!S.xtent,taal:lang,opties:EXTRAS_AAN?S.opties:undefined}}
 function need(){if(S.busy||S.results||S.error)return'';
   if(S.adults==null)return X.fVolw;if(S.children==null)return X.fKind;
@@ -1115,7 +1125,7 @@ function fouten1(){var f={};
 function toon1(k){return S.toon1||!!S.raak1[k]}
 // een veld verder in de balk ingevuld = alles ervoor is "aangeraakt" (dan tonen we wat daar nog ontbreekt)
 function raakTot1(k){var i=ORDE1.indexOf(k);for(var j=0;j<=i;j++)S.raak1[ORDE1[j]]=true}
-function lab1(k){return{volw:X.adults,kind:X.children,data:X.datesLab,equip:T.equip,len:T.len,tent:X.tentH}[k]||k}
+function lab1(k){return{volw:X.adults,kind:X.children,data:X.datesLab,equip:T.equip,len:T.len,tent:mw(X.tentH)}[k]||k}
 function id1(k){return k==='data'?(S.nativeDates||!S.picker?'tdw-arr':'tdw-dates-slot'):k==='tent'?(maatGetal(S.tl)?'tdw-tb':'tdw-tl'):'tdw-'+k}
 function melding1(k){var f=toon1(k)?fouten1()[k]:'';return'<div class="tdw-melding" id="tdw-f-'+k+'"'+(f?'':' hidden')+'>'+esc(f||'')+'</div>'}
 function fout1Attr(k){return toon1(k)&&fouten1()[k]?' data-fout="1"':''}
@@ -1193,8 +1203,8 @@ function searchBar(){
     E_ORDER.map(function(k){return'<option value="'+k+'"'+(S.equip===k?' selected':'')+'>'+esc(eName(k))+'</option>'}).join('')+'</select>'+melding1('equip')+'</div>';
   if(NEEDS_LEN[S.equip])h+='<div class="tdw-f"'+fout1Attr('len')+'><label for="tdw-len">'+esc(T.len)+ster()+'</label><input id="tdw-len" type="number" inputmode="decimal" min="2" max="15" step="0.1" required'+aria1('len')+' value="'+esc(S.len)+'">'+
     (S.equip==='caravan'?'<div class="tdw-hint">'+esc(T.lenHint)+'</div>':'')+melding1('len')+'</div>';
-  if(S.equip==='tent')h+='<div class="tdw-f tdw-f-tent" role="group" aria-labelledby="tdw-tent-h"'+fout1Attr('tent')+'><span class="tdw-tent-h" id="tdw-tent-h">'+esc(X.tentH)+ster()+'</span><div class="tdw-tent">'+
-    tentIn('tdw-tl',X.tentL,S.tl)+'<span class="tdw-tent-x" aria-hidden="true">×</span>'+tentIn('tdw-tb',X.tentB,S.tb)+'</div><div class="tdw-hint" id="tdw-tent-hint">'+esc(X.tentHint)+'</div>'+melding1('tent')+'</div>';
+  if(metMaat())h+='<div class="tdw-f tdw-f-tent" role="group" aria-labelledby="tdw-tent-h"'+fout1Attr('tent')+'><span class="tdw-tent-h" id="tdw-tent-h">'+esc(mw(X.tentH))+ster()+'</span><div class="tdw-tent">'+
+    tentIn('tdw-tl',X.tentL,S.tl)+'<span class="tdw-tent-x" aria-hidden="true">×</span>'+tentIn('tdw-tb',X.tentB,S.tb)+'</div><div class="tdw-hint" id="tdw-tent-hint">'+esc(S.equip==='tent'?X.tentHint:X.uitHint)+'</div>'+melding1('tent')+'</div>';
   h+='</div>';
   if(S.adults!=null&&S.adults>=NAT_MIN)h+=natHtml();
   if(NEEDS_LEN[S.equip])h+='<p class="tdw-hint" style="font-size:.88rem;margin:8px 2px 0">'+esc(t('tooLong',num(MAX_LEN)))+'</p>';
@@ -1205,15 +1215,18 @@ function tentIn(id,lab,v){return'<div><label for="'+id+'">'+esc(lab)+'</label><i
   ((String(v).trim()||toon1('tent'))&&!maatGetal(v)?' aria-invalid="true"':'')+' value="'+esc(v)+'"></div>'}
 function choiceHtml(){
   if(S.equip==='tent'&&fitCount())return tentKeuze();
-  var n=fitCount();if(!n){if(tentTeGroot())return'<div class="tdw-err" role="status" style="margin-top:14px">'+esc(gf(X.tentGroot,{t:tentTekst()}))+'</div>';var rg=[],mt=[],mok=true;(S.results.accommodaties||[]).filter(accFits).forEach(function(a){(a.fouten||[]).forEach(function(f){if(f!=='vol'&&rg.indexOf(f)<0)rg.push(f)});
+  var n=fitCount();if(!n){if(tentTeGroot())return'<div class="tdw-err" role="status" style="margin-top:14px">'+esc(gf(mw(X.tentGroot),{t:tentTekst()}))+'</div>';var rg=[],mt=[],mok=true;(S.results.accommodaties||[]).filter(accFits).forEach(function(a){(a.fouten||[]).forEach(function(f){if(f!=='vol'&&rg.indexOf(f)<0)rg.push(f)});
       var x=meldTeksten(a.meldingen,true);if(x==null){if((a.fouten||[]).some(function(f){return f!=='vol'}))mok=false}else x.forEach(function(s){if(mt.indexOf(s)<0)mt.push(s)})});
     if(rg.length&&mok&&mt.length)return'<div class="tdw-err" style="margin-top:14px">'+esc(X.regel)+'<br>'+mt.map(esc).join('<br>')+'</div>';
     return rg.length?'<div class="tdw-err" style="margin-top:14px">'+esc(lang==='nl'?X.regel+' ('+rg.join('; ')+')':X.regel)+'</div>':'<p class="tdw-none">'+esc(T.none)+'</p>'}
   var fee=feeStr(),self=S.mode==='self',L=CHT();
-  return'<p class="tdw-count">'+esc(n===1?T.fit1:t('fit',n))+'</p><div class="tdw-choice">'+
+  return'<p class="tdw-count">'+esc(n===1?T.fit1:t('fit',n))+'</p>'+kleinHtml()+'<div class="tdw-choice">'+
     '<div class="tdw-ch'+(self?'':' tdw-on')+'"><button type="button" class="tdw-chh" data-mode="nopref" aria-pressed="'+!self+'"><strong>'+esc(T.nopref)+'</strong><span>'+esc(L.noprefTxt)+'</span></button>'+
       '<button type="button" class="tdw-btn" id="tdw-nopref">'+esc(L.go)+'</button></div>'+
     '<div class="tdw-ch'+(self?' tdw-on':'')+'"><button type="button" class="tdw-chh" data-mode="self" aria-pressed="'+self+'"><strong>'+esc(L.self)+'</strong><span>'+esc(fee?L.selfTxt.replace('{p}',fee):L.selfTxt0)+'</span></button></div></div>'}
+// hoeveel vrije plekken we weglaten omdat ze te klein zijn
+function kleinHtml(){var k=tent()?(S.results.accommodaties||[]).filter(accFits).reduce(function(s,a){return s+(a.te_klein||[]).length},0):0;
+  return k?'<p class="tdw-muted tdw-klein">'+esc(gf(mw(k===1?X.kleinWeg1:X.kleinWeg),{n:k,t:tentTekst()}))+'</p>':''}
 // geen plek, en bij minstens één type komt dat door de tentmaat (niet alleen doordat alles vol is of door een andere regel)
 function tentTeGroot(){if(!tent())return false;var l=(S.results.accommodaties||[]).filter(accFits),k=false;
   var ander=l.some(function(a){return(a.meldingen||[]).some(function(m){if(m.code==='tent_geen_plek'){k=true;return false}return m.code!=='vol'})});return k&&!ander}
@@ -1225,9 +1238,8 @@ function keuzeKaart(o){return'<div class="tdw-ch tdw-kk'+(o.aan?' tdw-on':'')+(o
   '<div class="tdw-kk-voet">'+(o.prijs||'')+(o.uit?'<p class="tdw-kk-reden" id="'+o.id+'-r">'+esc(o.uit)+'</p>':'')+
   '<button type="button" class="tdw-btn" id="'+o.id+'" '+o.data+(o.uit?' disabled aria-describedby="'+o.id+'-r"':' aria-describedby="'+o.id+'-h"')+'>'+esc(o.knop)+'</button></div></div>'}
 function tentKeuze(){
-  var l=(S.results.accommodaties||[]).filter(accFits).sort(function(a,b){return TYPE_ORDE.indexOf(a.type)-TYPE_ORDE.indexOf(b.type)}),fee=feeStr(),L=CHT(),nn=nightsBetween(S.arrival,S.departure),n=fitCount(),
-    k=l.reduce(function(s,a){return s+(a.te_klein||[]).length},0);
-  return'<p class="tdw-count" role="status">'+esc(n===1?T.fit1:t('fit',n))+'</p>'+(k?'<p class="tdw-muted tdw-klein">'+esc(gf(k===1?X.kleinWeg1:X.kleinWeg,{n:k,t:tentTekst()}))+'</p>':'')+
+  var l=(S.results.accommodaties||[]).filter(accFits).sort(function(a,b){return TYPE_ORDE.indexOf(a.type)-TYPE_ORDE.indexOf(b.type)}),fee=feeStr(),L=CHT(),nn=nightsBetween(S.arrival,S.departure),n=fitCount();
+  return'<p class="tdw-count" role="status">'+esc(n===1?T.fit1:t('fit',n))+'</p>'+kleinHtml()+
     '<h3 class="tdw-kk-kop">'+esc(X.keuzeH)+'</h3><div class="tdw-choice tdw-drie">'+l.map(function(a){var ok=a.ok&&a.plekken.some(function(p){return fitsPlek(p.id)});
       return keuzeKaart({id:'tdw-kies-'+a.type,kop:typeNaam(a),tekst:X.wijKiezen,extra:'<ul>'+(X['uitleg_'+a.type]||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>',
         prijs:ok?'<p class="tdw-kk-prijs"><strong>'+esc(eur(a.totaal))+'</strong> <span>'+esc(gf(X.voorVerblijf,{n:nn===1?T.night:t('nights',nn)}))+'</span></p>':'',uit:ok?'':redenDicht(a),data:'data-type="'+a.id+'"',knop:X['kies_'+a.type]||X.kies})}).join('')+
@@ -1364,7 +1376,7 @@ function render(){
     h+='<p class="tdw-legende">'+esc(X.legende).replace('*','<span class="tdw-ster">*</span>')+'</p>'+searchBar();
     if(T.info.power)h+='<p class="tdw-power"><span aria-hidden="true">⚡</span> '+esc(T.info.power.line)+' <button type="button" class="tdw-link" data-info="power">'+esc(T.info.power.link)+'</button></p>';
     h+='<div id="tdw-uit">';
-    if(S.error)h+='<div class="tdw-err"'+(S.equip==='tent'?' role="alert"':'')+' style="margin-top:14px">'+esc(S.error)+'</div>';
+    if(S.error)h+='<div class="tdw-err"'+(metMaat()?' role="alert"':'')+' style="margin-top:14px">'+esc(S.error)+'</div>';
     if(S.busy)h+='<p class="tdw-muted" style="margin-top:14px">'+esc(T.load)+'</p>';
     if(S.results)h+=choiceHtml();
     h+='</div>';
@@ -1475,7 +1487,7 @@ root.addEventListener('change',function(e){var el=e.target;
   else if(el.id==='tdw-kind'){S.children=el.value===''?null:Number(el.value);calStraks();opnieuw();autoSearch();focusNa('#tdw-kind')}
   else if(el.id==='tdw-arr'){S.arrival=el.value;if(S.departure&&S.departure<=S.arrival)S.departure='';opnieuw();render()}
   else if(el.id==='tdw-dep'){S.departure=el.value;opnieuw();autoSearch()}
-  else if(el.id==='tdw-equip'){S.equip=el.value;calStraks();if(!NEEDS_LEN[S.equip])S.len='';if(S.equip!=='tent')S.tl=S.tb='';opnieuw();render();autoSearch();focusNa('#tdw-equip')}
+  else if(el.id==='tdw-equip'){S.equip=el.value;calStraks();if(!NEEDS_LEN[S.equip])S.len='';S.tl=S.tb='';opnieuw();render();autoSearch();focusNa('#tdw-equip')}
   else if(el.id==='tdw-dogs'){S.dogs=Number(el.value)||0;loadPrice()}
   else if(el.id==='tdw-xtent'){S.xtent=Number(el.value)||0;loadPrice()}
   else if(el.dataset&&el.dataset.x){S.opties[el.dataset.x]=Number(el.value)||0;loadPrice()}
@@ -1664,7 +1676,7 @@ function prefillMijn(){if(!S.mijn)return;
     ['voornaam','achternaam','email','telefoon','land','postcode','huisnummer','adres','gemeente','bedrijf','btw_nummer','kenteken'].forEach(function(k){if(v[k]!=null&&v[k]!=='')S.values[k]=String(v[k])});
     if(v.bedrijf)S.opBedrijf=true;S.addrKey=S.values.land+'|'+String(S.values.postcode).replace(/\s+/g,'').toUpperCase()+'|'+((String(S.values.huisnummer).match(/^\d+/)||[''])[0]); // bekend adres: niet opnieuw opzoeken
     var m=MIDDEL_TERUG[v.kampeermiddel],nieuw=false;if(m&&!S.equip){S.equip=m;nieuw=true}if(v.lengte&&!S.len&&NEEDS_LEN[S.equip]){S.len=String(parseFloat(v.lengte)||'');nieuw=true}
-    if(v.tent&&S.equip==='tent'&&!S.tl&&!S.tb){S.tl=tentVeld(v.tent.lengte);S.tb=tentVeld(v.tent.breedte);nieuw=true}
+    if(v.tent&&metMaat()&&m===S.equip&&!S.tl&&!S.tb){S.tl=tentVeld(v.tent.lengte);S.tb=tentVeld(v.tent.breedte);nieuw=true}
     if(nieuw&&S.view==='search'){opnieuw();autoSearch()}render()}).catch(function(){})}
 if(!S.values.land)S.values.land=guessCountry();
 loadPk();prefillMijn();render();initPicker();if(ready())doSearch();
@@ -1939,9 +1951,10 @@ en:{title:'Site map',intro:'Tap a pitch on the map for photos and features.',arr
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s,o){return String(s).replace(/\{(\w)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 T.why.pers='';T.persHint='';
-(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente'],
-  en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein']}[lang];
-  T.why.tent=X[0];T.tentFirst=X[1]})();
+var MAAT={tent:1,rooftop:1,folding:1};
+(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in','Deze plek is te klein: je hebt {t} nodig.','Vul eerst je afmetingen in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente','Cet emplacement est trop petit: il te faut {t}.','Indique d’abord tes dimensions'],
+  en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first','This pitch is too small: you need {t}.','Enter your dimensions first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein','Dieser Platz ist zu klein: Sie brauchen {t}.','Geben Sie zuerst Ihre Maße ein']}[lang];
+  T.why.tent=X[0];T.tentFirst=X[1];T.why.maat=X[2];T.maatFirst=X[3]})();
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function addDays(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 // adressen per taal (gelijk met src/data/adressen.mjs van de site, 5-12-2026): /terms -> /fr/conditions, /boeken -> /de/buchen
@@ -1989,7 +2002,7 @@ function guestsHtml(){return S.ageTables.map(function(a){var s='',mx=maxGuests(a
 function guestQuery(always){var q=[];Object.keys(GUEST_PARAM).forEach(function(c){var n=guestCount(c),def=c==='adults'?2:0;if(always||n!==def)q.push([GUEST_PARAM[c],String(n)])});return q}
 setAgeTables(AGE_DEFAULT);
 function syncUrl(){try{var Q=new URLSearchParams(location.search);
-  [['aankomst',S.arrival],['vertrek',S.departure],['volwassenen',''],['kinderen',''],['kampeermiddel',S.equip],['lengte',NEEDS_LEN[S.equip]?S.len:''],['tentlengte',S.equip==='tent'&&S.tent?String(S.tent.l):''],['tentbreedte',S.equip==='tent'&&S.tent?String(S.tent.b):''],['plek',S.sel?S.sel.nr:'']].concat(guestQuery(false)).forEach(function(x){if(x[1])Q.set(x[0],x[1]);else Q.delete(x[0])});
+  [['aankomst',S.arrival],['vertrek',S.departure],['volwassenen',''],['kinderen',''],['kampeermiddel',S.equip],['lengte',NEEDS_LEN[S.equip]?S.len:''],['tentlengte',MAAT[S.equip]&&S.tent?String(S.tent.l):''],['tentbreedte',MAAT[S.equip]&&S.tent?String(S.tent.b):''],['plek',S.sel?S.sel.nr:'']].concat(guestQuery(false)).forEach(function(x){if(x[1])Q.set(x[0],x[1]);else Q.delete(x[0])});
   var q=Q.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
 
 /* ---------- status per plek ---------- */
@@ -2013,9 +2026,9 @@ function misfit(p){
   if(!hasTag(p,EQUIP[S.equip]))return fmt(T.why.equip,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())});
   if(VEHICLE[S.equip]&&hasTag(p,NO_CAR))return T.why.car;
   if(NEEDS_LEN[S.equip]){var m=maxLen(p);if(!m)return fmt(T.why.equip,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())});if(guestLen()&&guestLen()>m+1e-9)return fmt(T.why.len,{n:num(m)})}
-  if(teKlein(p))return fmt(T.why.tent,{t:S.tentTxt});
+  if(teKlein(p))return fmt(S.equip==='tent'?T.why.tent:T.why.maat,{t:S.tentTxt});
   return''}
-function teKlein(p){return S.equip==='tent'&&!!S.weg&&bookable(p)&&p.soort!=='hut'&&S.weg.indexOf(String(p.ccId))>=0}
+function teKlein(p){return!!MAAT[S.equip]&&!!S.weg&&bookable(p)&&p.soort!=='hut'&&S.weg.indexOf(String(p.ccId))>=0}
 function isLater(p){return p.vanaf&&(datesOk()?S.arrival<p.vanaf:false)}
 function status(p){
   if(isSoon(p))return'binnenkort';
@@ -2155,7 +2168,7 @@ function renderPanel(){var p=S.sel,body=root.querySelector('#tm-pbody');if(!p||!
     :(st==='nofit'||st==='later')?'<a class="tm-book" aria-disabled="true" role="link">'+esc(T.book)+'</a>'
     :!datesOk()?'<button type="button" class="tm-book" data-act="dates">'+esc(T.pickFirst)+'</button>'
     :!S.equip?'<button type="button" class="tm-book" data-act="equip">'+esc(T.equipFirst)+'</button>'
-    :(S.equip==='tent'&&!S.tent)?'<button type="button" class="tm-book" data-act="book">'+esc(T.tentFirst)+'</button>'
+    :(MAAT[S.equip]&&!S.tent)?'<button type="button" class="tm-book" data-act="book">'+esc(S.equip==='tent'?T.tentFirst:T.maatFirst)+'</button>'
     :(NEEDS_LEN[S.equip]&&!guestLen())?'<button type="button" class="tm-book" data-act="len">'+esc(fmt(T.lenFirst,{e:(lang==='de'?eName(S.equip):eName(S.equip).toLowerCase())}))+'</button>'
     :'<button type="button" class="tm-book" data-act="book">'+esc(T.book)+'</button>';
   body.innerHTML='<button type="button" class="tm-x" data-act="close" aria-label="'+esc(T.close)+'">×</button>'+

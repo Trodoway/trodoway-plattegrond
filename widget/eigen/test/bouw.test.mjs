@@ -57,7 +57,7 @@ function tentDeel(S, lang = 'nl') {
   const blok = kern.slice(kern.indexOf('/* ---------- tentmaat:'), kern.indexOf('function guestLen(){'));
   return new Function('S', 'X', 'lang', blok + '\nreturn { maatGetal, tentVeld, tent, tentTekst, tentNodig, tentPast, teKlein };')(S, { tentNodig: 'NODIG', tentFout: 'FOUT' }, lang);
 }
-test('tentmaat: komma of punt, 0,5 tot 20 m, hooguit 2 decimalen; alleen verplicht bij een tent', () => {
+test('tentmaat: komma of punt, 0,5 tot 20 m, hooguit 2 decimalen; verplicht bij een tent, vouwwagen en daktent', () => {
   const t = tentDeel({ equip: '' });
   for (const [x, v] of [['5', 5], ['4,5', 4.5], ['4.25', 4.25], [' 20 ', 20], ['0,5', 0.5], ['', 0], ['0', 0], ['0,4', 0], ['21', 0], ['-3', 0], ['4,555', 0], ['5m', 0], ['1e1', 0], ['abc', 0]]) assert.equal(t.maatGetal(x), v, JSON.stringify(x));
   assert.equal(tentDeel({ equip: 'tent', tl: '', tb: '' }).tentNodig(), 'NODIG');
@@ -65,6 +65,10 @@ test('tentmaat: komma of punt, 0,5 tot 20 m, hooguit 2 decimalen; alleen verplic
   assert.equal(tentDeel({ equip: 'tent', tl: '50', tb: '4' }).tentNodig(), 'FOUT');
   assert.equal(tentDeel({ equip: 'tent', tl: '4,5', tb: '3' }).tentNodig(), '');
   assert.equal(tentDeel({ equip: 'caravan', tl: '', tb: '' }).tentNodig(), '');
+  for (const equip of ['folding', 'rooftop']) {
+    assert.equal(tentDeel({ equip, tl: '', tb: '' }).tentNodig(), 'NODIG'); assert.equal(tentDeel({ equip, tl: '5', tb: 'x' }).tentNodig(), 'FOUT');
+    assert.equal(tentDeel({ equip, tl: '5', tb: '4' }).tentNodig(), ''); assert.deepEqual(tentDeel({ equip, tl: '5', tb: '4' }).tent(), { l: 5, b: 4 });
+  }
   assert.equal(tentDeel({ equip: 'tent', tl: '4,25', tb: '3' }).tentTekst(), '4,25 × 3 m');
   assert.equal(tentDeel({ equip: 'tent', tl: '4,25', tb: '3' }, 'en').tentTekst(), '4.25 × 3 m');
 });
@@ -82,11 +86,11 @@ test('te kleine plekken: lijst van de server is leidend, zonder zoekresultaat ui
   assert.deepEqual(tentDeel({ ...S, results: { tent_past_niet: [2] } }).teKlein(), ['2']);
   assert.equal(tentDeel({ ...S, equip: 'caravan' }).teKlein(), null);
 });
-test('tentmaat gaat alleen bij een tent mee; geen bedrag van de toeslag in de teksten', () => {
-  assert.match(kern, /function vraag\(\)\{var v=vraagBasis\(\),m=tent\(\);if\(S\.equip==='tent'\)\{/);
+test('tentmaat gaat alleen bij een tent, vouwwagen of daktent mee; geen bedrag van de toeslag in de teksten', () => {
+  assert.match(kern, /function vraag\(\)\{var v=vraagBasis\(\),m=tent\(\);if\(metMaat\(\)\)\{v\.kampeermiddel=MIDDEL\[S\.equip\]/);
   const t = kern.slice(kern.indexOf('tentH:'), kern.indexOf('var MELD='));
   assert.doesNotMatch(t, /€|\bEUR\b|\b(rust|stilte|calme|silence|quiet|Ruhe|Stille)\b/);
-  for (const k of ['tentH', 'tentHint', 'tentNodig', 'tentFout', 'keuzeH', 'kies_tentplek', 'kies_kampeerplek', 'zelfH', 'zelfKnop', 'kleinWeg', 'tentGroot']) assert.equal(kern.split(k + ":'").length - 1, 4, k);
+  for (const k of ['tentH', 'tentHint', 'uitHint', 'tentNodig', 'tentFout', 'keuzeH', 'kies_tentplek', 'kies_kampeerplek', 'zelfH', 'zelfKnop', 'kleinWeg', 'tentGroot']) assert.equal(kern.split(k + ":'").length - 1, 4, k);
 });
 
 test('geen maximum aantal personen per plek in de widget, geen uitnodiging om meerdere plekken te boeken (Daniël 1-12 en 7-12-2026)', () => {

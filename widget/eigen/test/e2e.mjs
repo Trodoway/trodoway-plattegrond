@@ -1,6 +1,6 @@
 // Browsertest + screenshots van de eigen boekingswidget (A5) via Chrome headless (DevTools-protocol, geen extra pakketten).
 //   Vooraf: Worker (demo) op 8790 en proefpagina (serve.mjs) op 8791 draaien.
-//   node widget/eigen/test/e2e.mjs [--uit <map voor screenshots>] [--db <pad naar boeking-demo.sqlite>] [--basis http://127.0.0.1:8791] [--cdp 9333] [--verplicht] [--alleen boek,tentmaat,caravan,kaart,mijn,teveel]
+//   node widget/eigen/test/e2e.mjs [--uit <map voor screenshots>] [--db <pad naar boeking-demo.sqlite>] [--basis http://127.0.0.1:8791] [--cdp 9333] [--verplicht] [--alleen boek,tentmaat,vouwdak,caravan,kaart,mijn,teveel]
 //   --verplicht: de demo-database staat op tentmaat_verplicht = 1 (oude widget zonder maat wordt dan geweigerd)
 // Maakt aanvragen in de LOKALE demo-database (verzonnen gasten @example.com). Nooit tegen de echte site draaien.
 import { spawn } from 'node:child_process';
@@ -359,6 +359,39 @@ async function teVeel() {
   }
 }
 
+/** vouwwagen en daktent (23-12-2026): lengte en breedte verplicht, zelfde gedrag als bij een tent; alleen kampeerplekken */
+async function vouwDak(stempel) {
+  const N = { folding: { nl: 'vouwwagen', fr: 'caravane pliante', en: 'trailer tent', de: 'Faltcaravan' }, rooftop: { nl: 'daktent', fr: 'tente de toit', en: 'roof tent', de: 'Dachzelt' } };
+  for (const [equip, taal, mobiel] of [['folding', 'nl', true], ['rooftop', 'nl', false], ['folding', 'fr', false], ['rooftop', 'fr', true], ['folding', 'en', true], ['rooftop', 'en', false], ['folding', 'de', false], ['rooftop', 'de', true]]) {
+    const naam = N[equip][taal], sfx = `${equip}-${taal}-${mobiel ? 'mobiel' : 'desktop'}`; console.log(`\n== ${sfx}`);
+    await venster(mobiel); await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}&volwassenen=2&kinderen=0`); await tot('!!document.querySelector("#tdw-equip")');
+    await zet('#tdw-equip', equip); await wacht(900);
+    check(await js('!!document.querySelector("#tdw-tl[required][aria-required=true]")&&!!document.querySelector("#tdw-tb[required]")&&!!document.querySelector(".tdw-tent-h .tdw-ster")'), 'velden lengte en breedte, verplicht met sterretje');
+    check((await tekst('.tdw-tent-h')).includes(naam), 'kop: ' + (await tekst('.tdw-tent-h'))); check(/\S/.test(await tekst('#tdw-tent-hint')), 'hulp: ' + (await tekst('#tdw-tent-hint')));
+    check((await tekst('#tdw-need')).includes(naam) && !(await js('!!document.querySelector(".tdw-count")')), 'zonder maat niet zoeken: ' + (await tekst('#tdw-need')));
+    await maat('5', ''); await js('document.querySelector("#tdw-tb").dispatchEvent(new FocusEvent("focusout",{bubbles:true}))'); await wacht(900);
+    check(!(await js('!!document.querySelector(".tdw-count")')) && (await tekst('#tdw-f-tent')).includes(naam), 'alleen de lengte: melding bij het veld: ' + (await tekst('#tdw-f-tent')));
+    check(await js('document.documentElement.scrollWidth<=innerWidth'), 'geen zijwaarts schuiven');
+    await scherm(`v1-nodig-${sfx}`, mobiel);
+    await maat('7', '6'); await tot('!!document.querySelector(".tdw-count")');
+    check(await js('!document.querySelector(".tdw-drie")&&!!document.querySelector("#tdw-nopref")'), 'geen tentplekkeuze, gewone keuze kampeerplek');
+    check((await tekst('.tdw-klein')).includes(naam), 'te kleine plekken weg: ' + (await tekst('.tdw-klein')));
+    await tot('document.querySelectorAll("#tdw-map .tm-dot.tm-weg").length>0', 8000).then(() => check(true, 'kaart: te kleine plekken weg')).catch(() => check(false, 'kaart: te kleine plekken weg'));
+    await scherm(`v2-gevonden-${sfx}`, mobiel);
+    await klik('#tdw-nopref'); await tot('!!document.querySelector(".tdw-total")'); check(/7 × 6 m/.test(await tekst('.tdw-sum')), 'maat in het overzicht');
+    if (taal === 'nl') {
+      for (const [k, v] of Object.entries({ voornaam: 'Test', achternaam: 'Maat', email: `maat-${equip}-${stempel}@example.com`, telefoon: '+32 400 00 00 00', land: 'BE', postcode: '6687', gemeente: 'Bertogne' })) await zet('#tdw-v-' + k, v);
+      await zet('#tdw-agree', true); await zet('#tdw-agreep', true); await wacht(1500); if (!(await js('document.querySelector("#tdw-v-gemeente").value'))) await zet('#tdw-v-gemeente', 'Bertogne');
+      await klik('#tdw-book'); await tot('/TDW-/.test(document.querySelector("#tdw-booking").innerText)', 15000); check(true, 'aanvraag gelukt (lokale demo)');
+    }
+    await ga(`${BASIS}${PADEN[taal]}?aankomst=${DATA.a}&vertrek=${DATA.v}&volwassenen=2&kinderen=0&kampeermiddel=${equip}&tentlengte=20&tentbreedte=20`); await tot('!!document.querySelector(".tdw-err")', 20000);
+    check((await tekst('.tdw-err')).includes(naam), 'te groot: ' + (await tekst('.tdw-err')));
+  }
+  for (const m of ['vouwwagen', 'daktent']) { const r = await js(`fetch('/boek/api/prijs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accommodatie_id:193177,aankomst:'${DATA.a}',vertrek:'${DATA.v}',volwassenen:2,kinderen:0,kampeermiddel:'${m}',tent_lengte:null,tent_breedte:null})}).then(function(r){return r.json()})`); check(r.melding?.code === 'tentmaat_ontbreekt', 'server weigert ' + m + ' zonder maat: ' + r.fout); }
+  await venster(false); await ga(`${BASIS}/boeken?aankomst=${DATA.a}&vertrek=${DATA.v}&volwassenen=2&kinderen=0&kampeermiddel=folding&tentlengte=5&tentbreedte=4`); await tot('!!document.querySelector(".tdw-count")'); check(true, 'link met maten vult de velden in');
+  await zet('#tdw-equip', 'tent'); await wacht(500); check(await js('document.querySelector("#tdw-tl").value===""'), 'ander kampeermiddel: maat opnieuw invullen');
+}
+
 try {
   ws = new WebSocket(await verbind());
   await new Promise((r) => ws.addEventListener('open', r, { once: true }));
@@ -371,6 +404,7 @@ try {
     for (const taal of ['nl', 'de']) await boekFlow(taal, true, stempel + 'm');
   }
   if (doe('tentmaat')) await tentmaat();
+  if (doe('vouwdak')) await vouwDak(stempel);
   if (doe('caravan')) await caravan();
   if (doe('kaart')) await kaartPlek();
   if (doe('mijn')) await mijn();
