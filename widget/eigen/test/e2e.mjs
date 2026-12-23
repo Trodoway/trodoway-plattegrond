@@ -266,14 +266,15 @@ async function reservelijstBlok() {
   console.log('\n== reservelijst: velden en hulptekst per kampeermiddel');
   await venster(true); await ga(`${BASIS}/boeken`); await tot('!!window.TdwReservelijst');
   for (const taal of ['nl', 'fr', 'en', 'de']) {
-    const u = await js(`(async function(){var echt=window.fetch,body=null;window.fetch=function(u,o){if(o&&o.method==='POST')body=JSON.parse(o.body);return Promise.resolve({ok:true,json:function(){return Promise.resolve(body?{ok:true}:{ok:true,aan:true,minuten:120})}})};
+    const u = await js(`(async function(){var echt=window.fetch,body=null;window.fetch=function(u,o){if(o&&o.method==='POST')body=JSON.parse(o.body);return Promise.resolve({ok:true,json:function(){return Promise.resolve(body?(parseFloat(body.tent_lengte)>6.5?{ok:false,melding:{code:'reservelijst_te_groot',max:6.5}}:{ok:true}):{ok:true,aan:true,minuten:120})}})};
       var d=document.createElement('div');document.body.appendChild(d);TdwReservelijst.bij(d,{taal:'${taal}',api:'/nep',tonen:true,geen:true,aankomst:'${DATA.a}',vertrek:'${DATA.v}',volwassenen:2,kinderen:0});await new Promise(function(r){setTimeout(r,200)});
       var el=d.nextSibling,q=function(n){return el.querySelector('[name="'+n+'"]')},uit={};
       ['tent','vouwwagen','caravan','camper'].forEach(function(m){q('kampeermiddel').value=m;q('kampeermiddel').dispatchEvent(new Event('change',{bubbles:true}));uit[m]=[!q('lengte').closest('label').hidden,!q('tent_breedte').closest('label').hidden,el.querySelector('[data-th]').textContent]});
       q('kampeermiddel').value='caravan';q('kampeermiddel').dispatchEvent(new Event('change',{bubbles:true}));q('tent_lengte').value='6';q('email').value='rl@example.com';q('akkoord').checked=true;
-      el.querySelector('.rl-b').click();await new Promise(function(r){setTimeout(r,100)});uit.zonder=body;q('tent_breedte').value='4,5';el.querySelector('.rl-b').click();await new Promise(function(r){setTimeout(r,100)});uit.body=body;window.fetch=echt;el.remove();d.remove();return uit})()`);
+      el.querySelector('.rl-b').click();await new Promise(function(r){setTimeout(r,100)});uit.zonder=body;q('tent_breedte').value='4,5';q('tent_lengte').value='9';el.querySelector('.rl-b').click();await new Promise(function(r){setTimeout(r,100)});uit.lang=[el.querySelector('.rl-f').textContent,q('tent_lengte').getAttribute('aria-invalid')];q('tent_lengte').value='6';el.querySelector('.rl-b').click();await new Promise(function(r){setTimeout(r,100)});uit.body=body;window.fetch=echt;el.remove();d.remove();return uit})()`);
     check(!u.tent[0] && u.tent[1] && !u.caravan[0] && u.caravan[1] && u.camper[0] && !u.camper[1], taal + ': caravan lengte x breedte, camper alleen lengte');
     check(new Set([u.tent[2], u.vouwwagen[2], u.caravan[2]]).size === 3, taal + ': ' + u.caravan[2]);
+    check(u.lang[0].includes(taal === 'en' ? '6.5 m' : '6,5 m') && u.lang[1] === 'true', taal + ': te lang geweigerd: ' + u.lang[0]);
     check(u.zonder === null && u.body?.tent_lengte === '6' && u.body?.tent_breedte === '4,5' && u.body?.lengte === '6', taal + ': zonder breedte niet versturen, daarna maat verstuurd');
   }
 }
