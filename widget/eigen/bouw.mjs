@@ -14,9 +14,10 @@ const kern = lees(hier('./boeking-kern.js'));
 // reservelijst (concept 15-12-2026, standaard uit): los blok, eigen <script> vóór het boekingsdeel; zet alleen window.TdwReservelijst
 export const BLOK = lees(hier('./reservelijst-blok.js'));
 
-const TENT_KAART = `(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente'],
-  en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein']}[lang];
-  T.why.tent=X[0];T.tentFirst=X[1]})();\n`;
+const TENT_KAART = `var MAAT={tent:1,rooftop:1,folding:1};
+(function(){var X={nl:['Deze plek is te klein voor je tent van {t}.','Vul eerst de maten van je tent in','Deze plek is te klein: je hebt {t} nodig.','Vul eerst je afmetingen in'],fr:['Cet emplacement est trop petit pour ta tente de {t}.','Indique d’abord les dimensions de ta tente','Cet emplacement est trop petit: il te faut {t}.','Indique d’abord tes dimensions'],
+  en:['This pitch is too small for your tent of {t}.','Enter the size of your tent first','This pitch is too small: you need {t}.','Enter your dimensions first'],de:['Dieser Platz ist zu klein für Ihr Zelt von {t}.','Geben Sie zuerst die Maße Ihres Zeltes ein','Dieser Platz ist zu klein: Sie brauchen {t}.','Geben Sie zuerst Ihre Maße ein']}[lang];
+  T.why.tent=X[0];T.tentFirst=X[1];T.why.maat=X[2];T.maatFirst=X[3]})();\n`;
 
 export function bouw(html, kernJs, blokJs = BLOK) {
   const fout = (m) => { throw new Error('bouw eigen.html: ' + m); };
@@ -41,13 +42,13 @@ export function bouw(html, kernJs, blokJs = BLOK) {
   vervang('var job=MOCK?fetch(MOCK', "var job=(window.tdwAvail&&!MOCK)?window.tdwAvail(S.arrival,S.departure).then(function(m){accs.forEach(function(a){res[a]=m[a]||{}})}):MOCK?fetch(MOCK");
   vervang('function loadMedia(p){if(S.media[p.ccId]||', 'function loadMedia(p){if(window.TDW_EIGEN||S.media[p.ccId]||');
   // tentmaat (Daniël 14-12-2026): plekken waar de tent niet op past uit beeld; de kern geeft de lijst mee (tdwState().weg, server leidend)
-  vervang("return fmt(T.why.len,{n:num(m)})}\n  return''}", "return fmt(T.why.len,{n:num(m)})}\n  if(teKlein(p))return fmt(T.why.tent,{t:S.tentTxt});\n  return''}\nfunction teKlein(p){return S.equip==='tent'&&!!S.weg&&bookable(p)&&p.soort!=='hut'&&S.weg.indexOf(String(p.ccId))>=0}");
+  vervang("return fmt(T.why.len,{n:num(m)})}\n  return''}", "return fmt(T.why.len,{n:num(m)})}\n  if(teKlein(p))return fmt(S.equip==='tent'?T.why.tent:T.why.maat,{t:S.tentTxt});\n  return''}\nfunction teKlein(p){return!!MAAT[S.equip]&&!!S.weg&&bookable(p)&&p.soort!=='hut'&&S.weg.indexOf(String(p.ccId))>=0}");
   vervang("+(passesFilters(p)?'':' tm-uit')+", "+(passesFilters(p)?'':' tm-uit')+(teKlein(p)&&S.sel!==p?' tm-weg':'')+");
   vervang("b.setAttribute('aria-label',ariaLabel(p));b.title=ariaLabel(p)});", "b.setAttribute('aria-label',ariaLabel(p));b.title=ariaLabel(p);\n    var weg=b.classList.contains('tm-weg');b.disabled=weg;if(weg)b.setAttribute('aria-hidden','true');else b.removeAttribute('aria-hidden')});");
   vervang("S.plekken.filter(function(p){return !bookable(p)||passesFilters(p)}).map(", "S.plekken.filter(function(p){return !bookable(p)||passesFilters(p)&&!teKlein(p)}).map(");
-  vervang("    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button", "    :(S.equip==='tent'&&!S.tent)?'<button type=\"button\" class=\"tm-book\" data-act=\"book\">'+esc(T.tentFirst)+'</button>'\n    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button");
+  vervang("    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button", "    :(MAAT[S.equip]&&!S.tent)?'<button type=\"button\" class=\"tm-book\" data-act=\"book\">'+esc(S.equip==='tent'?T.tentFirst:T.maatFirst)+'</button>'\n    :(NEEDS_LEN[S.equip]&&!guestLen())?'<button");
   vervang("S.equip=o.equip||'';S.len=o.len||'';", "S.equip=o.equip||'';S.len=o.len||'';S.tent=o.tent||null;S.tentTxt=o.tentTxt||'';S.weg=o.weg||null;");
-  vervang("['lengte',NEEDS_LEN[S.equip]?S.len:''],", "['lengte',NEEDS_LEN[S.equip]?S.len:''],['tentlengte',S.equip==='tent'&&S.tent?String(S.tent.l):''],['tentbreedte',S.equip==='tent'&&S.tent?String(S.tent.b):''],");
+  vervang("['lengte',NEEDS_LEN[S.equip]?S.len:''],", "['lengte',NEEDS_LEN[S.equip]?S.len:''],['tentlengte',MAAT[S.equip]&&S.tent?String(S.tent.l):''],['tentbreedte',MAAT[S.equip]&&S.tent?String(S.tent.b):''],");
   // datumkiezer zelf gehost (11-12-2026, regel Daniël: zo weinig mogelijk externe diensten): widget/vendor/ i.p.v. jsDelivr/GitHub van CampingCare
   vervang('https://cdn.jsdelivr.net/gh/CampingCare/public-claude-skills@708757e70164f657faa8b5910cff24e02dce9abc/skills/starfish-date-range-picker/assets/cc-date-range-picker.js',
     'https://trodoway.github.io/trodoway-plattegrond/widget/vendor/cc-date-range-picker.js');
