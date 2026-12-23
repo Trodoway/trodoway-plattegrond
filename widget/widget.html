@@ -394,7 +394,7 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-btn:disabled:hover{background:#c4ccc6}
 #tdw-booking .tdw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #tdw-booking .tdw-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-/* dinerkader met kalender (concept 23-12-2026): kleuren/randen van de dagen = restaurantkalender (tdw-diner widget.js, .tdwd-s2). legend: site.css maakt die 24px en zwevend */
+/* dinerkader met kalender (concept 23-12-2026): kleuren/randen van de dagen = restaurantkalender (tdw-diner widget.js, .tdwd-s2). geen fieldset/legend: site.css laat legend zweven en Safari legt die dan anders neer (23-12-2026) */
 #tdw-booking .tdw-diner{background:#fff;border:2px solid #22693b;border-radius:14px;margin:24px 0;overflow:hidden;box-shadow:0 3px 14px rgba(31,105,62,.14)}
 #tdw-booking .tdw-dn-kop{background:#22693b;color:#fff;margin:-1px;padding:13px 19px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
 #tdw-booking .tdw-dn-kop h3{margin:0;font-size:1.25rem;line-height:1.3;color:#fff}
@@ -436,8 +436,15 @@ return{pts:pts,ptsTekst:ptsTekst,svg:svg,oppervlakte:oppervlakte,zijdes:zijdes,z
 #tdw-booking .tdw-dn-in .tdw-dn-stand{margin:14px 0 0;padding:9px 14px;background:#eef5ef;border-left:4px solid #22693b;border-radius:8px;font-weight:600}
 #tdw-booking .tdw-dn-in .tdw-dn-tip{margin:12px 0 0;font-size:.92rem;color:#4d5a51}
 #tdw-booking .tdw-dn-kaart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;border:1px solid #7fbb8d;border-radius:10px;padding:12px;margin:10px 0;min-width:0;position:relative}
-#tdw-booking .tdw-dn-kaart legend{float:left;width:100%;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:0 84px 0 0;font-size:1rem;line-height:1.4}
-#tdw-booking .tdw-dn-weg{position:absolute;top:8px;right:8px;padding:6px;font-size:.9rem}
+#tdw-booking .tdw-dn-kk{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:-6px -6px 0 0}
+#tdw-booking .tdw-dn-kk>div{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:9px;line-height:1.4}
+#tdw-booking .tdw-dn-weg{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:#eef5ef;color:#1a522e;font:inherit;font-size:2.1rem;line-height:1;cursor:pointer}
+#tdw-booking .tdw-dn-weg:hover{background:#bed9c1}
+@media (max-width:359px){#tdw-booking .tdw-dn-kaart>div:not(.tdw-dn-breed)>label{font-size:.72rem!important;letter-spacing:-.01em}}
+#tdw-booking .tdw-dn-lft{margin:12px 0 0;padding:12px;border:1px solid #7fbb8d;border-radius:10px;background:#eef5ef}
+#tdw-booking .tdw-dn-lftr{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 8px}
+#tdw-booking .tdw-dn-lftr>div{flex:1 1 130px;max-width:190px}
+#tdw-booking .tdw-dn-in .tdw-dn-lft p:last-child{margin:0;color:#4d5a51}
 #tdw-booking .tdw-dn-kaart>p,#tdw-booking .tdw-dn-kaart>.tdw-melding,#tdw-booking .tdw-dn-breed{grid-column:1/-1;margin:0}
 @media(max-width:480px){#tdw-booking .tdw-dn-in{padding:14px 12px}#tdw-booking .tdw-dn-kop{padding:12px 13px}#tdw-booking .tdw-dn-kaart{padding:10px;gap:10px 8px}#tdw-booking .tdw-dn-dag{height:48px}}
 #tdw-booking .tdw-full{grid-column:1/-1}

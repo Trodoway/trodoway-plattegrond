@@ -40,14 +40,27 @@ test('teksten: zelfde sleutels in 4 talen, geen spatie voor leestekens, geen rus
   assert.doesNotMatch(JSON.stringify(maak('fr', DRIE).DN), /\b(votre|vos)\b/i); assert.doesNotMatch(JSON.stringify(maak('de', DRIE).DN), /\b(du|dein|deine)\b/);
 });
 test('niets gekozen: geen diner in de aanvraag en dat staat er ook', () => { const x = maak('nl', DRIE); assert.equal(x.keuze(), undefined); assert.equal(x.stand(), x.DN.geen); assert.doesNotMatch(x.blok(), /<select/); });
-test('eerste avond neemt de volwassenen over, tweede avond de aantallen en dieetwensen van de vorige; uitzetten en weer aantikken bewaart de aantallen', () => {
-  const x = maak('nl', DRIE, { children: 1 });
-  x.kies('2027-06-11'); assert.deepEqual(x.S.dn.keuze['2027-06-11'], { volw: 2, kind: 0, baby: 0, dieet: '' }); assert.ok(x.kaarten().includes(x.DN.kinderen));
-  Object.assign(x.S.dn.keuze['2027-06-11'], { kind: 1, dieet: 'vegetarisch' });
-  x.kies('2027-06-12'); assert.deepEqual(x.keuze().map((k) => [k.datum, k.volw, k.kind, k.dieet]), [['2027-06-11', 2, 1, 'vegetarisch'], ['2027-06-12', 2, 1, 'vegetarisch']]);
-  x.S.dn.keuze['2027-06-12'].kind = 0; assert.equal(x.S.dn.keuze['2027-06-11'].kind, 1);
-  x.kies('2027-06-11'); assert.deepEqual(x.keuze().map((k) => k.datum), ['2027-06-12']);
-  x.kies('2027-06-11'); assert.equal(x.S.dn.keuze['2027-06-11'].dieet, 'vegetarisch');
+test('aantallen uit de boeking; kinderen pas na hun leeftijd (12 jaar = volwassene bij het diner), nooit gegokt', () => {
+  const x = maak('nl', DRIE, { children: 3 }), aantal = (i) => { const k = x.keuze()[i]; return [k.volw, k.kind, k.baby]; };
+  x.kies('2027-06-11'); assert.deepEqual(aantal(0), [2, 0, 0]); assert.equal((x.kaarten().match(/data-dnlft/g) || []).length, 3);
+  x.S.dnLft = ['baby', 'kind', '']; assert.deepEqual(aantal(0), [2, 1, 1]); x.S.dnLft[2] = 'volw'; assert.deepEqual(aantal(0), [3, 1, 1]);
+  x.kies('2027-06-12'); assert.deepEqual(aantal(1), [3, 1, 1]);
+  assert.doesNotMatch(maak('nl', DRIE).kaarten(), /data-dnlft/);
+});
+test('zelf aangepaste avond blijft staan; andere avonden lopen mee als de boeking wijzigt; dieetwensen gaan mee naar de volgende avond', () => {
+  const x = maak('nl', DRIE), n = () => x.keuze().map((k) => [k.volw, k.kind, k.dieet]);
+  x.kies('2027-06-11'); Object.assign(x.S.dn.keuze['2027-06-11'], { volw: 1, eigen: true, dieet: 'vegetarisch' });
+  x.kies('2027-06-12'); assert.deepEqual(n(), [[1, 0, 'vegetarisch'], [2, 0, 'vegetarisch']]);
+  x.S.adults = 4; x.S.children = 1; x.S.dnLft = ['kind']; assert.deepEqual(n(), [[1, 0, 'vegetarisch'], [4, 1, 'vegetarisch']]);
+  x.S.children = 0; assert.deepEqual(n(), [[1, 0, 'vegetarisch'], [4, 0, 'vegetarisch']]);
+  x.kies('2027-06-11'); assert.deepEqual(n(), [[4, 0, 'vegetarisch']]); x.kies('2027-06-11'); assert.deepEqual(n()[0], [1, 0, 'vegetarisch']);
+});
+test('meer dan 8 uit de boeking: melding staat er meteen, avond gaat niet mee', () => {
+  const x = maak('nl', DRIE, { adults: 6, children: 3 }); x.S.dnLft = ['kind', 'kind', 'volw']; x.kies('2027-06-11');
+  assert.ok(x.kaarten().includes(x.DN.fMax)); assert.equal(x.keuze(), undefined);
+});
+test('weghalen is een knop met naam en datum, zonder fieldset/legend', () => {
+  for (const l of TALEN) { const x = maak(l, DRIE); x.kies('2027-06-11'); const h = x.kaarten(); assert.ok(h.includes('aria-label="' + x.DN.weg + ': ')); assert.doesNotMatch(h, /<(fieldset|legend)/); }
 });
 test('alleen de weken van het verblijf; dagen erbuiten en dagen zonder diner zijn geen knop', () => {
   const cellen = (h) => (h.match(/class="tdw-dn-dag[ "]/g) || []).length, knoppen = (h) => (h.match(/<button/g) || []).length;

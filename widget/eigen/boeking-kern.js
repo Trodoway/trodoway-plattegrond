@@ -703,7 +703,7 @@ var DN={
  nl:{h:'Mee-eten in onze gastropub?',opt:'optioneel',intro:'Driegangendiner family style om {u}, aan één lange tafel. Tik hieronder de avonden aan waarop je wilt mee-eten. Liever niet? Sla dit gerust over.',betaal:'Je betaalt het diner op de camping, niet nu.',
   kal:'Kies je avonden',st:{vrij:'vrij',bijna:'bijna vol',vol:'vol'},dicht:'geen diner',gekozen:'gekozen',
   geen:'Nog geen avond gekozen: je boekt zonder diner.',een:'1 avond gekozen: {d}.',meer:'{n} avonden gekozen: {d}.',allesvol:'Alle dineravonden tijdens je verblijf zijn vol.',
-  vooraf:'Het aantal volwassenen vullen we alvast in. Pas het per avond aan waar nodig.',kinderen:'Vul zelf je kinderen in: voor het diner telt iedereen vanaf 12 jaar als volwassene.',weg:'Weghalen',
+  vooraf:'De aantallen komen uit je boeking. Pas ze per avond aan waar nodig.',lft:{een:'Je boekt met 1 kind. Hoe oud is het?',meer:'Je boekt met {n} kinderen. Hoe oud zijn ze?',kind:'Kind {n}',kies:'Kies…',baby:'onder 3 jaar',k:'3 t/m 11 jaar',volw:'12 jaar',uit:'Bij het diner telt 12 jaar als volwassene. Kies je geen leeftijd, dan tellen we het kind niet mee.'},weg:'Weghalen',
   volw:'Volwassenen',kind:'Kinderen 3-11',baby:'Onder 3',dieet:'Dieetwensen of allergieën (in overleg, niet gegarandeerd)',prijs:'{v} per volwassene, {k} per kind van 3 t/m 11 jaar, onder 3 jaar gratis.',
   fNul:'Vul minstens 1 volwassene in, of haal deze avond weg.',fMax:'Online kan het tot 8 personen per avond. Mail ons op info@trodoway.be als jullie met meer zijn.',
   aankomst:'Dit is je aankomstdag: op vrijdag en zaterdag kun je niet inchecken tussen 18:00 en 20:00.',groot:'Met meer dan 8 personen? Mail ons op info@trodoway.be.',
@@ -715,7 +715,7 @@ var DN={
  fr:{h:'Dîner dans notre gastropub?',opt:'facultatif',intro:'Dîner en trois services à partager à {u}, autour d’une grande table. Touche ci-dessous les soirs où tu veux dîner avec nous. Pas envie? Passe simplement cette étape.',betaal:'Tu paies le dîner au camping, pas maintenant.',
   kal:'Choisis tes soirées',st:{vrij:'libre',bijna:'presque complet',vol:'complet'},dicht:'pas de dîner',gekozen:'choisi',
   geen:'Aucune soirée choisie: tu réserves sans dîner.',een:'1 soirée choisie: {d}.',meer:'{n} soirées choisies: {d}.',allesvol:'Toutes les soirées dîner pendant ton séjour sont complètes.',
-  vooraf:'Nous remplissons déjà le nombre d’adultes de ton groupe. Adapte-le par soirée si besoin.',kinderen:'Indique toi-même tes enfants: pour le dîner, on compte comme adulte à partir de 12 ans.',weg:'Retirer',
+  vooraf:'Les nombres viennent de ta réservation. Adapte-les par soirée si besoin.',lft:{een:'Tu réserves avec 1 enfant. Quel âge a-t-il?',meer:'Tu réserves avec {n} enfants. Quel âge ont-ils?',kind:'Enfant {n}',kies:'Choisir…',baby:'moins de 3 ans',k:'3 à 11 ans',volw:'12 ans',uit:'Pour le dîner, on compte comme adulte à 12 ans. Sans âge indiqué, nous ne comptons pas l’enfant.'},weg:'Retirer',
   volw:'Adultes',kind:'Enfants 3-11',baby:'Moins de 3',dieet:'Régime ou allergies (à convenir, sans garantie)',prijs:'{v} par adulte, {k} par enfant de 3 à 11 ans, gratuit en dessous de 3 ans.',
   fNul:'Indique au moins 1 adulte, ou retire cette soirée.',fMax:'En ligne, c’est possible jusqu’à 8 personnes par soirée. Écris-nous à info@trodoway.be si vous êtes plus nombreux.',
   aankomst:'C’est ton jour d’arrivée: le vendredi et le samedi, l’arrivée n’est pas possible entre 18h00 et 20h00.',groot:'Plus de 8 personnes? Écris-nous à info@trodoway.be.',
@@ -727,7 +727,7 @@ var DN={
  en:{h:'Join us for dinner in our gastropub?',opt:'optional',intro:'Family-style three-course dinner at {u}, at one long table. Tap the evenings below when you’d like to join. Rather not? Just skip this.',betaal:'You pay for dinner at the campsite, not now.',
   kal:'Choose your evenings',st:{vrij:'available',bijna:'almost full',vol:'full'},dicht:'no dinner',gekozen:'chosen',
   geen:'No evening chosen yet: you’re booking without dinner.',een:'1 evening chosen: {d}.',meer:'{n} evenings chosen: {d}.',allesvol:'All dinner evenings during your stay are full.',
-  vooraf:'We’ve filled in the adults in your party. Change it per evening if needed.',kinderen:'Please add your children yourself: for dinner, anyone aged 12 or over counts as an adult.',weg:'Remove',
+  vooraf:'The numbers come from your booking. Change them per evening if needed.',lft:{een:'You’re booking with 1 child. How old are they?',meer:'You’re booking with {n} children. How old are they?',kind:'Child {n}',kies:'Choose…',baby:'under 3',k:'3 to 11',volw:'12',uit:'For dinner, a 12-year-old counts as an adult. If you don’t choose an age, we don’t count that child.'},weg:'Remove',
   volw:'Adults',kind:'Children 3-11',baby:'Under 3',dieet:'Dietary needs or allergies (by arrangement, not guaranteed)',prijs:'{v} per adult, {k} per child aged 3 to 11, under 3 free.',
   fNul:'Enter at least 1 adult, or remove this evening.',fMax:'Online you can book up to 8 people per evening. Email us at info@trodoway.be if there are more of you.',
   aankomst:'This is your arrival day: on Fridays and Saturdays check-in is not possible between 18:00 and 20:00.',groot:'More than 8 people? Email us at info@trodoway.be.',
@@ -739,7 +739,7 @@ var DN={
  de:{h:'Abendessen in unserer Gastropub?',opt:'optional',intro:'Drei-Gänge-Menü im Family Style um {u}, an einem langen Tisch. Tippen Sie unten die Abende an, an denen Sie mitessen möchten. Lieber nicht? Überspringen Sie das einfach.',betaal:'Sie bezahlen das Abendessen auf dem Campingplatz, nicht jetzt.',
   kal:'Wählen Sie Ihre Abende',st:{vrij:'frei',bijna:'fast voll',vol:'ausgebucht'},dicht:'kein Abendessen',gekozen:'gewählt',
   geen:'Noch kein Abend gewählt: Sie buchen ohne Abendessen.',een:'1 Abend gewählt: {d}.',meer:'{n} Abende gewählt: {d}.',allesvol:'Alle Abendessen während Ihres Aufenthalts sind ausgebucht.',
-  vooraf:'Die Zahl der Erwachsenen haben wir schon eingetragen. Passen Sie sie pro Abend an, wenn nötig.',kinderen:'Bitte tragen Sie Ihre Kinder selbst ein: Beim Abendessen zählt man ab 12 Jahren als Erwachsener.',weg:'Entfernen',
+  vooraf:'Die Zahlen stammen aus Ihrer Buchung. Passen Sie sie pro Abend an, wenn nötig.',lft:{een:'Sie buchen mit 1 Kind. Wie alt ist es?',meer:'Sie buchen mit {n} Kindern. Wie alt sind sie?',kind:'Kind {n}',kies:'Auswählen…',baby:'unter 3 Jahren',k:'3 bis 11 Jahre',volw:'12 Jahre',uit:'Beim Abendessen zählt man mit 12 Jahren als Erwachsener. Ohne Altersangabe zählen wir das Kind nicht mit.'},weg:'Entfernen',
   volw:'Erwachsene',kind:'Kinder 3-11',baby:'Unter 3',dieet:'Ernährungswünsche oder Allergien (nach Absprache, ohne Garantie)',prijs:'{v} pro Erwachsenem, {k} pro Kind von 3 bis 11 Jahren, unter 3 Jahren kostenlos.',
   fNul:'Tragen Sie mindestens 1 Erwachsenen ein oder entfernen Sie diesen Abend.',fMax:'Online sind bis zu 8 Personen pro Abend möglich. Schreiben Sie uns an info@trodoway.be, wenn Sie mehr sind.',
   aankomst:'Das ist Ihr Anreisetag: freitags und samstags ist kein Check-in zwischen 18:00 und 20:00 Uhr möglich.',groot:'Mehr als 8 Personen? Schreiben Sie uns an info@trodoway.be.',
@@ -749,7 +749,17 @@ var DN={
    n:['Vegetarisch, glutenfrei oder eine Allergie? Nur nach Absprache, je nach Menü und Andrang. Geben Sie uns bitte vorher Bescheid.','Kostenlose Abmeldung bis 12:00 Uhr am selben Tag. Bei Nichterscheinen berechnen wir das Abendessen.','Hunde sind auf dem Campingplatz willkommen, aber nicht in der Gastropub.']},
   ok:'Abendessen angefragt: {d}. Es ist bestätigt, sobald wir Ihren Aufenthalt bestätigen.',mis:'Das Abendessen am {d} konnte nicht reserviert werden (ausgebucht). Ihr Aufenthalt ist davon nicht betroffen; schreiben Sie uns, wenn Sie trotzdem mitessen möchten.'}
 }[lang]||null;
-// keuze = aangetikte avonden {datum:{volw,kind,baby,dieet}}; oud = weer uitgezette avonden (aantallen terug bij opnieuw aantikken); laatst = avond waarvan een nieuwe overneemt
+// keuze = aangetikte avonden {datum:{volw,kind,baby,dieet,eigen}}; oud = weer uitgezette avonden (aantallen terug bij opnieuw aantikken); laatst = avond waarvan een nieuwe de dieetwensen overneemt
+// aantallen: uit de boeking zolang de gast ze voor die avond niet zelf wijzigde (eigen). De boeking kent alleen volwassenen (13+) en kinderen (0-12, zonder leeftijd);
+// het diner rekent onder 3 / 3-11 / vanaf 12 volwassen. Daarom vragen we de leeftijd één keer (S.dnLft), nooit gokken.
+S.dnLft=[];
+function dinerLft(){var n=S.children||0,l=S.dnLft.slice(0,n);while(l.length<n)l.push('');return S.dnLft=l}
+function dinerBasis(){var b={volw:S.adults||0,kind:0,baby:0};dinerLft().forEach(function(x){if(x)b[x]++});return b}
+function dinerBij(){var b=dinerBasis(),q=S.dn.keuze;Object.keys(q).forEach(function(d){if(!q[d].eigen){q[d].volw=b.volw;q[d].kind=b.kind;q[d].baby=b.baby}})}
+function dinerLftHtml(){var l=dinerLft(),L=DN.lft;if(!l.length)return'';
+  return'<div class="tdw-dn-lft" role="group" aria-labelledby="tdw-dn-lfth"><p id="tdw-dn-lfth"><strong>'+esc(l.length===1?L.een:gf(L.meer,{n:l.length}))+'</strong></p><div class="tdw-dn-lftr">'+l.map(function(v,i){
+    return'<div><label for="tdw-dn-lft-'+i+'">'+esc(gf(L.kind,{n:i+1}))+'</label><select id="tdw-dn-lft-'+i+'" data-dnlft="'+i+'">'+[['',L.kies],['baby',L.baby],['kind',L.k],['volw',L.volw]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'}).join('')+
+    '</div><p class="tdw-muted">'+esc(L.uit)+'</p></div>'}
 function dinerLeeg(k){return{key:k,aan:false,avonden:[],keuze:{},oud:{},laatst:'',wat:false,toon:false}}
 S.dn=dinerLeeg('');
 function dinerLaad(){var k=S.arrival+'|'+S.departure;if(S.dn.key===k)return;S.dn=dinerLeeg(k);
@@ -777,15 +787,15 @@ function dinerStand(){var g=dinerGekozen();if(!g.length)return S.dn.avonden.some
   return gf(g.length===1?DN.een:DN.meer,{n:g.length,d:g.map(function(a){return dnKort(a.datum)}).join(' · ')})}
 function dinerPrijs(p){return p&&p.volw!=null?gf(DN.prijs,{v:eur(p.volw),k:eur(p.kind)}):''}
 function dinerEenPrijs(){var l=S.dn.avonden.map(function(a){return dinerPrijs(a.prijzen)});return l.every(function(x){return x===l[0]})?l[0]:''}
-function dinerKaarten(){var g=dinerGekozen(),een=dinerEenPrijs();if(!g.length)return'';
-  var opt=function(v){var h='';for(var i=0;i<=8;i++)h+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return h};
-  return'<p class="tdw-dn-tip">'+esc(DN.vooraf)+(S.children>0?' '+esc(DN.kinderen):'')+'</p>'+g.map(function(a){var d=a.datum,k=S.dn.keuze[d],id='tdw-dn-'+d,f=S.dn.toon?dinerFout(k):'';
-    return'<fieldset class="tdw-dn-kaart"><legend><span><strong>'+esc(datum(d))+'</strong> · '+esc(S.dn.tijd)+'</span> '+dinerLabel(a.status)+'</legend>'+
-      '<button type="button" class="tdw-link tdw-dn-weg" data-dnweg="'+d+'" aria-label="'+esc(DN.weg+': '+dnKort(d))+'">'+esc(DN.weg)+'</button>'+
+function dinerKaarten(){var g=dinerGekozen(),een=dinerEenPrijs();if(!g.length)return'';dinerBij();
+  var opt=function(v){var h='';for(var i=0;i<=Math.max(8,v);i++)h+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return h};
+  return dinerLftHtml()+'<p class="tdw-dn-tip">'+esc(DN.vooraf)+'</p>'+g.map(function(a){var d=a.datum,k=S.dn.keuze[d],id='tdw-dn-'+d,f=S.dn.toon||dinerFout(k)===DN.fMax?dinerFout(k):'';
+    return'<div class="tdw-dn-kaart" role="group" aria-labelledby="'+id+'-h"><div class="tdw-dn-kk"><div id="'+id+'-h"><span><strong>'+esc(datum(d))+'</strong> · '+esc(S.dn.tijd)+'</span> '+dinerLabel(a.status)+'</div>'+
+      '<button type="button" class="tdw-dn-weg" data-dnweg="'+d+'" title="'+esc(DN.weg)+'" aria-label="'+esc(DN.weg+': '+dnKort(d))+'"><span aria-hidden="true">×</span></button></div>'+
       (!een&&dinerPrijs(a.prijzen)?'<p class="tdw-muted">'+esc(dinerPrijs(a.prijzen))+'</p>':'')+(a.aankomstdag?'<p class="tdw-muted">'+esc(DN.aankomst)+'</p>':'')+
       ['volw','kind','baby'].map(function(v){return'<div><label for="'+id+'-'+v+'">'+esc(DN[v])+'</label><select id="'+id+'-'+v+'" data-dn="'+d+'|'+v+'" aria-describedby="'+id+'-f">'+opt(k[v]||0)+'</select></div>'}).join('')+
       '<div class="tdw-melding" id="'+id+'-f" role="alert"'+(f?'':' hidden')+'>'+esc(f)+'</div>'+
-      '<div class="tdw-dn-breed"><label for="'+id+'-dieet">'+esc(DN.dieet)+'</label><input id="'+id+'-dieet" data-dn="'+d+'|dieet" maxlength="300" value="'+esc(k.dieet||'')+'"></div></fieldset>'}).join('')+
+      '<div class="tdw-dn-breed"><label for="'+id+'-dieet">'+esc(DN.dieet)+'</label><input id="'+id+'-dieet" data-dn="'+d+'|dieet" maxlength="300" value="'+esc(k.dieet||'')+'"></div></div>'}).join('')+
     '<p class="tdw-muted">'+esc(DN.groot)+'</p>'}
 function dinerWat(){var w=DN.wat,fe=function(a){return/-(12-31|01-0[12])$/.test(a.datum)},l=S.dn.avonden,feest=l.some(fe),gewoon=!l.every(fe);
   return'<details class="tdw-dn-wat"'+(S.dn.wat?' open':'')+'><summary>'+esc(w.h)+'</summary><div>'+
@@ -800,22 +810,25 @@ function dinerBlok(){if(!DN)return'';dinerLaad();if(!S.dn.aan)return'';var p=din
 // alleen het dinerkader bijwerken: de rest van het formulier (en de cursor daarin) blijft staan
 function dinerTeken(focus){var zet=function(id,h){var e=root.querySelector(id);if(e)e.innerHTML=h};
   zet('#tdw-dn-kal',dinerKal());zet('#tdw-dn-kaarten',dinerKaarten());var s=root.querySelector('#tdw-dn-stand');if(s)s.textContent=dinerStand();if(focus)focusNa('[data-dndag="'+focus+'"]')}
-// eerste avond: volwassenen van de boeking (kinderen niet: hun leeftijd kennen we niet); volgende avond: zelfde aantallen en dieetwensen als de laatst gekozen of gewijzigde avond
+// nieuwe avond: aantallen uit de boeking (dinerBij), dieetwensen van de laatst gekozen of gewijzigde avond
 function dinerKies(d){if(!dinerKan(dinerAvond(d)))return;var q=S.dn.keuze;
   if(q[d]){S.dn.oud[d]=q[d];delete q[d];if(S.dn.laatst===d)S.dn.laatst=Object.keys(q).sort().pop()||''}
-  else{var b=S.dn.oud[d]||q[S.dn.laatst]||{volw:S.adults||0,kind:0,baby:0,dieet:''};q[d]={volw:b.volw,kind:b.kind,baby:b.baby,dieet:b.dieet};S.dn.laatst=d}
+  else{q[d]=S.dn.oud[d]||{volw:0,kind:0,baby:0,dieet:(q[S.dn.laatst]||{}).dieet||'',eigen:false};S.dn.laatst=d}
+  dinerBij();
   dinerTeken(d)}
-function dinerKeuze(){if(!S.dn||!S.dn.aan)return undefined;
+function dinerKeuze(){if(!S.dn||!S.dn.aan)return undefined;dinerBij();
   var l=dinerGekozen().filter(function(a){return!dinerFout(S.dn.keuze[a.datum])}).map(function(a){var k=S.dn.keuze[a.datum];return{datum:a.datum,volw:k.volw,kind:k.kind||0,baby:k.baby||0,dieet:String(k.dieet||'').trim()}});
   return l.length?l:undefined}
 // een gekozen avond die niet klopt (geen volwassene of meer dan 8) mag niet stil wegvallen: melding tonen en erheen springen
-function dinerStop(){if(!DN||!S.dn.aan)return false;var a=dinerGekozen().filter(function(x){return dinerFout(S.dn.keuze[x.datum])})[0];if(!a)return false;
+function dinerStop(){if(!DN||!S.dn.aan)return false;dinerBij();var a=dinerGekozen().filter(function(x){return dinerFout(S.dn.keuze[x.datum])})[0];if(!a)return false;
   S.dn.toon=true;S.error='';render();var e=root.querySelector('#tdw-dn-'+a.datum+'-volw');if(e){e.focus({preventScroll:true});e.scrollIntoView({block:'center'})}return true}
 function dinerKlaar(x){if(!DN||!x)return'';var d=function(l){return l.map(datum).join(', ')};
   return(x.aangevraagd&&x.aangevraagd.length?'<p style="margin-top:6px">'+esc(gf(DN.ok,{d:d(x.aangevraagd)}))+'</p>':'')+(x.mislukt&&x.mislukt.length?'<p style="margin-top:6px">'+esc(gf(DN.mis,{d:d(x.mislukt)}))+'</p>':'')}
-function dinerEvt(e){var el=e.target;if(!el.dataset||!el.dataset.dn)return;var p=el.dataset.dn.split('|'),k=S.dn.keuze[p[0]];if(!k)return;
+function dinerEvt(e){var el=e.target;if(!el.dataset)return;
+  if(el.dataset.dnlft!=null){var li=Number(el.dataset.dnlft);if(S.dnLft[li]!==el.value){S.dnLft[li]=el.value;dinerTeken();focusNa('#'+el.id)}return}
+  if(!el.dataset.dn)return;var p=el.dataset.dn.split('|'),k=S.dn.keuze[p[0]];if(!k)return;
   k[p[1]]=p[1]==='dieet'?el.value:Number(el.value)||0;S.dn.laatst=p[0];
-  if(p[1]!=='dieet'){var f=dinerFout(k),m=root.querySelector('#tdw-dn-'+p[0]+'-f');if(m){m.hidden=!f;m.textContent=f}}}
+  if(p[1]!=='dieet'){k.eigen=true;var f=dinerFout(k),m=root.querySelector('#tdw-dn-'+p[0]+'-f');if(m){m.hidden=!f;m.textContent=f}}}
 root.addEventListener('change',dinerEvt);root.addEventListener('input',dinerEvt);
 root.addEventListener('click',function(e){var c=e.target.closest;if(!c)return;var b=e.target.closest('[data-dndag]');if(b){dinerKies(b.dataset.dndag);return}
   var w=e.target.closest('[data-dnweg]');if(w)dinerKies(w.dataset.dnweg)});
