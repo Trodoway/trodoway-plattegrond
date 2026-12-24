@@ -71,7 +71,7 @@ function maak(na,o){
  function vul(){if(!q('aankomst'))return;['aankomst','vertrek','volwassenen','kinderen','kampeermiddel','lengte','tent_lengte','tent_breedte'].forEach(function(n){var v=laatst[n];if(zelf[n]||v==null||v==='')return;
    q(n).value=/lengte|breedte/.test(n)&&o.taal!=='en'?String(v).replace('.',','):v});if(q('aankomst').value)q('vertrek').min=dagNa(1,q('aankomst').value);velden()}
  function meld(code,goed,max){var m=document.getElementById(id);m.className='rl-f'+(goed?' goed':'');m.textContent=(T.f[code]||T.f.fout).replace('{n}',o.taal==='en'?String(max):String(max).replace('.',','));m.hidden=false;
-   var v=VELD[code]&&q(VELD[code]);if(v){v.setAttribute('aria-invalid','true');v.setAttribute('aria-describedby',id);v.focus()}}
+   var v=VELD[code]&&q(code==='reservelijst_te_groot'&&LEN.indexOf(q('kampeermiddel').value)>=0?'lengte':VELD[code]);if(v){v.setAttribute('aria-invalid','true');v.setAttribute('aria-describedby',id);v.focus()}}
  function stuur(f){
   var b=f.querySelector('.rl-b'),g=function(n){return q(n).value.trim()},m=g('kampeermiddel'),d={taal:o.taal,aankomst:g('aankomst'),vertrek:g('vertrek'),volwassenen:g('volwassenen')===''?'':+g('volwassenen'),kinderen:g('kinderen')===''?'':+g('kinderen'),kampeermiddel:m,email:g('email'),akkoord_privacy:q('akkoord').checked,website:g('website')};
   if(MAAT.indexOf(m)>=0){d.tent_lengte=g('tent_lengte');d.tent_breedte=g('tent_breedte');if(m==='caravan')d.lengte=d.tent_lengte;if(m==='tent'&&laatst.accommodatie_id)d.accommodatie_id=laatst.accommodatie_id}else if(LEN.indexOf(m)>=0)d.lengte=g('lengte');
